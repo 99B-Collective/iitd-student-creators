@@ -10,13 +10,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Work+Sans:wght@400;500;600&family=Caveat:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE: a research report you walk into; plain labels, exact claims, playful only in the setting
-IDEA: a creator's hostel room as the hub; each object opens one part of the study
-PICTURE: an illustrated room; findings shown as reels on a phone, contradictions on a pinboard, reflexivity in a mirror
-COLOUR and TYPE: dusty blue walls, mustard, terracotta, warm wood; Fraunces + Work Sans, Caveat for handwriting
-LAYOUT: hub scene full screen; each part opens as its own page with a way back to the room
+VOICE: a research report you walk into; plain labels and exact claims, with the life of a hostel room around them
+IDEA: a creators' hostel room at dusk, alive: one friend vlogs, one eats on camera, one edits; every object opens a page
+PICTURE: an animated room, a TV that plays the study as short episodes, reels on a phone, a fogged mirror you wipe
+COLOUR and TYPE: dusty blue walls, mustard, terracotta, warm wood, fairy-light gold; Fraunces + Work Sans + Caveat
+LAYOUT: a door screen to enter (with or without sound), the room as hub, each part on its own page with a way back
 */
-:root{--wall:#B9CCD6;--wall2:#A7BDC9;--floor:#C99A6B;--floor2:#B7865A;--wood:#8B5E3C;--mustard:#E2A93B;--terra:#C25B3F;--ink:#23222A;--ink2:#4F4C55;--mute:#8A8580;--paper:#FFFCF5;--cream:#F6EFE2;--line:#E1D6C3;--blue:#2F5F8A;
+:root{--wall:#B9CCD6;--floor:#C99A6B;--wood:#8B5E3C;--mustard:#E2A93B;--terra:#C25B3F;--ink:#23222A;--ink2:#4F4C55;--mute:#8A8580;--paper:#FFFCF5;--cream:#F6EFE2;--line:#E1D6C3;--blue:#2F5F8A;--plum:#7A5C9E;
 --display:"Fraunces",Georgia,serif;--sans:"Work Sans",system-ui,sans-serif;--hand:"Caveat",cursive;--mono:"IBM Plex Mono",monospace}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
@@ -25,124 +25,200 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.1;margin:0;tex
 p{margin:0 0 .8em}
 button{font:inherit;color:inherit;cursor:pointer}
 .mono{font-family:var(--mono);font-size:12px;color:var(--mute)}
-.hand{font-family:var(--hand)}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
-/* ---------- pages ---------- */
-.page{display:none;min-height:100vh}
-.page.on{display:block;animation:pin .5s ease}
-@keyframes pin{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
-.back{position:fixed;top:16px;left:16px;z-index:40;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:8px 16px 8px 12px;font-weight:600;font-size:14px;box-shadow:3px 3px 0 var(--ink);display:none}
-.back.show{display:inline-flex;gap:6px;align-items:center}
-.back:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
-.ptitle{max-width:1100px;margin:0 auto;padding:84px 24px 18px}
-.ptitle h2{font-size:clamp(30px,4vw,48px)}
-.ptitle p{max-width:640px;color:var(--ink2);margin-top:10px}
-.pbody{max-width:1100px;margin:0 auto;padding:0 24px 80px}
-.nextnav{display:flex;justify-content:space-between;gap:10px;margin-top:40px;flex-wrap:wrap}
+/* ---------- global chrome ---------- */
+.page{display:none;min-height:100vh;position:relative}
+.page.on{display:block;animation:pin .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes pin{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+.back,.snd{position:fixed;top:14px;z-index:60;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.back{left:14px;display:none}.back.show{display:inline-block}
+.snd{right:14px}
+.back:hover,.snd:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.ptitle{max-width:1100px;margin:0 auto;padding:84px 24px 18px;position:relative;z-index:2}
+.ptitle h2{font-size:clamp(32px,4.4vw,54px)}
+.ptitle p{max-width:660px;color:var(--ink2);margin-top:10px}
+.ptitle .mono{display:block;margin-bottom:6px}
+.pbody{max-width:1100px;margin:0 auto;padding:0 24px 90px;position:relative;z-index:2}
+.nextnav{display:flex;justify-content:space-between;gap:10px;margin-top:44px;flex-wrap:wrap}
 .nextnav a{text-decoration:none;color:var(--ink);font-weight:600;border-bottom:2px solid var(--mustard)}
+.cardx{background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:20px 22px;box-shadow:4px 4px 0 var(--ink)}
+.tab{border:2px solid var(--ink);background:var(--paper);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;transition:.15s}
+.tab.on{background:var(--ink);color:#fff}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:820px){.g2{grid-template-columns:1fr}}
+.deco{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+
+/* ---------- door (intro) ---------- */
+#door{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(35,34,42,.55);backdrop-filter:blur(6px);transition:opacity .6s}
+#door.gone{opacity:0;pointer-events:none}
+#door .card{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:34px 36px;max-width:560px;margin:20px;box-shadow:8px 8px 0 var(--ink);text-align:left}
+#door h1{font-size:clamp(30px,4vw,44px);margin:8px 0 10px}
+#door p{color:var(--ink2)}
+#door .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+#door .row button{border:2px solid var(--ink);border-radius:999px;padding:12px 20px;font-weight:600;background:var(--mustard);box-shadow:3px 3px 0 var(--ink)}
+#door .row button+button{background:var(--paper)}
+#door .rec{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--terra)}
+#door .rec i{width:9px;height:9px;border-radius:50%;background:var(--terra);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
 
 /* ---------- room ---------- */
-#room{position:relative;height:100vh;min-height:560px;overflow:hidden;background:var(--wall)}
-#room svg{position:absolute;inset:0;width:100%;height:100%}
-.obj{cursor:pointer;transition:filter .2s,transform .25s;transform-box:fill-box;transform-origin:center}
-.obj:hover,.obj:focus-visible{filter:drop-shadow(0 0 10px rgba(255,232,160,.95)) brightness(1.06);outline:none}
-.tag{font-family:Work Sans,sans-serif;font-size:19px;font-weight:600;pointer-events:none}
+#room{height:100vh;min-height:560px;overflow:hidden;background:var(--wall);position:relative}
+#room svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.obj{cursor:pointer;transition:filter .25s}
+.obj:hover,.obj:focus-visible{filter:drop-shadow(0 0 12px rgba(255,226,140,1)) brightness(1.07);outline:none}
+.tag{font-family:Work Sans,sans-serif;font-size:18px;font-weight:600;pointer-events:none}
 .tagbg{fill:#FFFCF5;stroke:#23222A;stroke-width:2}
+.tagg{animation:floaty 4s ease-in-out infinite;transform-box:fill-box}
+.tagg:nth-of-type(2n){animation-delay:-2s}
+@keyframes floaty{50%{transform:translateY(-4px)}}
 .char{cursor:pointer}
-.char:hover .body{filter:brightness(1.08)}
-.titlecard{position:absolute;left:24px;top:22px;z-index:5;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:16px 20px;max-width:420px;box-shadow:5px 5px 0 var(--ink)}
-.titlecard h1{font-size:clamp(22px,2.6vw,32px)}
-.titlecard .by{font-size:14px;color:var(--ink2);margin-top:6px}
-.titlecard .hint{font-family:var(--hand);font-size:22px;color:var(--terra);margin-top:6px}
+.spin{animation:spin 1.1s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.drift{animation:drift 60s linear infinite}
+.drift2{animation:drift 90s linear infinite;animation-delay:-40s}
+@keyframes drift{from{transform:translateX(-260px)}to{transform:translateX(420px)}}
+.bird{animation:fly 16s linear infinite}
+@keyframes fly{0%{transform:translate(-60px,0)}100%{transform:translate(460px,-50px)}}
+.flap{animation:flap .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes flap{to{transform:scaleY(-.6)}}
+.sway{animation:sway 7s ease-in-out infinite;transform-box:fill-box;transform-origin:top center}
+.sway2{animation-delay:-3.5s}
+@keyframes sway{50%{transform:skewX(2.5deg) scaleX(.97)}}
+.twinkle{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35}}
+.blink{animation:blink 1.1s steps(2) infinite}
+.bob{animation:bob 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+@keyframes bob{50%{transform:translateY(-3px) rotate(-1deg)}}
+.talk{animation:talk .28s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes talk{to{transform:scaleY(2.2)}}
+.eat{animation:eat 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:85% 85%}
+@keyframes eat{0%,20%{transform:rotate(0)}45%,60%{transform:rotate(-38deg)}85%,100%{transform:rotate(0)}}
+.steam{animation:steam 3s ease-in infinite;opacity:0}
+.steam.s2{animation-delay:1s}.steam.s3{animation-delay:2s}
+@keyframes steam{0%{opacity:0;transform:translateY(0)}30%{opacity:.7}100%{opacity:0;transform:translateY(-36px)}}
+.playhead{animation:ph 4s linear infinite}
+@keyframes ph{from{transform:translateX(0)}to{transform:translateX(150px)}}
+.tap{animation:tap 1.4s ease-in-out infinite;transform-box:fill-box}
+@keyframes tap{50%{transform:translate(6px,-2px)}}
+.tick{animation:spin 60s steps(60) infinite;transform-box:view-box;transform-origin:965px 150px}
+.glow{animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{opacity:.55}}
+.tvloop{animation:tvl 12s steps(1) infinite}
+.titlecard{position:absolute;left:22px;top:18px;z-index:5;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:14px 18px;max-width:410px;box-shadow:5px 5px 0 var(--ink)}
+.titlecard h1{font-size:clamp(20px,2.4vw,30px)}
+.titlecard .by{font-size:13.5px;color:var(--ink2);margin-top:4px}
+.titlecard .hint{font-family:var(--hand);font-size:22px;color:var(--terra);margin-top:2px}
 .bubble{position:absolute;z-index:6;background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:10px 14px;font-size:14.5px;max-width:250px;box-shadow:3px 3px 0 var(--ink);display:none}
 .bubble b{display:block;font-family:var(--display)}
 .bubble.on{display:block;animation:pin .3s}
-.roomlist{position:absolute;right:16px;bottom:14px;z-index:5;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:60%}
-.roomlist a{font-size:12.5px;background:rgba(255,252,245,.9);border:1px solid var(--ink);border-radius:999px;padding:4px 10px;text-decoration:none;color:var(--ink)}
-@media(max-width:760px){.roomlist{display:none}.titlecard{left:12px;right:12px;top:12px;max-width:none;padding:12px 14px}.tag{font-size:24px}}
+.roomlist{position:absolute;right:14px;bottom:12px;z-index:5;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:72%}
+.roomlist a{font-size:12.5px;background:rgba(255,252,245,.92);border:1px solid var(--ink);border-radius:999px;padding:4px 10px;text-decoration:none;color:var(--ink)}
+@media(max-width:760px){#room{height:auto;min-height:100vh;padding-top:178px;background:#B9CCD6}#room svg.scene{position:relative;height:auto;aspect-ratio:16/9}.roomlist{position:relative;right:auto;bottom:auto;max-width:none;justify-content:flex-start;padding:16px 12px 30px}.roomlist a{font-size:14px;padding:8px 12px}.titlecard{left:10px;right:10px;top:62px;max-width:none;padding:10px 12px}.tag{font-size:30px}}
 
-/* ---------- radio ---------- */
-#radio{position:fixed;right:16px;bottom:16px;z-index:50;width:330px;max-width:calc(100vw - 32px);background:#3B2F2A;color:#F6EFE2;border-radius:18px;padding:16px 16px 14px;box-shadow:0 20px 40px -18px rgba(0,0,0,.6);display:none;border:3px solid #23222A}
-#radio.on{display:block;animation:pin .3s}
-#radio .top{display:flex;justify-content:space-between;align-items:center}
-#radio .dial{height:30px;border-radius:6px;background:#E9D9B5;margin:10px 0;position:relative;overflow:hidden;background-image:repeating-linear-gradient(90deg,#B49A6A 0 1px,transparent 1px 14px)}
-#radio .needle{position:absolute;top:0;bottom:0;width:3px;background:var(--terra);left:10%;transition:left .6s}
-#radio .tracks{display:flex;flex-direction:column;gap:4px}
-#radio .tr{display:flex;justify-content:space-between;background:rgba(255,255,255,.06);border:0;border-radius:8px;padding:8px 10px;text-align:left;color:#F6EFE2;font-size:14px}
-#radio .tr.on{background:var(--mustard);color:#23222A}
-#radio .cap{font-size:13px;line-height:1.45;color:#E9DFCB;margin-top:10px;min-height:38px;max-height:110px;overflow:auto}
-#radio .ctrl{display:flex;gap:8px;margin-top:8px}
-#radio .ctrl button{flex:1;border:1px solid #6B5A50;background:transparent;color:#F6EFE2;border-radius:8px;padding:6px;font-size:13px}
-#radio .x{background:none;border:0;color:#F6EFE2;font-size:20px;line-height:1}
+/* ---------- TV page ---------- */
+#tv{background:radial-gradient(ellipse at 50% 0%,#4A3A44,#211D24 70%);color:#F6EFE2}
+#tv .ptitle h2{color:#fff}#tv .ptitle p{color:#D8CFC1}
+.tvset{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:0;background:#8B5E3C;border-radius:30px;padding:26px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),inset 0 0 0 6px #6E4930}
+@media(max-width:860px){.tvset{grid-template-columns:1fr}}
+.screen{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:#101014;box-shadow:inset 0 0 60px rgba(0,0,0,.9)}
+.screen svg{position:absolute;inset:0;width:100%;height:100%}
+.screen:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 4px);pointer-events:none}
+.subs{position:absolute;left:6%;right:6%;bottom:6%;text-align:center;font-size:clamp(14px,1.6vw,19px);line-height:1.4;color:#fff;text-shadow:0 2px 6px #000;z-index:3}
+.subs span{background:rgba(0,0,0,.55);padding:3px 8px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.prog{position:absolute;left:0;right:0;top:0;height:4px;background:rgba(255,255,255,.12);z-index:3}
+.prog i{display:block;height:100%;width:0;background:var(--mustard);transition:width .3s}
+.ctl{padding:4px 0 0 22px;display:flex;flex-direction:column;gap:10px}
+@media(max-width:860px){.ctl{padding:18px 0 0}}
+.knob{width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E9D9B5,#A88A57);margin:0 auto 6px;position:relative;box-shadow:0 6px 0 #5B3C26;transition:transform .5s}
+.knob:after{content:"";position:absolute;top:8px;left:50%;width:5px;height:28px;background:#3B2F2A;border-radius:3px;transform:translateX(-50%)}
+.ep{border:0;border-radius:10px;padding:9px 12px;text-align:left;background:rgba(0,0,0,.2);color:#FFF5E3;font-size:14px;transition:.15s}
+.ep.on{background:var(--mustard);color:#23222A}
+.ep small{display:block;opacity:.75;font-size:12px}
+.playbtn{border:2px solid #23222A;background:#E2A93B;color:#23222A;border-radius:999px;padding:10px;font-weight:700;box-shadow:3px 3px 0 #23222A}
+.fadein{animation:fi .8s ease}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.grow{animation:grow 2.6s cubic-bezier(.2,.8,.2,1) forwards;transform-box:fill-box;transform-origin:left;transform:scaleX(0)}
+@keyframes grow{to{transform:scaleX(1)}}
+.pulse{animation:pulse 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.4);opacity:0}}
+.fall{animation:fall 1.2s cubic-bezier(.5,0,.6,1.4) forwards}
+@keyframes fall{to{transform:translateY(var(--dy))}}
+.pop{animation:popin .6s cubic-bezier(.2,1.6,.4,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes popin{from{transform:scale(0)}to{transform:scale(1)}}
 
-/* ---------- question page (doc with version history) ---------- */
-.docwrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(0,0,0,.5)}
+/* ---------- question ---------- */
+.docwrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(0,0,0,.5)}
 @media(max-width:820px){.docwrap{grid-template-columns:1fr}}
 .docbar{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:10px 16px;background:#F3F1EC;border-bottom:1px solid var(--line);font-size:14px}
 .docbar i{width:12px;height:12px;border-radius:50%;background:#E0675B;display:inline-block}.docbar i+i{background:#E7B54A}.docbar i+i+i{background:#6CAE75}
-.docmain{padding:34px 40px;min-height:420px;position:relative}
-.docmain .rq{font-family:var(--display);font-size:clamp(20px,2.4vw,28px);line-height:1.35}
-.docmain del{color:#B4433B;text-decoration-thickness:2px}
+.avs{margin-left:auto;display:flex}
+.avs span{width:26px;height:26px;border-radius:50%;border:2px solid #fff;margin-left:-6px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:600}
+.docmain{padding:34px 40px;min-height:440px}
+.docmain .rq{font-family:var(--display);font-size:clamp(20px,2.4vw,28px);line-height:1.38}
+.docmain del{color:#B4433B;text-decoration:line-through;text-decoration-thickness:2px}
 .docmain ins{background:#E6F2E9;text-decoration:none;color:#1E5E39}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--blue);vertical-align:-3px;animation:blink 1s steps(2) infinite}
 .cmts{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 14px}
-.cmt{border-left:4px solid var(--mustard);background:#FFF7E2;padding:8px 12px;border-radius:4px;font-size:14px;flex:1 1 200px}
+.cmt{border-left:4px solid var(--mustard);background:#FFF7E2;padding:8px 12px;border-radius:4px;font-size:14px;flex:1 1 200px;animation:pin .5s both}
 .cmt.bad{border-color:var(--terra);background:#FCEDE8}.cmt.ok{border-color:#4E9A68;background:#ECF6EF}
 .vh{border-left:1px solid var(--line);background:#FAF8F4;padding:16px}
 .vh h3{font-size:16px;font-family:var(--sans);margin-bottom:10px}
-.vh button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px 10px;border-radius:8px;font-size:14px}
-.vh button.on{background:#E8EEF5}
+.vh button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px;border-radius:8px;font-size:14px;position:relative;padding-left:26px}
+.vh button:before{content:"";position:absolute;left:8px;top:16px;width:9px;height:9px;border-radius:50%;background:var(--line)}
+.vh button.on{background:#E8EEF5}.vh button.on:before{background:var(--blue)}
 .vh button small{display:block;color:var(--mute);font-size:12px}
-.sqlist{margin:14px 0 0;padding-left:22px;color:var(--ink2)}
+.sqlist{margin:14px 0 0;padding-left:22px;color:var(--ink2);font-size:.82em}
 
-/* ---------- design page ---------- */
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-@media(max-width:820px){.g2{grid-template-columns:1fr}}
-.cardx{background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:20px 22px;box-shadow:4px 4px 0 var(--ink)}
-.clip{background:#B98A5B;border-radius:16px;padding:40px 18px 18px;position:relative}
+/* ---------- design ---------- */
+.mapbox{position:relative;border-radius:14px;overflow:hidden;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.mapbox svg{display:block;width:100%;height:auto}
+.dropin{animation:dropin .7s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes dropin{from{transform:translateY(-120px);opacity:0}to{transform:none;opacity:1}}
+.clip{background:#B98A5B;border-radius:16px;padding:40px 18px 18px;position:relative;box-shadow:4px 4px 0 var(--ink)}
 .clip:before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:26px;background:#8D8F95;border-radius:6px}
 .form{background:#fff;padding:22px;border-radius:4px;min-height:300px}
 .chk{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;padding:10px 0;border-bottom:1px dashed var(--line);cursor:pointer}
-.chk .bx{width:24px;height:24px;border:2px solid var(--ink);border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:var(--hand);font-size:28px;color:var(--blue);line-height:1}
-.chk .ex{display:none;color:var(--ink2);font-size:14px;margin-top:4px}
-.chk.on .ex{display:block}
-.jars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:10px}
+.chk .bx{width:24px;height:24px;border:2px solid var(--ink);border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:var(--hand);font-size:30px;color:var(--blue);line-height:1}
+.chk .ex{max-height:0;overflow:hidden;color:var(--ink2);font-size:14px;transition:max-height .4s}
+.chk.on .ex{max-height:120px;margin-top:4px}
+.jars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:12px}
 @media(max-width:700px){.jars{grid-template-columns:repeat(2,1fr)}}
-.jar{border:2px solid var(--ink);border-radius:12px 12px 18px 18px;padding:12px 10px;background:#fff;text-align:center;font-weight:600;font-size:14px;min-height:80px}
-.jar.on{background:var(--mustard)}
-.jar.pick{box-shadow:inset 0 -8px 0 #4E9A68}
-#appnote{margin-top:12px;min-height:60px}
-.mapbox{position:relative;border-radius:14px;overflow:hidden;border:2px solid var(--ink)}
-.mapbox svg{display:block;width:100%;height:auto}
+.jar{border:2px solid var(--ink);border-radius:14px 14px 22px 22px;padding:30px 10px 14px;background:linear-gradient(transparent 55%,rgba(226,169,59,.25) 55%);text-align:center;font-weight:600;font-size:14px;min-height:96px;position:relative;transition:transform .2s}
+.jar:before{content:"";position:absolute;top:-8px;left:18%;right:18%;height:12px;background:var(--ink);border-radius:4px}
+.jar:hover{transform:translateY(-3px) rotate(-1deg)}
+.jar.on{background:linear-gradient(transparent 20%,rgba(226,169,59,.85) 20%);animation:fillup .6s ease}
+@keyframes fillup{from{background-position:0 60px}}
+.jar.pick:after{content:"our choice";position:absolute;bottom:-22px;left:0;right:0;font-family:var(--hand);font-size:20px;color:var(--terra)}
 
 /* ---------- analysis ---------- */
-.desk{background:#9C6B45;border-radius:18px;padding:24px;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.04) 0 2px,transparent 2px 40px)}
-.sheet{background:#FFFDF8;border-radius:4px;padding:22px 24px;box-shadow:0 10px 24px -14px rgba(0,0,0,.5);font-family:var(--display);font-size:17px;line-height:1.9}
-.sheet .mono{display:block;margin-bottom:6px}
-.ex{cursor:pointer;border-radius:3px;transition:background .3s}
-.ex:hover{background:#FFF1C9}
-.ex.sel{background:#FFE08A;box-shadow:0 0 0 2px var(--ink)}
-.ex.done{background:var(--c)}
-.binsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.desk{background:#9C6B45;border-radius:18px;padding:24px;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,transparent 2px 46px);box-shadow:inset 0 -10px 0 rgba(0,0,0,.15)}
+.sheet{background:#FFFDF8;border-radius:4px;padding:22px 24px;box-shadow:0 10px 24px -14px rgba(0,0,0,.5);font-family:var(--display);font-size:17px;line-height:2;transform:rotate(-.4deg)}
+.exl{cursor:pointer;border-radius:3px;background-image:linear-gradient(rgba(255,224,138,.9),rgba(255,224,138,.9));background-size:0 100%;background-repeat:no-repeat;transition:background-size .5s,background-color .3s}
+.exl:hover{background-size:100% 100%}
+.exl.sel{background-size:100% 100%;box-shadow:0 0 0 2px var(--ink)}
+.exl.done{background-image:none;background-color:var(--c);opacity:.6}
+.binsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
 @media(max-width:700px){.binsx{grid-template-columns:repeat(2,1fr)}}
-.binx{border:2px dashed #F6EFE2;border-radius:12px;padding:12px;color:#FFF7E6;min-height:90px;font-size:14px;background:rgba(0,0,0,.12);text-align:left}
-.binx b{display:block;font-family:var(--display);font-size:16px}
-.binx.flash{background:rgba(255,255,255,.25)}
+.binx{border:3px solid;border-radius:12px;padding:12px;color:#FFF7E6;min-height:96px;font-size:13.5px;background:rgba(0,0,0,.14);text-align:left;position:relative;transition:transform .2s}
+.binx b{display:block;font-family:var(--display);font-size:17px}
+.binx .n{position:absolute;right:10px;top:8px;font-family:var(--mono);font-size:12px}
+.binx.flash{transform:scale(1.05)}
+.flyer{position:fixed;z-index:80;pointer-events:none;background:#FFE08A;border:2px solid var(--ink);border-radius:6px;padding:4px 8px;font-family:var(--display);font-size:14px;max-width:260px;transition:transform .7s cubic-bezier(.5,0,.3,1),opacity .7s}
 #sortmsg{margin-top:14px;background:var(--paper);border-radius:10px;padding:12px 14px;min-height:50px;font-size:15px}
-.tabs{display:flex;gap:8px;margin:28px 0 12px;flex-wrap:wrap}
-.tab{border:2px solid var(--ink);background:var(--paper);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
-.tab.on{background:var(--ink);color:#fff}
+.tabs{display:flex;gap:8px;margin:30px 0 12px;flex-wrap:wrap}
 .mtx{width:100%;border-collapse:collapse;font-size:13px;background:var(--paper);border-radius:12px;overflow:hidden}
 .mtx th{text-align:left;padding:6px 8px;font-weight:500;color:var(--ink2)}
 .mtx th.c{text-align:center;font-family:var(--mono);font-size:11px}
 .mtx td{padding:3px}
-.mtx button{width:100%;height:28px;border:0;border-radius:4px;font-family:var(--mono);font-size:11px}
+.mtx button{width:100%;height:28px;border:0;border-radius:4px;font-family:var(--mono);font-size:11px;animation:pin .5s both}
 .scroll{overflow-x:auto}
 
 /* ---------- reels ---------- */
+#reels{background:linear-gradient(160deg,#2E3A46,#5B4A54)}
 #reels .stagewrap{display:grid;grid-template-columns:minmax(0,1fr) 380px minmax(0,1fr);gap:24px;align-items:center;max-width:1200px;margin:0 auto;padding:70px 24px 40px;min-height:100vh}
 @media(max-width:900px){#reels .stagewrap{grid-template-columns:1fr;padding-top:70px}#reels .side{display:none}}
-.phone{width:360px;max-width:92vw;height:720px;max-height:calc(100vh - 110px);margin:0 auto;background:#141318;border-radius:46px;padding:12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);position:relative}
+.phone{width:360px;max-width:92vw;height:720px;max-height:calc(100vh - 110px);margin:0 auto;background:#141318;border-radius:46px;padding:12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);position:relative}
 .phone .notch{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:90px;height:22px;background:#141318;border-radius:12px;z-index:5}
 .feed{height:100%;border-radius:36px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;background:#000}
 .feed::-webkit-scrollbar{display:none}
@@ -151,155 +227,205 @@ button{font:inherit;color:inherit;cursor:pointer}
 .reel .cap{position:absolute;left:16px;right:70px;bottom:24px;z-index:3}
 .reel .cap .h{font-family:var(--mono);font-size:12px;opacity:.85}
 .reel .cap h3{font-size:24px;margin:6px 0 8px;color:#fff}
-.reel .cap p{font-size:14px;line-height:1.45;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.4)}
-.reel .rail{position:absolute;right:10px;bottom:30px;display:flex;flex-direction:column;gap:16px;z-index:3;align-items:center}
-.reel .rail button{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:11px;line-height:1.1;backdrop-filter:blur(4px)}
-.reel .shade{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.65));z-index:2}
-.drawer{position:absolute;left:0;right:0;bottom:0;max-height:72%;background:#FFFCF5;color:var(--ink);border-radius:22px 22px 0 0;z-index:6;transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.8,.2,1);overflow:auto;padding:16px 18px 24px}
+.reel .cap p{font-size:14px;line-height:1.45;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.reel .rail{position:absolute;right:10px;bottom:30px;display:flex;flex-direction:column;gap:14px;z-index:3;align-items:center}
+.reel .rail button{width:50px;height:50px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:11px;line-height:1.1;backdrop-filter:blur(4px)}
+.reel .rail .heart{font-size:20px}
+.reel .rail .heart.on{color:#FF6B6B}
+.reel .shade{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.7));z-index:2}
+.reel .live{position:absolute;top:44px;left:16px;z-index:3;font-family:var(--mono);font-size:12px;background:rgba(0,0,0,.4);padding:3px 8px;border-radius:6px}
+.drawer{position:absolute;left:0;right:0;bottom:0;max-height:74%;background:#FFFCF5;color:var(--ink);border-radius:22px 22px 0 0;z-index:6;transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);overflow:auto;padding:16px 18px 24px}
 .drawer.on{transform:none}
 .drawer .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .drawer .hd button{border:0;background:none;font-size:22px}
-.cm{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.cm{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;animation:pin .4s both}
 .cm .av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:#fff;background:var(--blue)}
 .cm .nm{font-weight:600;font-size:13px}
-.side{font-size:15px;color:var(--ink2)}
-.side h3{color:var(--ink);margin-bottom:8px}
+.side{font-size:15px;color:#E9E2D6}
+.side h2{color:#fff;font-size:42px;margin:8px 0 12px}
 .dots{display:flex;flex-direction:column;gap:10px}
-.dots button{border:2px solid var(--ink);background:var(--paper);border-radius:10px;padding:8px 12px;text-align:left;font-size:14px;font-weight:500}
-.dots button.on{background:var(--ink);color:#fff}
+.dots button{border:2px solid #F6EFE2;background:transparent;color:#F6EFE2;border-radius:10px;padding:9px 12px;text-align:left;font-size:14px;font-weight:500}
+.dots button.on{background:#F6EFE2;color:var(--ink)}
 .updown{display:flex;gap:8px;margin-top:14px}
-.updown button{border:2px solid var(--ink);background:var(--paper);border-radius:999px;width:44px;height:44px;font-size:18px}
+.updown button{border:2px solid #F6EFE2;background:transparent;color:#fff;border-radius:999px;width:46px;height:46px;font-size:18px}
 
 /* ---------- pinboard ---------- */
-.cork{position:relative;background:#C9955F;border:14px solid #7A4F30;border-radius:10px;padding:26px;background-image:radial-gradient(rgba(0,0,0,.08) 1px,transparent 1.5px),radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.5px);background-size:9px 9px,13px 13px;box-shadow:inset 0 0 30px rgba(0,0,0,.25)}
-.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 34px}
+#board{background:#E7DCCB}
+.cork{position:relative;background:#C9955F;border:14px solid #7A4F30;border-radius:10px;padding:30px 26px;background-image:radial-gradient(rgba(0,0,0,.08) 1px,transparent 1.5px),radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.5px);background-size:9px 9px,13px 13px;box-shadow:inset 0 0 30px rgba(0,0,0,.25),6px 6px 0 var(--ink)}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
 @media(max-width:820px){.pairs{grid-template-columns:1fr}}
-.pair{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px;cursor:pointer}
-.note{background:#FFF6B8;padding:14px 14px 18px;font-size:14px;line-height:1.4;box-shadow:2px 6px 10px -4px rgba(0,0,0,.4);position:relative;transform:rotate(-1.5deg);min-height:120px}
+.pair{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px;cursor:pointer;animation:pin .5s both}
+.note{background:#FFF6B8;padding:14px 14px 18px;font-size:14px;line-height:1.4;box-shadow:2px 6px 10px -4px rgba(0,0,0,.4);position:relative;transform:rotate(-1.5deg);min-height:120px;transition:transform .3s;transform-origin:top center}
 .note+.note{background:#FFD9C9;transform:rotate(1.8deg)}
+.pair:hover .note{transform:rotate(-4deg)}.pair:hover .note+.note{transform:rotate(4deg)}
 .note:before{content:"";position:absolute;top:-6px;left:50%;width:14px;height:14px;border-radius:50%;background:var(--terra);transform:translateX(-50%);box-shadow:0 2px 2px rgba(0,0,0,.3)}
-.note .k{font-family:var(--mono);font-size:10.5px;color:#7A6A4D;display:block;margin-bottom:4px;text-transform:none}
-.string{position:absolute;left:25%;right:25%;top:4px;height:2px;background:#B3261E;z-index:2}
-.reading{grid-column:1/-1;background:#23222A;color:#F6EFE2;font-family:var(--hand);font-size:22px;padding:8px 14px;border-radius:6px;display:none;transform:rotate(-.5deg)}
-.pair.open .reading{display:block}
+.note .k{font-family:var(--mono);font-size:10.5px;color:#7A6A4D;display:block;margin-bottom:4px}
+.string{position:absolute;left:25%;right:25%;top:2px;height:2px;background:#B3261E;z-index:2;transform-origin:left;animation:str .8s .3s both}
+@keyframes str{from{transform:scaleX(0)}}
+.reading{grid-column:1/-1;background:#23222A;color:#F6EFE2;font-family:var(--hand);font-size:23px;padding:8px 14px;border-radius:6px;display:none;transform:rotate(-.5deg)}
+.pair.open .reading{display:block;animation:pin .4s}
 .filters{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
 
 /* ---------- window ---------- */
-.winframe{position:relative;border:18px solid #F2EDE4;outline:6px solid #8B5E3C;border-radius:6px;overflow:hidden;background:linear-gradient(#9FC2D9,#F0D2AE)}
+#window{background:linear-gradient(#CFE0EA,#E9E2D6)}
+.winframe{position:relative;border:18px solid #F2EDE4;outline:6px solid #8B5E3C;border-radius:6px;overflow:hidden;background:linear-gradient(#8FB4D0,#F0C9A0 75%)}
 .winframe svg{display:block;width:100%;height:auto}
-.mk path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;cursor:pointer;opacity:.85}
-.mk path.on{stroke:#FFE08A;stroke-width:7;opacity:1}
+.mk path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;cursor:pointer;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1.4s forwards}
+.mk path:nth-child(2){animation-delay:.3s}.mk path:nth-child(3){animation-delay:.6s}.mk path:nth-child(4){animation-delay:.9s}.mk path:nth-child(5){animation-delay:1.2s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.mk path.on{stroke:#FFE08A;stroke-width:8}
 .mk text{font-family:Caveat,cursive;font-size:24px;fill:#fff;cursor:pointer}
-.mk text.on{fill:#FFE08A}
-.mk .nd rect{fill:rgba(255,255,255,.2);stroke:#fff;stroke-width:3}
+.mk text.on{fill:#FFE08A;font-weight:700}
+.mk .nd rect{fill:rgba(255,255,255,.18);stroke:#fff;stroke-width:3}
 .mk .nd text{font-family:Caveat,cursive;font-size:32px;fill:#fff;font-weight:700}
-#edgenote{min-height:120px}
-.answer{background:var(--ink);color:#F6EFE2;border-radius:16px;padding:28px 30px;font-family:var(--display);font-size:clamp(18px,2vw,22px);line-height:1.5;margin-top:26px}
+#edgenote{min-height:140px}
+.answer{background:var(--ink);color:#F6EFE2;border-radius:16px;padding:28px 30px;font-family:var(--display);font-size:clamp(18px,2vw,22px);line-height:1.5;margin-top:26px;box-shadow:6px 6px 0 var(--terra)}
 .answer .mono{color:#B9B0A2;display:block;margin-bottom:10px}
 .stickies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
 @media(max-width:820px){.stickies{grid-template-columns:1fr}}
-.sticky{background:#FFF6B8;padding:18px;box-shadow:2px 8px 14px -6px rgba(0,0,0,.35);font-size:15px;transform:rotate(-1deg)}
+.sticky{background:#FFF6B8;padding:18px;box-shadow:2px 8px 14px -6px rgba(0,0,0,.35);font-size:15px;transform:rotate(-1deg);transition:transform .3s}
+.sticky:hover{transform:rotate(1deg) scale(1.02)}
 .sticky:nth-child(2){background:#D9ECFF;transform:rotate(1deg)}.sticky:nth-child(3){background:#FFDCE3;transform:rotate(-.6deg)}
-.sticky b{display:block;font-family:var(--hand);font-size:26px;line-height:1;margin-bottom:8px}
+.sticky b{display:block;font-family:var(--hand);font-size:27px;line-height:1;margin-bottom:8px}
 
 /* ---------- mirror ---------- */
+#mirror{background:linear-gradient(#E4E9EC,#D7DEE2)}
 .mirrorwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:start}
 @media(max-width:860px){.mirrorwrap{grid-template-columns:1fr}}
-.mirror{border:16px solid #C8A46A;border-radius:50% / 40%;background:radial-gradient(ellipse at 35% 25%,#F4F8FA,#C9D7DF 70%);padding:60px 46px;min-height:560px;box-shadow:inset 0 0 40px rgba(255,255,255,.7),0 20px 40px -20px rgba(0,0,0,.4)}
-.fog{display:block;width:100%;text-align:left;border:0;background:rgba(255,255,255,.55);border-radius:12px;padding:10px 14px;margin-bottom:10px;backdrop-filter:blur(2px);transition:.4s}
-.fog b{display:block;font-size:15px}
-.fog span{display:block;font-size:14px;color:var(--ink2);filter:blur(5px);transition:filter .5s;user-select:none}
-.fog.clear{background:rgba(255,255,255,.9)}
-.fog.clear span{filter:none;user-select:auto}
+.mirror{position:relative;border:16px solid #C8A46A;border-radius:50% / 38%;background:radial-gradient(ellipse at 35% 25%,#F7FAFB,#C9D7DF 72%);padding:70px 50px;min-height:600px;box-shadow:inset 0 0 40px rgba(255,255,255,.7),0 24px 40px -20px rgba(0,0,0,.45);overflow:hidden}
+.mirror .rf{margin-bottom:12px}
+.mirror .rf b{display:block;font-size:15px}
+.mirror .rf span{font-size:14px;color:var(--ink2)}
+#fog{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;z-index:3}
+.wipehint{position:absolute;left:0;right:0;top:46%;text-align:center;font-family:var(--hand);font-size:30px;color:#6B7A84;z-index:4;pointer-events:none;transition:opacity .5s}
 .lims{background:#FFF6B8;padding:22px 24px 18px;box-shadow:2px 10px 18px -8px rgba(0,0,0,.35);transform:rotate(1deg)}
-.lims h3{font-family:var(--hand);font-size:34px;font-weight:700}
+.lims h3{font-family:var(--hand);font-size:36px;font-weight:700}
 .lims li{margin-bottom:8px;font-size:15px}
 
 /* ---------- calendar ---------- */
-.cal{background:var(--paper);border:2px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:5px 5px 0 var(--ink)}
+#log{background:#F1E7D8}
+.cal{background:var(--paper);border:2px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);animation:flipin .8s cubic-bezier(.2,.8,.2,1);transform-origin:top center}
+@keyframes flipin{from{transform:perspective(900px) rotateX(-70deg);opacity:0}}
 .calhd{background:var(--terra);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:baseline}
 .calhd h3{color:#fff}
 .calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 .calgrid div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:84px;padding:6px 8px;font-size:13px;position:relative}
 .calgrid .dow{min-height:auto;font-family:var(--mono);font-size:11px;color:var(--mute);background:#F7F1E6}
-.calgrid .ev{cursor:pointer;background:#FFF3D6}
+.calgrid .ev{cursor:pointer;background:#FFF3D6;transition:background .2s}
+.calgrid .ev:hover{background:#FFE6AE}
 .calgrid .ev .t{font-family:var(--hand);font-size:19px;line-height:1;color:var(--terra);display:block;margin-top:4px}
+.calgrid .ev:after{content:"";position:absolute;right:6px;top:6px;width:20px;height:20px;border:2px solid var(--terra);border-radius:50%;opacity:.6}
 .calgrid .band{background:repeating-linear-gradient(45deg,#E8F0F6 0 6px,#F7FAFC 6px 12px)}
 .calgrid .ev.on{outline:3px solid var(--ink);outline-offset:-3px}
 #calnote{margin-top:16px}
 @media(max-width:600px){.calgrid div{min-height:64px;padding:4px;font-size:11px}.calgrid .ev .t{font-size:15px}}
 
 /* ---------- credits ---------- */
+#credits{background:#E9E1D2}
 .crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 @media(max-width:700px){.crew{grid-template-columns:1fr}}
-.crew .cardx{text-align:center}
-.crew svg{width:140px;height:160px}
+.crew .cardx{text-align:center;cursor:pointer}
+.crew svg{width:150px;height:170px}
+.wave{animation:wave 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:10% 90%}
+@keyframes wave{50%{transform:rotate(-24deg)}}
+.jump{animation:jump .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes jump{50%{transform:translateY(-18px)}}
 .refs p{padding-left:22px;text-indent:-22px;margin:0 0 6px;font-size:14px;color:var(--ink2)}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<button class="back" id="back" onclick="location.hash='room'">← Back to the room</button>
+<!-- ======================= DOOR ======================= -->
+<div id="door" role="dialog" aria-label="Welcome">
+ <div class="card">
+  <span class="rec"><i></i>recording · SPL 7750 Qualitative Research Methods · IIT Delhi</span>
+  <h1>Student content creation at IIT Delhi</h1>
+  <p>A qualitative case study by Avneel, Vanshija and Preeti. Seven students who make videos about the institute told us how they decide what to film, what to leave out, and whom they make it for.</p>
+  <p style="margin:0">Step into a hostel room where three friends are making content. Everything in it opens a part of the study.</p>
+  <div class="row"><button id="withsound">Enter with sound</button><button id="nosound">Enter quietly</button></div>
+ </div>
+</div>
+
+<button class="back" id="back">← Back to the room</button>
+<button class="snd" id="snd" aria-pressed="false">Sound: off</button>
 
 <!-- ======================= ROOM ======================= -->
 <section class="page" id="room" aria-label="The room">
  <div class="titlecard">
-  <span class="mono">SPL 7750 Qualitative Research Methods · IIT Delhi</span>
-  <h1 style="margin-top:6px">Student content creation at IIT Delhi</h1>
+  <h1>Student content creation at IIT Delhi</h1>
   <div class="by">A qualitative case study by Avneel, Vanshija and Preeti</div>
-  <div class="hint">Click anything in the room to look closer.</div>
+  <div class="hint">Click anything in the room.</div>
  </div>
  <div class="bubble" id="bubble"></div>
- <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="An illustrated hostel room. Each object opens a part of the study.">
+ <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="An animated hostel room. Each object opens a part of the study.">
   <defs>
-   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FB4D0"/><stop offset=".6" stop-color="#F0C9A0"/><stop offset="1" stop-color="#E9A27B"/></linearGradient>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FA7C6"/><stop offset=".6" stop-color="#F0C9A0"/><stop offset="1" stop-color="#E9A27B"/></linearGradient>
    <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCD38A"/><stop offset="1" stop-color="#C25B3F"/></linearGradient>
-   <radialGradient id="lamp" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".55"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient>
+   <radialGradient id="lampg" cx=".5" cy=".1" r=".9"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".6"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient>
+   <radialGradient id="ring" cx=".5" cy=".5" r=".5"><stop offset=".6" stop-color="#FFF6DA" stop-opacity="0"/><stop offset=".8" stop-color="#FFF6DA" stop-opacity=".9"/><stop offset="1" stop-color="#FFF6DA" stop-opacity="0"/></radialGradient>
    <pattern id="cork" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#C9955F"/><circle cx="3" cy="3" r="1" fill="#B07F4C"/><circle cx="8" cy="7" r="1" fill="#D9A974"/></pattern>
+   <clipPath id="winclip"><rect x="1106" y="86" width="368" height="328"/></clipPath>
+   <clipPath id="tvclip"><rect x="548" y="392" width="244" height="138" rx="6"/></clipPath>
+   <clipPath id="lapclip"><rect x="1150" y="480" width="170" height="98"/></clipPath>
   </defs>
-  <!-- wall and floor -->
+  <!-- wall, floor -->
   <rect width="1600" height="900" fill="#B9CCD6"/>
-  <rect y="0" width="1600" height="40" fill="#A7BDC9"/>
+  <rect width="1600" height="40" fill="#A7BDC9"/>
   <rect y="640" width="1600" height="260" fill="#C99A6B"/>
   <g stroke="#B7865A" stroke-width="2"><line x1="0" y1="700" x2="1600" y2="700"/><line x1="0" y1="770" x2="1600" y2="770"/><line x1="0" y1="850" x2="1600" y2="850"/></g>
   <rect y="632" width="1600" height="12" fill="#8B5E3C"/>
+  <!-- fairy lights -->
+  <path d="M0 52 Q200 92 400 56 T800 58 T1200 56 T1600 60" stroke="#5A4A44" stroke-width="2" fill="none"/>
+  <g id="lights"></g>
+  <!-- ceiling fan -->
+  <rect x="796" y="0" width="8" height="46" fill="#5A4A44"/>
+  <g transform="translate(800 56) scale(1 .22)"><g class="spin"><rect x="-150" y="-12" width="300" height="24" rx="12" fill="#E9E2D6" stroke="#5A4A44" stroke-width="3"/><rect x="-12" y="-150" width="24" height="300" rx="12" fill="#E9E2D6" stroke="#5A4A44" stroke-width="3"/></g></g>
+  <ellipse cx="800" cy="56" rx="22" ry="12" fill="#5A4A44"/>
 
-  <!-- window: discussion -->
+  <!-- window -->
   <g class="obj" data-go="window" tabindex="0" role="link" aria-label="Window: Discussion">
    <rect x="1090" y="70" width="400" height="360" fill="#F2EDE4"/>
-   <rect x="1106" y="86" width="368" height="328" fill="url(#sky)"/>
-   <circle cx="1400" cy="170" r="34" fill="#FFF1C6"/>
-   <rect x="1106" y="300" width="368" height="114" fill="#B6604A" opacity=".5"/>
-   <rect x="1190" y="250" width="18" height="110" fill="#8F3A26"/><rect x="1370" y="250" width="18" height="110" fill="#8F3A26"/><rect x="1180" y="232" width="218" height="26" fill="#7A2F1F"/>
-   <text x="1289" y="251" text-anchor="middle" font-family="Work Sans" font-size="15" font-weight="600" fill="#F7E2B5" letter-spacing="3">IIT DELHI</text>
-   <rect x="1106" y="360" width="368" height="54" fill="#D7C39E"/>
-   <line x1="1106" y1="300" x2="1474" y2="300" stroke="#F2EDE4" stroke-width="0"/><line x1="1106" y1="230" x2="1474" y2="230" stroke="#F2EDE4" stroke-width="0"/>
+   <g clip-path="url(#winclip)">
+    <rect x="1106" y="86" width="368" height="328" fill="url(#sky)"/>
+    <circle cx="1400" cy="168" r="34" fill="#FFF1C6" class="glow"/>
+    <g class="drift" transform="translate(1120 0)"><ellipse cx="0" cy="130" rx="50" ry="16" fill="#fff" opacity=".85"/><ellipse cx="30" cy="120" rx="30" ry="14" fill="#fff" opacity=".85"/></g>
+    <g class="drift2" transform="translate(1180 0)"><ellipse cx="0" cy="190" rx="40" ry="12" fill="#fff" opacity=".7"/></g>
+    <g class="bird" transform="translate(1110 150)"><path class="flap" d="M0 0 q8 -8 16 0 q8 -8 16 0" stroke="#3B3843" stroke-width="2.5" fill="none"/></g>
+    <g class="bird" style="animation-delay:-6s" transform="translate(1110 180)"><path class="flap" d="M0 0 q6 -6 12 0 q6 -6 12 0" stroke="#3B3843" stroke-width="2" fill="none"/></g>
+    <rect x="1106" y="300" width="368" height="114" fill="#B6604A" opacity=".55"/>
+    <rect x="1190" y="250" width="18" height="110" fill="#8F3A26"/><rect x="1370" y="250" width="18" height="110" fill="#8F3A26"/><rect x="1180" y="232" width="218" height="26" fill="#7A2F1F"/>
+    <text x="1289" y="251" text-anchor="middle" font-family="Work Sans" font-size="15" font-weight="600" fill="#F7E2B5" letter-spacing="3">IIT DELHI</text>
+    <rect x="1106" y="360" width="368" height="54" fill="#D7C39E"/>
+   </g>
    <rect x="1076" y="424" width="428" height="18" rx="4" fill="#E4DCCD"/>
   </g>
-  <g pointer-events="none"><rect class="tagbg" x="1228" y="28" width="124" height="34" rx="17"/><text class="tag" x="1290" y="51" text-anchor="middle">Discussion</text></g>
+  <path class="sway" d="M1070 60 h70 v372 q-40 -10 -70 0z" fill="#C25B3F" opacity=".92"/>
+  <path class="sway sway2" d="M1440 60 h70 v372 q-30 -10 -70 0z" fill="#C25B3F" opacity=".92"/>
+  <rect x="1060" y="52" width="460" height="10" rx="5" fill="#5A4A44"/>
+  <g class="tagg" pointer-events="none"><rect class="tagbg" x="1228" y="372" width="124" height="34" rx="17"/><text class="tag" x="1290" y="395" text-anchor="middle">Discussion</text></g>
 
-  <!-- map poster: design -->
+  <!-- map poster -->
   <g class="obj" data-go="design" tabindex="0" role="link" aria-label="Campus map: Design" transform="translate(0 140)">
    <rect x="90" y="110" width="230" height="250" fill="#FFFCF5" stroke="#23222A" stroke-width="3"/>
    <rect x="106" y="126" width="198" height="190" fill="#E6DCC3"/>
    <path d="M120 250 Q170 200 210 230 T300 190" stroke="#B9CCD6" stroke-width="12" fill="none"/>
    <rect x="130" y="150" width="50" height="34" fill="#C25B3F" opacity=".8"/><rect x="200" y="140" width="70" height="40" fill="#C25B3F" opacity=".8"/><rect x="150" y="270" width="60" height="30" fill="#C25B3F" opacity=".8"/>
    <ellipse cx="240" cy="270" rx="44" ry="24" fill="#9DB08C"/>
-   <path d="M240 236 c-12 0 -20 9 -20 19 c0 14 20 30 20 30 s20 -16 20 -30 c0 -10 -8 -19 -20 -19z" fill="#E2A93B" stroke="#23222A" stroke-width="2"/><circle cx="240" cy="255" r="6" fill="#23222A"/>
+   <g class="bob"><path d="M240 236 c-12 0 -20 9 -20 19 c0 14 20 30 20 30 s20 -16 20 -30 c0 -10 -8 -19 -20 -19z" fill="#E2A93B" stroke="#23222A" stroke-width="2"/><circle cx="240" cy="255" r="6" fill="#23222A"/></g>
    <text x="205" y="342" text-anchor="middle" font-family="Caveat" font-size="24" fill="#23222A">campus map</text>
   </g>
-  <g pointer-events="none"><rect class="tagbg" x="150" y="507" width="110" height="34" rx="17"/><text class="tag" x="205" y="530" text-anchor="middle">Design</text></g>
+  <g class="tagg" pointer-events="none"><rect class="tagbg" x="150" y="507" width="110" height="34" rx="17"/><text class="tag" x="205" y="530" text-anchor="middle">Design</text></g>
 
-  <!-- mirror: reflexivity -->
-  <g class="obj" data-go="mirror" tabindex="0" role="link" aria-label="Mirror: Reflexivity and limitations" transform="translate(0 100)">
+  <!-- mirror -->
+  <g class="obj" data-go="mirror" tabindex="0" role="link" aria-label="Mirror: Reflexivity" transform="translate(0 100)">
    <ellipse cx="400" cy="250" rx="58" ry="92" fill="#C8A46A"/>
    <ellipse cx="400" cy="250" rx="46" ry="80" fill="#DCE7EC"/>
-   <path d="M378 200 q10 -20 26 -26" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".8"/>
+   <path d="M378 200 q10 -20 26 -26" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" class="glow"/>
   </g>
-  <g pointer-events="none"><rect class="tagbg" x="336" y="448" width="128" height="34" rx="17"/><text class="tag" x="400" y="471" text-anchor="middle">Reflexivity</text></g>
+  <g class="tagg" pointer-events="none"><rect class="tagbg" x="336" y="448" width="128" height="34" rx="17"/><text class="tag" x="400" y="471" text-anchor="middle">Reflexivity</text></g>
 
-  <!-- pinboard: contradictions -->
+  <!-- pinboard -->
   <g class="obj" data-go="board" tabindex="0" role="link" aria-label="Pinboard: Contradictions">
    <rect x="500" y="90" width="340" height="230" fill="#7A4F30"/>
    <rect x="512" y="102" width="316" height="206" fill="url(#cork)"/>
@@ -309,116 +435,150 @@ button{font:inherit;color:inherit;cursor:pointer}
    <path d="M565 130 L675 126 L775 138 M595 230 L725 234 L675 126" stroke="#B3261E" stroke-width="2.5" fill="none"/>
    <g fill="#C25B3F"><circle cx="565" cy="128" r="5"/><circle cx="675" cy="124" r="5"/><circle cx="775" cy="136" r="5"/><circle cx="595" cy="228" r="5"/><circle cx="725" cy="232" r="5"/></g>
   </g>
-  <g pointer-events="none"><rect class="tagbg" x="596" y="330" width="148" height="34" rx="17"/><text class="tag" x="670" y="353" text-anchor="middle">Contradictions</text></g>
+  <g class="tagg" pointer-events="none"><rect class="tagbg" x="596" y="330" width="148" height="34" rx="17"/><text class="tag" x="670" y="353" text-anchor="middle">Contradictions</text></g>
 
-  <!-- shelf and radio -->
-  <rect x="500" y="452" width="340" height="12" fill="#8B5E3C"/>
-  <rect x="520" y="420" width="22" height="32" fill="#2F5F8A"/><rect x="544" y="414" width="18" height="38" fill="#E2A93B"/><rect x="564" y="424" width="24" height="28" fill="#C25B3F"/>
-  <g class="obj" data-go="radio" tabindex="0" role="button" aria-label="Radio: listen to the study">
-   <rect x="640" y="380" width="160" height="72" rx="12" fill="#3B2F2A"/>
-   <circle cx="680" cy="416" r="24" fill="#E9D9B5"/><g stroke="#3B2F2A" stroke-width="2"><line x1="664" y1="416" x2="696" y2="416"/><line x1="680" y1="400" x2="680" y2="432"/><line x1="668" y1="404" x2="692" y2="428"/></g>
-   <rect x="716" y="398" width="68" height="16" rx="3" fill="#E9D9B5"/><rect x="740" y="398" width="3" height="16" fill="#C25B3F"/>
-   <circle cx="728" cy="434" r="7" fill="#E2A93B"/><circle cx="752" cy="434" r="7" fill="#E2A93B"/>
-   <line x1="780" y1="380" x2="808" y2="330" stroke="#3B2F2A" stroke-width="3"/>
+  <!-- TV on a bracket, playing vlogs -->
+  <g class="obj" data-go="tv" tabindex="0" role="link" aria-label="TV: Watch the study">
+   <rect x="660" y="540" width="20" height="30" fill="#5A4A44"/>
+   <rect x="536" y="380" width="268" height="162" rx="12" fill="#23222A"/>
+   <g clip-path="url(#tvclip)" id="tvscreen">
+    <g class="tvs" data-k="0"><rect x="548" y="392" width="244" height="138" fill="#E2A93B"/><rect x="548" y="470" width="244" height="60" fill="#C25B3F"/><rect x="600" y="440" width="12" height="60" fill="#7A2F1F"/><rect x="726" y="440" width="12" height="60" fill="#7A2F1F"/><rect x="592" y="428" width="154" height="16" fill="#5E2316"/><text x="562" y="410" font-family="IBM Plex Mono" font-size="11" fill="#23222A">day in my life</text></g>
+    <g class="tvs" data-k="1" style="display:none"><rect x="548" y="392" width="244" height="138" fill="#2F5F8A"/><circle cx="670" cy="470" r="22" fill="#FFF1C6"/><path d="M640 470 q30 -40 60 0" stroke="#fff" stroke-width="3" fill="none"/><ellipse cx="670" cy="500" rx="60" ry="10" fill="#E2A93B"/><text x="562" y="410" font-family="IBM Plex Mono" font-size="11" fill="#fff">fest food</text></g>
+    <g class="tvs" data-k="2" style="display:none"><rect x="548" y="392" width="244" height="138" fill="#7A5C9E"/><rect x="590" y="430" width="160" height="70" rx="6" fill="#FFFCF5"/><rect x="600" y="442" width="90" height="8" fill="#23222A"/><rect x="600" y="458" width="130" height="6" fill="#8A8580"/><rect x="600" y="472" width="110" height="6" fill="#8A8580"/><text x="562" y="410" font-family="IBM Plex Mono" font-size="11" fill="#fff">placement week</text></g>
+    <rect x="548" y="522" width="244" height="8" fill="rgba(0,0,0,.4)"/><rect x="548" y="522" width="0" height="8" fill="#FFE08A" id="tvbar"/>
+    <g class="blink"><circle cx="776" cy="406" r="5" fill="#E0442E"/></g>
+   </g>
+   <rect x="536" y="380" width="268" height="162" rx="12" fill="none" stroke="#3B3843" stroke-width="4"/>
   </g>
-  <g pointer-events="none"><rect class="tagbg" x="680" y="470" width="82" height="34" rx="17"/><text class="tag" x="721" y="493" text-anchor="middle">Radio</text></g>
+  <g class="tagg" pointer-events="none"><rect class="tagbg" x="584" y="580" width="172" height="34" rx="17"/><text class="tag" x="670" y="603" text-anchor="middle">Watch the study</text></g>
 
-  <!-- door with calendar -->
-  <g class="obj" data-go="credits" tabindex="0" role="link" aria-label="Door: Credits and references">
+  <!-- door, clock, calendar -->
+  <g class="obj" data-go="credits" tabindex="0" role="link" aria-label="Door: Credits">
    <rect x="880" y="220" width="170" height="420" fill="#8B5E3C"/>
    <rect x="896" y="236" width="138" height="404" fill="#9C6B45"/>
-   <circle cx="1020" cy="450" r="8" fill="#E2A93B"/>
+   <circle cx="1020" cy="470" r="8" fill="#E2A93B"/>
   </g>
-  <g pointer-events="none"><rect class="tagbg" x="912" y="560" width="106" height="34" rx="17"/><text class="tag" x="965" y="583" text-anchor="middle">Credits</text></g>
+  <g class="tagg" pointer-events="none"><rect class="tagbg" x="912" y="560" width="106" height="34" rx="17"/><text class="tag" x="965" y="583" text-anchor="middle">Credits</text></g>
+  <circle cx="965" cy="150" r="34" fill="#FFFCF5" stroke="#23222A" stroke-width="4"/>
+  <g stroke="#23222A" stroke-width="3" stroke-linecap="round"><line x1="965" y1="150" x2="965" y2="128"/><line x1="965" y1="150" x2="980" y2="156"/></g>
+  <line class="tick" x1="965" y1="150" x2="965" y2="122" stroke="#C25B3F" stroke-width="1.5"/>
   <g class="obj" data-go="log" tabindex="0" role="link" aria-label="Calendar: Process">
    <rect x="910" y="266" width="110" height="130" fill="#FFFCF5" stroke="#23222A" stroke-width="2"/>
    <rect x="910" y="266" width="110" height="28" fill="#C25B3F"/>
    <text x="965" y="286" text-anchor="middle" font-family="Work Sans" font-size="14" font-weight="600" fill="#fff">NOV</text>
-   <g fill="#E1D6C3">
-    <rect x="918" y="302" width="12" height="12"/><rect x="934" y="302" width="12" height="12"/><rect x="950" y="302" width="12" height="12"/><rect x="966" y="302" width="12" height="12"/><rect x="982" y="302" width="12" height="12"/><rect x="998" y="302" width="12" height="12"/>
-    <rect x="918" y="320" width="12" height="12"/><rect x="934" y="320" width="12" height="12"/><rect x="950" y="320" width="12" height="12" fill="#E2A93B"/><rect x="966" y="320" width="12" height="12"/><rect x="982" y="320" width="12" height="12"/><rect x="998" y="320" width="12" height="12"/>
-    <rect x="918" y="338" width="12" height="12"/><rect x="934" y="338" width="12" height="12"/><rect x="950" y="338" width="12" height="12"/><rect x="966" y="338" width="12" height="12" fill="#C25B3F"/><rect x="982" y="338" width="12" height="12"/><rect x="998" y="338" width="12" height="12"/>
-    <rect x="918" y="356" width="12" height="12"/><rect x="934" y="356" width="12" height="12" fill="#C25B3F"/><rect x="950" y="356" width="12" height="12"/><rect x="966" y="356" width="12" height="12"/><rect x="982" y="356" width="12" height="12"/><rect x="998" y="356" width="12" height="12"/>
-   </g>
+   <g id="calmini"></g>
   </g>
-  <g pointer-events="none"><rect class="tagbg" x="915" y="406" width="100" height="34" rx="17"/><text class="tag" x="965" y="429" text-anchor="middle">Process</text></g>
+  <g class="tagg" pointer-events="none"><rect class="tagbg" x="915" y="406" width="100" height="34" rx="17"/><text class="tag" x="965" y="429" text-anchor="middle">Process</text></g>
 
-  <!-- bed with phone: findings -->
+  <!-- bed -->
   <rect x="40" y="520" width="40" height="230" fill="#8B5E3C"/>
   <rect x="60" y="600" width="520" height="110" rx="10" fill="#8B5E3C"/>
   <rect x="70" y="560" width="500" height="80" rx="18" fill="#F6EFE2"/>
   <path d="M200 560 h370 a18 18 0 0 1 18 18 v74 h-388z" fill="#E2A93B"/>
   <g stroke="#C9902A" stroke-width="3"><line x1="250" y1="560" x2="250" y2="652"/><line x1="320" y1="560" x2="320" y2="652"/><line x1="390" y1="560" x2="390" y2="652"/><line x1="460" y1="560" x2="460" y2="652"/><line x1="530" y1="560" x2="530" y2="652"/></g>
   <rect x="86" y="546" width="110" height="48" rx="20" fill="#FFFCF5"/>
-  <g class="obj" data-go="reels" tabindex="0" role="link" aria-label="Phone: Findings">
-   <ellipse cx="330" cy="570" rx="70" ry="22" fill="#FFE9A8" opacity=".5"/>
-   <rect x="300" y="520" width="60" height="100" rx="10" fill="#141318" transform="rotate(-62 330 570)"/>
-   <rect x="306" y="528" width="48" height="84" rx="6" fill="url(#scr)" transform="rotate(-62 330 570)"/>
-  </g>
-  <g pointer-events="none"><rect class="tagbg" x="230" y="612" width="120" height="34" rx="17"/><text class="tag" x="290" y="635" text-anchor="middle">Findings</text></g>
 
-  <!-- desk with laptop and papers -->
+
+  <!-- Avneel on bed, vlogging: phone = Findings -->
+  <g class="char" data-c="0" tabindex="0" role="button" aria-label="Avneel, recording a vlog">
+   <g class="bob">
+    <path d="M430 650 q-6 -86 40 -90 q46 4 40 90z" fill="#2F5F8A"/>
+    <path d="M440 650 h60 l20 90 h-28 l-12 -60 l-12 60 h-28z" fill="#3B3843"/>
+    <circle cx="470" cy="532" r="29" fill="#A8734E"/>
+    <path d="M441 528 q2 -34 30 -34 q30 0 28 34 q-8 -16 -28 -16 q-20 0 -30 16z" fill="#23222A"/>
+    <rect x="452" y="526" width="15" height="10" rx="4" fill="none" stroke="#23222A" stroke-width="2"/><rect x="474" y="526" width="15" height="10" rx="4" fill="none" stroke="#23222A" stroke-width="2"/><line x1="467" y1="530" x2="474" y2="530" stroke="#23222A" stroke-width="2"/>
+    <ellipse class="talk" cx="470" cy="550" rx="6" ry="2.4" fill="#5A2E22"/>
+    <path d="M440 590 q-40 -10 -60 -40" stroke="#2F5F8A" stroke-width="16" stroke-linecap="round" fill="none"/>
+   </g>
+  </g>
+  <g class="obj" data-go="reels" tabindex="0" role="link" aria-label="Phone: Findings">
+   <g class="bob"><rect x="352" y="500" width="40" height="70" rx="7" fill="#141318" transform="rotate(-12 372 535)"/><rect x="356" y="506" width="32" height="58" rx="4" fill="url(#scr)" transform="rotate(-12 372 535)"/><g class="blink"><circle cx="368" cy="514" r="3.5" fill="#E0442E"/></g></g>
+  </g>
+  <g class="tagg" pointer-events="none"><rect class="tagbg" x="230" y="612" width="120" height="34" rx="17"/><text class="tag" x="290" y="635" text-anchor="middle">Findings</text></g>
+
+  <!-- desk, lamp, mug -->
   <rect x="1080" y="600" width="440" height="18" fill="#8B5E3C"/>
   <rect x="1096" y="618" width="16" height="240" fill="#7A4F30"/><rect x="1490" y="618" width="16" height="240" fill="#7A4F30"/>
-  <ellipse cx="1460" cy="520" rx="120" ry="110" fill="url(#lamp)"/>
+  <ellipse cx="1470" cy="560" rx="120" ry="90" fill="url(#lampg)" class="glow"/>
   <path d="M1440 600 v-70 l40 -40" stroke="#23222A" stroke-width="6" fill="none"/><path d="M1462 470 l46 10 l-12 40 z" fill="#E2A93B" stroke="#23222A" stroke-width="3"/>
+  <rect x="1094" y="566" width="30" height="34" rx="4" fill="#FFFCF5" stroke="#23222A" stroke-width="2"/>
+  <path class="steam" d="M1104 560 q-6 -10 0 -20" stroke="#fff" stroke-width="3" fill="none"/><path class="steam s2" d="M1114 560 q6 -10 0 -20" stroke="#fff" stroke-width="3" fill="none"/>
+
+  <!-- laptop: editing timeline -->
   <g class="obj" data-go="question" tabindex="0" role="link" aria-label="Laptop: Research question">
    <path d="M1120 600 l20 -12 h190 l20 12z" fill="#55525C"/>
    <rect x="1140" y="470" width="190" height="118" rx="8" fill="#23222A"/>
-   <rect x="1150" y="480" width="170" height="98" rx="3" fill="#FFFCF5"/>
-   <rect x="1162" y="494" width="110" height="7" fill="#23222A"/><rect x="1162" y="510" width="140" height="5" fill="#B4433B"/><rect x="1162" y="522" width="120" height="5" fill="#B4433B"/><rect x="1162" y="538" width="146" height="5" fill="#1E5E39"/><rect x="1162" y="550" width="100" height="5" fill="#1E5E39"/>
+   <g clip-path="url(#lapclip)">
+    <rect x="1150" y="480" width="170" height="98" fill="#2B2A33"/>
+    <rect x="1158" y="486" width="76" height="44" fill="url(#scr)"/>
+    <rect x="1240" y="486" width="72" height="8" fill="#55525C"/><rect x="1240" y="500" width="50" height="6" fill="#55525C"/>
+    <g><rect x="1154" y="540" width="40" height="10" fill="#E2A93B"/><rect x="1196" y="540" width="56" height="10" fill="#C25B3F"/><rect x="1254" y="540" width="60" height="10" fill="#7A5C9E"/></g>
+    <g fill="#5E8FBF"><rect x="1154" y="556" width="3" height="8"/><rect x="1160" y="553" width="3" height="14"/><rect x="1166" y="557" width="3" height="6"/><rect x="1172" y="552" width="3" height="16"/><rect x="1178" y="555" width="3" height="10"/><rect x="1184" y="557" width="3" height="6"/><rect x="1190" y="553" width="3" height="14"/><rect x="1196" y="556" width="3" height="8"/><rect x="1202" y="552" width="3" height="16"/><rect x="1208" y="556" width="3" height="8"/><rect x="1214" y="554" width="3" height="12"/><rect x="1220" y="557" width="3" height="6"/><rect x="1226" y="553" width="3" height="14"/><rect x="1232" y="555" width="3" height="10"/><rect x="1238" y="552" width="3" height="16"/><rect x="1244" y="556" width="3" height="8"/><rect x="1250" y="554" width="3" height="12"/><rect x="1256" y="557" width="3" height="6"/><rect x="1262" y="553" width="3" height="14"/><rect x="1268" y="556" width="3" height="8"/><rect x="1274" y="552" width="3" height="16"/><rect x="1280" y="555" width="3" height="10"/><rect x="1286" y="557" width="3" height="6"/><rect x="1292" y="553" width="3" height="14"/><rect x="1298" y="556" width="3" height="8"/><rect x="1304" y="554" width="3" height="12"/></g>
+    <rect class="playhead" x="1156" y="534" width="2" height="38" fill="#FFE08A"/>
+   </g>
   </g>
-  <g pointer-events="none"><rect class="tagbg" x="1145" y="430" width="180" height="34" rx="17"/><text class="tag" x="1235" y="453" text-anchor="middle">Research question</text></g>
+  <g class="tagg" pointer-events="none"><rect class="tagbg" x="1145" y="430" width="180" height="34" rx="17"/><text class="tag" x="1235" y="453" text-anchor="middle">Research question</text></g>
   <g class="obj" data-go="analysis" tabindex="0" role="link" aria-label="Transcripts: Analysis">
    <rect x="1356" y="586" width="110" height="16" fill="#FFFCF5" stroke="#C9BFAE" transform="rotate(-4 1410 594)"/>
    <rect x="1350" y="578" width="110" height="14" fill="#FFFCF5" stroke="#C9BFAE" transform="rotate(3 1405 585)"/>
    <rect x="1360" y="570" width="100" height="12" fill="#FFF1C9" stroke="#C9BFAE"/>
    <rect x="1430" y="560" width="40" height="8" rx="3" fill="#E2A93B" transform="rotate(-20 1450 564)"/>
   </g>
-  <g pointer-events="none"><rect class="tagbg" x="1344" y="628" width="112" height="34" rx="17"/><text class="tag" x="1400" y="651" text-anchor="middle">Analysis</text></g>
+  <g class="tagg" pointer-events="none"><rect class="tagbg" x="1344" y="628" width="112" height="34" rx="17"/><text class="tag" x="1400" y="651" text-anchor="middle">Analysis</text></g>
 
-  <!-- characters -->
-  <g class="char" data-c="1" tabindex="0" role="button" aria-label="Vanshija">
+  <!-- Vanshija at desk, editing -->
+  <g class="char" data-c="1" tabindex="0" role="button" aria-label="Vanshija, editing a video">
    <rect x="1250" y="690" width="90" height="12" fill="#55525C"/><rect x="1290" y="700" width="10" height="120" fill="#55525C"/><rect x="1260" y="820" width="70" height="8" rx="4" fill="#55525C"/>
-   <path d="M1258 690 q-6 -80 37 -84 q43 4 37 84z" class="body" fill="#C25B3F"/>
+   <path d="M1258 690 q-6 -80 37 -84 q43 4 37 84z" fill="#C25B3F"/>
    <path d="M1268 690 l-10 110 h22 l12 -110z M1322 690 l10 110 h-22 l-12 -110z" fill="#2F5F8A"/>
-   <circle cx="1295" cy="580" r="28" fill="#B9825B"/>
+   <g class="tap"><path d="M1270 640 q-40 -10 -60 -40" stroke="#C25B3F" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="1208" cy="598" r="8" fill="#B9825B"/></g>
+   <g class="bob"><circle cx="1295" cy="580" r="28" fill="#B9825B"/>
    <path d="M1266 582 q-2 -40 31 -40 q32 0 28 40 q-4 -18 -28 -22 q-24 4 -31 22z" fill="#23222A"/><path d="M1320 584 q12 40 2 76 q-10 -8 -8 -60z" fill="#23222A"/>
    <circle cx="1285" cy="584" r="2.6" fill="#23222A"/><circle cx="1305" cy="584" r="2.6" fill="#23222A"/><path d="M1288 596 q7 5 14 0" stroke="#23222A" stroke-width="2" fill="none"/>
+   <path d="M1268 560 q27 -30 54 0" stroke="#3B3843" stroke-width="5" fill="none"/><rect x="1262" y="568" width="10" height="16" rx="4" fill="#3B3843"/><rect x="1318" y="568" width="10" height="16" rx="4" fill="#3B3843"/></g>
   </g>
-  <g class="char" data-c="0" tabindex="0" role="button" aria-label="Avneel">
-   <path d="M430 650 q-6 -86 40 -90 q46 4 40 90z" class="body" fill="#2F5F8A"/>
-   <path d="M440 650 h60 l20 90 h-28 l-12 -60 l-12 60 h-28z" fill="#3B3843"/>
-   <circle cx="470" cy="532" r="29" fill="#A8734E"/>
-   <path d="M441 528 q2 -34 30 -34 q30 0 28 34 q-8 -16 -28 -16 q-20 0 -30 16z" fill="#23222A"/>
-   <rect x="452" y="526" width="15" height="10" rx="4" fill="none" stroke="#23222A" stroke-width="2"/><rect x="474" y="526" width="15" height="10" rx="4" fill="none" stroke="#23222A" stroke-width="2"/><line x1="467" y1="530" x2="474" y2="530" stroke="#23222A" stroke-width="2"/>
-   <path d="M462 548 q8 5 16 0" stroke="#23222A" stroke-width="2" fill="none"/>
-  </g>
-  <g class="char" data-c="2" tabindex="0" role="button" aria-label="Preeti">
+
+  <!-- Preeti on beanbag, eating on camera -->
+  <g transform="translate(900 770)"><line x1="-14" y1="70" x2="0" y2="0" stroke="#5A4A44" stroke-width="3"/><line x1="14" y1="70" x2="0" y2="0" stroke="#5A4A44" stroke-width="3"/><rect x="-14" y="-40" width="28" height="48" rx="5" fill="#141318"/><rect x="-10" y="-36" width="20" height="40" rx="3" fill="url(#scr)"/><g class="blink"><circle cx="-6" cy="-30" r="3" fill="#E0442E"/></g></g>
+  <g class="char" data-c="2" tabindex="0" role="button" aria-label="Preeti, eating on camera">
    <ellipse cx="760" cy="820" rx="100" ry="50" fill="#E2A93B"/><ellipse cx="760" cy="806" rx="86" ry="36" fill="#EDBB55"/>
-   <path d="M722 800 q-4 -76 38 -80 q42 4 38 80z" class="body" fill="#7A5C9E"/>
+   <path d="M722 800 q-4 -76 38 -80 q42 4 38 80z" fill="#7A5C9E"/>
    <path d="M730 800 q30 30 80 10 l40 30 l-10 14 l-50 -26 q-40 10 -70 -10z" fill="#3B3843"/>
-   <circle cx="760" cy="690" r="28" fill="#C28F69"/>
+   <ellipse cx="786" cy="770" rx="26" ry="12" fill="#FFFCF5" stroke="#23222A" stroke-width="2"/><path d="M764 768 q22 8 44 0" stroke="#E2A93B" stroke-width="4" fill="none"/>
+   <path class="steam" d="M778 756 q-6 -10 0 -20" stroke="#fff" stroke-width="3" fill="none"/><path class="steam s2" d="M790 756 q6 -10 0 -20" stroke="#fff" stroke-width="3" fill="none"/><path class="steam s3" d="M784 756 q-4 -12 2 -22" stroke="#fff" stroke-width="3" fill="none"/>
+   <g class="eat"><path d="M790 770 q-10 -30 -24 -54" stroke="#7A5C9E" stroke-width="13" stroke-linecap="round" fill="none"/><line x1="768" y1="720" x2="782" y2="690" stroke="#8B5E3C" stroke-width="3"/><line x1="772" y1="722" x2="788" y2="692" stroke="#8B5E3C" stroke-width="3"/></g>
+   <g class="bob"><circle cx="760" cy="690" r="28" fill="#C28F69"/>
    <path d="M731 694 q-4 -40 30 -40 q32 0 28 40 q-6 -20 -28 -24 q-22 4 -30 24z" fill="#2C2228"/><circle cx="760" cy="650" r="12" fill="#2C2228"/>
-   <circle cx="750" cy="694" r="2.6" fill="#23222A"/><circle cx="770" cy="694" r="2.6" fill="#23222A"/><path d="M753 706 q7 5 14 0" stroke="#23222A" stroke-width="2" fill="none"/>
+   <circle cx="750" cy="694" r="2.6" fill="#23222A"/><circle cx="770" cy="694" r="2.6" fill="#23222A"/><ellipse class="talk" cx="760" cy="707" rx="5" ry="2.2" fill="#5A2E22"/></g>
   </g>
-  <rect x="1100" y="380" width="1" height="1" fill="none"/>
  </svg>
  <nav class="roomlist" aria-label="All parts">
-  <a href="#question">Research question</a><a href="#design">Design</a><a href="#analysis">Analysis</a><a href="#reels">Findings</a><a href="#board">Contradictions</a><a href="#window">Discussion</a><a href="#mirror">Reflexivity</a><a href="#log">Process</a><a href="#credits">Credits</a>
+  <a href="#tv">Watch the study</a><a href="#question">Research question</a><a href="#design">Design</a><a href="#analysis">Analysis</a><a href="#reels">Findings</a><a href="#board">Contradictions</a><a href="#window">Discussion</a><a href="#mirror">Reflexivity</a><a href="#log">Process</a><a href="#credits">Credits</a>
  </nav>
+</section>
+
+<!-- ======================= TV ======================= -->
+<section class="page" id="tv">
+ <div class="ptitle"><span class="mono" style="color:#C9C0B2">On the TV</span><h2>Watch the study</h2><p>Five short episodes, narrated with subtitles. Turn the knob or pick an episode. With sound off, the subtitles play on their own.</p></div>
+ <div class="pbody">
+  <div class="tvset">
+   <div class="screen"><div class="prog"><i id="tvprog"></i></div><svg id="tvsvg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="subs" id="subs"><span>Choose an episode to begin.</span></div></div>
+   <div class="ctl"><div class="knob" id="knob"></div><div id="eps" style="display:flex;flex-direction:column;gap:6px"></div><button class="playbtn" id="tvplay">Play</button></div>
+  </div>
+  <div class="nextnav"><a href="#room" style="color:#F6EFE2">Back to the room</a><a href="#question" style="color:#F6EFE2">Next: Research question →</a></div>
+ </div>
 </section>
 
 <!-- ======================= QUESTION ======================= -->
 <section class="page" id="question" style="background:#E9EEF2">
- <div class="ptitle"><span class="mono">On the laptop</span><h2>Research question</h2><p>The question went through four versions. Each was tested against Agee's (2009) four faults: a yes/no question, one too broad, one that leads, and one that packs several questions into one. Open the version history.</p></div>
+ <div class="ptitle"><span class="mono">On the laptop</span><h2>Research question</h2><p>The question went through four versions. Each was tested against Agee's (2009) four faults: a yes/no question, one too broad, one that leads, and one that packs several questions into one. Open the version history and watch each revision being made.</p></div>
  <div class="pbody">
   <div class="docwrap">
-   <div class="docbar"><i></i><i></i><i></i><span style="margin-left:8px">research question · shared document</span></div>
+   <div class="docbar"><i></i><i></i><i></i><span style="margin-left:8px">research question · shared document</span><div class="avs"><span style="background:#2F5F8A">A</span><span style="background:#C25B3F">V</span><span style="background:#7A5C9E">P</span></div></div>
    <div class="docmain" id="docmain"></div>
    <div class="vh"><h3>Version history</h3><div id="vh"></div></div>
   </div>
-  <div class="nextnav"><a href="#room">Back to the room</a><a href="#design">Next: Design →</a></div>
+  <div class="nextnav"><a href="#tv">← Watch the study</a><a href="#design">Next: Design →</a></div>
  </div>
 </section>
 
@@ -434,53 +594,51 @@ button{font:inherit;color:inherit;cursor:pointer}
       <path d="M0 250 Q140 170 260 220 T520 160" stroke="#B9CCD6" stroke-width="28" fill="none"/>
       <g fill="#C25B3F" opacity=".75"><rect x="40" y="40" width="110" height="70"/><rect x="190" y="30" width="150" height="80"/><rect x="380" y="50" width="100" height="90"/><rect x="60" y="290" width="120" height="60"/><rect x="380" y="270" width="110" height="80"/></g>
       <ellipse cx="270" cy="300" rx="90" ry="44" fill="#9DB08C"/>
-      <text x="270" y="356" text-anchor="middle" font-family="Caveat" font-size="24" fill="#23222A">Mechanical Lawns</text>
+      <text x="270" y="358" text-anchor="middle" font-family="Caveat" font-size="24" fill="#23222A">Mechanical Lawns</text>
       <g id="pins"></g>
      </svg>
     </div>
-    <p style="margin-top:14px"><b>Seven creators</b>, chosen purposively: current IIT Delhi students who make content related to the institute on YouTube or Instagram (Creswell &amp; Poth, 2018; Mills et al., 2010), found through keyword searches on both platforms. They span B.Tech, M.Tech and PhD students. Interviews were semi-structured, 35–45 minutes, held in person, mostly on the Mechanical Lawns. Participants' public videos were read alongside the transcripts. By the seventh interview, responses were largely recurring.</p>
+    <p style="margin-top:14px"><b>Seven creators</b>, chosen purposively: current IIT Delhi students who make content related to the institute on YouTube or Instagram (Creswell &amp; Poth, 2018; Mills et al., 2010), found through keyword searches on both platforms. They span B.Tech, M.Tech and PhD students. Interviews were semi-structured, 35–45 minutes, held in person, mostly on the Mechanical Lawns. Public videos were read alongside the transcripts. By the seventh interview, responses were largely recurring.</p>
    </div>
-   <div>
-    <div class="clip"><div class="form">
-     <span class="mono">Consent form · tick each item to see how we handled it</span>
-     <div id="consent" style="margin-top:8px"></div>
-    </div></div>
-   </div>
+   <div><div class="clip"><div class="form">
+    <span class="mono">Consent form · tick each item to see how it was handled</span>
+    <div id="consent" style="margin-top:8px"></div>
+   </div></div></div>
   </div>
-  <h3 style="margin-top:40px">Choosing an approach</h3>
+  <h3 style="margin-top:44px">Choosing an approach</h3>
   <p style="color:var(--ink2);margin-top:6px">Creswell and Poth describe five approaches. Select each to see why it did or did not fit.</p>
   <div class="jars" id="jars"></div>
-  <div class="cardx" id="appnote" style="margin-top:14px"></div>
+  <div class="cardx" id="appnote" style="margin-top:34px"></div>
   <div class="nextnav"><a href="#question">← Research question</a><a href="#analysis">Next: Analysis →</a></div>
  </div>
 </section>
 
 <!-- ======================= ANALYSIS ======================= -->
 <section class="page" id="analysis" style="background:#EFE4D3">
- <div class="ptitle"><span class="mono">The transcripts on the desk</span><h2>Analysis</h2><p>Transcripts were made with Otter.ai, checked against the recordings, anonymised, printed and colour-coded by hand, then moved to a shared coding sheet (Saldaña, 2016). Try it: select a highlighted line, then the category you would put it in.</p></div>
+ <div class="ptitle"><span class="mono">The transcripts on the desk</span><h2>Analysis</h2><p>Transcripts were made with Otter.ai, checked against the recordings, anonymised, printed and colour-coded by hand, then moved to a shared coding sheet (Saldaña, 2016). Try it: select a line on the transcript, then the category you would file it under.</p></div>
  <div class="pbody">
   <div class="desk">
    <div class="sheet" id="sheet"></div>
    <div class="binsx" id="binsx"></div>
-   <div id="sortmsg">Select a highlighted line on the transcript.</div>
+   <div id="sortmsg">Select a line on the transcript.</div>
   </div>
   <div class="tabs"><button class="tab on" data-t="m">Categories by participant</button><button class="tab" data-t="s">How the coding worked</button></div>
   <div id="tab-m" class="scroll"><table class="mtx" id="mtx"></table><p class="mono" id="mxn" style="margin-top:8px">Coded excerpts per category for the five interviews coded in full. Select a cell for the definition.</p></div>
   <div id="tab-s" style="display:none" class="cardx">
    <p>Each excerpt received an in vivo code, in the participant's own words, and an analytic code. In second-cycle coding, related codes were grouped into twelve categories. Group members first developed categories separately; most overlapped, particularly around audiences, the institute's name and what is left out, while a few were distinct and were discussed before being kept, merged or renamed.</p>
-   <p style="margin:0">A separate log recorded contradictions within and across interviews, and between what participants said and what they had posted. The categories were finally grouped into four themes, which are the findings.</p>
+   <p style="margin:0">A separate log recorded contradictions within and across interviews, and between what participants said and what they had posted. The categories were grouped into four themes, which are the findings.</p>
   </div>
   <div class="nextnav"><a href="#design">← Design</a><a href="#reels">Next: Findings →</a></div>
  </div>
 </section>
 
 <!-- ======================= REELS ======================= -->
-<section class="page" id="reels" style="background:linear-gradient(#2E3A46,#5B4A54)">
+<section class="page" id="reels">
  <div class="stagewrap">
-  <div class="side" style="color:#E9E2D6">
+  <div class="side">
    <span class="mono" style="color:#C9C0B2">On the phone</span>
-   <h2 style="color:#fff;font-size:40px;margin:8px 0 12px">Findings</h2>
-   <p>Four findings, presented in the format our participants work in. Scroll the phone, or use the list. Open <b>Comments</b> for what participants said, and <b>Detail</b> for the evidence and the exceptions.</p>
+   <h2>Findings</h2>
+   <p>Four findings, presented in the format our participants work in. Swipe the phone, use the arrow keys, or pick from the list. Open <b>Comments</b> for what participants said and <b>Detail</b> for the evidence and the exceptions.</p>
    <div class="updown"><button id="up" aria-label="Previous finding">↑</button><button id="down" aria-label="Next finding">↓</button></div>
   </div>
   <div class="phone"><div class="notch"></div><div class="feed" id="feed"></div></div>
@@ -489,7 +647,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </section>
 
 <!-- ======================= BOARD ======================= -->
-<section class="page" id="board" style="background:#E7DCCB">
+<section class="page" id="board">
  <div class="ptitle"><span class="mono">The pinboard</span><h2>Contradictions</h2><p>Some accounts did not line up, within one interview or across two. We read these as the distance between how creators describe their work and how they describe doing it. Select a pair for our reading.</p></div>
  <div class="pbody">
   <div class="filters" id="cf"></div>
@@ -499,17 +657,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 </section>
 
 <!-- ======================= WINDOW ======================= -->
-<section class="page" id="window" style="background:#DCE5EA">
+<section class="page" id="window">
  <div class="ptitle"><span class="mono">Out of the window</span><h2>Discussion</h2><p>Read together, the findings describe content shaped by the creator's relationships with the institution, the audience and the platform. The model is drawn on the glass; select a line.</p></div>
  <div class="pbody">
   <div class="g2" style="align-items:start">
    <div class="winframe">
     <svg viewBox="0 0 600 520" aria-label="Model linking institution, creator, audience and platform">
+     <g class="drift"><ellipse cx="60" cy="60" rx="60" ry="18" fill="#fff" opacity=".6"/></g>
      <rect y="360" width="600" height="160" fill="#C9A47E" opacity=".6"/>
      <g opacity=".45"><rect x="120" y="140" width="26" height="230" fill="#7A2F1F"/><rect x="454" y="140" width="26" height="230" fill="#7A2F1F"/><rect x="100" y="110" width="400" height="40" fill="#7A2F1F"/></g>
      <g class="mk" id="mk">
-      <path data-e="0" d="M300 120 L300 220"/><path data-e="1" d="M350 290 L450 380"/><path data-e="2" d="M250 290 L150 380"/><path data-e="3" d="M190 420 L410 420"/><path data-e="4" d="M500 380 Q590 200 380 80"/>
-      <text data-e="0" x="314" y="178">affiliation, rules</text><text data-e="1" x="390" y="335">imagined audience</text><text data-e="2" x="40" y="320">reach, metrics</text><text data-e="3" x="300" y="465" text-anchor="middle">what performs shapes what is wanted</text><text data-e="4" x="480" y="200">image of IIT</text>
+      <path data-e="0" d="M300 104 L300 222"/><path data-e="1" d="M350 290 L450 382"/><path data-e="2" d="M250 290 L150 382"/><path data-e="3" d="M190 414 L410 414"/><path data-e="4" d="M500 382 Q590 200 385 72"/>
+      <text data-e="0" x="314" y="170">affiliation, rules</text><text data-e="1" x="392" y="336">imagined audience</text><text data-e="2" x="46" y="336">reach, metrics</text><text data-e="3" x="300" y="470" text-anchor="middle">what performs shapes what is wanted</text><text data-e="4" x="482" y="200">image of IIT</text>
       <g class="nd"><rect x="215" y="40" width="170" height="64" rx="12"/><text x="300" y="84" text-anchor="middle">Institution</text></g>
       <g class="nd"><rect x="225" y="222" width="150" height="66" rx="33"/><text x="300" y="266" text-anchor="middle">Creator</text></g>
       <g class="nd"><rect x="410" y="382" width="160" height="64" rx="12"/><text x="490" y="425" text-anchor="middle">Audience</text></g>
@@ -531,36 +690,39 @@ button{font:inherit;color:inherit;cursor:pointer}
 </section>
 
 <!-- ======================= MIRROR ======================= -->
-<section class="page" id="mirror" style="background:#E4E9EC">
- <div class="ptitle"><span class="mono">The mirror</span><h2>Reflexivity and limitations</h2><p>As IIT Delhi students studying IIT Delhi students, we were insiders and researchers at once. Wipe each line of the mirror to read it.</p></div>
+<section class="page" id="mirror">
+ <div class="ptitle"><span class="mono">The mirror</span><h2>Reflexivity and limitations</h2><p>As IIT Delhi students studying IIT Delhi students, we were insiders and researchers at once. The mirror has fogged up. Drag across it to wipe it clear.</p></div>
  <div class="pbody">
   <div class="mirrorwrap">
-   <div class="mirror" id="fogs"></div>
-   <div class="lims"><h3>Limitations</h3><ul style="padding-left:20px;margin:8px 0 0">
-    <li>Seven purposively selected creators; those who agreed may be the more confident or successful.</li>
-    <li>No viewers were interviewed, so accounts of audiences could not be checked.</li>
-    <li>Interviews capture descriptions of practice, not observed filming or editing.</li>
-    <li>Deleted or unpublished content could not be examined.</li>
-    <li>Search found only creators who name IIT Delhi publicly.</li>
-    <li>A small, public group at one institute is hard to anonymise fully.</li>
-   </ul></div>
+   <div class="mirror" id="mirrorbox"><div id="rfs"></div><canvas id="fog"></canvas><div class="wipehint" id="wipehint">drag to wipe</div></div>
+   <div>
+    <div class="lims"><h3>Limitations</h3><ul style="padding-left:20px;margin:8px 0 0">
+     <li>Seven purposively selected creators; those who agreed may be the more confident or successful.</li>
+     <li>No viewers were interviewed, so accounts of audiences could not be checked.</li>
+     <li>Interviews capture descriptions of practice, not observed filming or editing.</li>
+     <li>Deleted or unpublished content could not be examined.</li>
+     <li>Search found only creators who name IIT Delhi publicly.</li>
+     <li>A small, public group at one institute is hard to anonymise fully.</li>
+    </ul></div>
+    <button class="tab" id="wipeall" style="margin-top:22px">Wipe the whole mirror</button>
+   </div>
   </div>
   <div class="nextnav"><a href="#window">← Discussion</a><a href="#log">Next: Process →</a></div>
  </div>
 </section>
 
 <!-- ======================= CALENDAR ======================= -->
-<section class="page" id="log" style="background:#F1E7D8">
- <div class="ptitle"><span class="mono">The calendar on the door</span><h2>Process</h2><p>In October the group weighed several campus topics, including the health of contract security guards, before choosing student creators. This is how November went. Select a marked day.</p></div>
+<section class="page" id="log">
+ <div class="ptitle"><span class="mono">The calendar on the door</span><h2>Process</h2><p>In October the group weighed several campus topics, including the health of contract security guards, before choosing student creators. This is how November went. Select a circled day.</p></div>
  <div class="pbody">
-  <div class="cal"><div class="calhd"><h3>November 2026</h3><span class="mono" style="color:#fff">marked days open</span></div><div class="calgrid" id="calgrid"></div></div>
+  <div class="cal"><div class="calhd"><h3>November 2026</h3><span class="mono" style="color:#fff">circled days open</span></div><div class="calgrid" id="calgrid"></div></div>
   <div class="cardx" id="calnote"></div>
   <div class="nextnav"><a href="#mirror">← Reflexivity</a><a href="#credits">Next: Credits →</a></div>
  </div>
 </section>
 
 <!-- ======================= CREDITS ======================= -->
-<section class="page" id="credits" style="background:#E9E1D2">
+<section class="page" id="credits">
  <div class="ptitle"><span class="mono">Through the door</span><h2>Credits</h2><p>Group project for SPL 7750 Qualitative Research Methods, School of Public Policy, IIT Delhi. We thank the seven creators who gave their time. Participants are identified by number only; channel names and identifying details are omitted.</p></div>
  <div class="pbody">
   <div class="crew" id="crew"></div>
@@ -577,49 +739,132 @@ button{font:inherit;color:inherit;cursor:pointer}
  </div>
 </section>
 
-<!-- ======================= RADIO PANEL ======================= -->
-<div id="radio" role="dialog" aria-label="Radio">
- <div class="top"><b style="font-family:var(--display);font-size:18px">Radio</b><button class="x" id="rclose" aria-label="Close radio">×</button></div>
- <div class="dial"><div class="needle" id="needle"></div></div>
- <div class="tracks" id="tracks"></div>
- <div class="cap" id="rcap">Choose a track. The radio reads the study aloud using your browser's voice.</div>
- <div class="ctrl"><button id="rstop">Stop</button><button id="rmusic">Background tune: off</button></div>
-</div>
-
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const esc=s=>String(s);
+const NS="http://www.w3.org/2000/svg";
+
+/* ================= SOUND ENGINE (synthesised, no files) ================= */
+const SND={ctx:null,on:false,master:null,amb:null,
+ init(){if(this.ctx)return;try{this.ctx=new (window.AudioContext||window.webkitAudioContext)();this.master=this.ctx.createGain();this.master.gain.value=.9;this.master.connect(this.ctx.destination)}catch(e){}},
+ t(){return this.ctx.currentTime},
+ tone(f,d=.12,type="sine",v=.15,f2){if(!this.on||!this.ctx)return;const o=this.ctx.createOscillator(),g=this.ctx.createGain(),t=this.t();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(this.master);o.start(t);o.stop(t+d+.05)},
+ noise(d=.2,freq=1200,v=.12,type="bandpass",q=1){if(!this.on||!this.ctx)return;const b=this.ctx.createBuffer(1,this.ctx.sampleRate*d,this.ctx.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;const s=this.ctx.createBufferSource(),f=this.ctx.createBiquadFilter(),g=this.ctx.createGain(),t=this.t();s.buffer=b;f.type=type;f.frequency.value=freq;f.Q.value=q;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(this.master);s.start(t)},
+ hover(){this.tone(1400,.05,"sine",.04)},
+ click(){this.tone(620,.09,"triangle",.12,880)},
+ whoosh(){this.noise(.35,900,.12,"bandpass",.7)},
+ pin(){this.tone(1800,.06,"square",.04);this.noise(.05,3000,.08,"highpass")},
+ type(){this.noise(.03,2500+Math.random()*1500,.08,"bandpass",2)},
+ pen(){this.noise(.18,3200,.06,"bandpass",3)},
+ squeak(){this.tone(900+Math.random()*500,.08,"sine",.03,1500)},
+ flip(){this.noise(.22,1800,.1,"bandpass",.8)},
+ swipe(){this.noise(.25,1400,.08,"bandpass",.6);this.tone(500,.15,"sine",.05,900)},
+ rec(){this.tone(1046,.12,"sine",.08);setTimeout(()=>this.tone(1318,.14,"sine",.08),130)},
+ chime(){[523,659,784].forEach((f,i)=>setTimeout(()=>this.tone(f,.4,"sine",.06),i*90))},
+ drop(){this.tone(700,.18,"sine",.08,250)},
+ ambient(start){if(!this.ctx)return;if(start&&!this.amb){const ctx=this.ctx,g=ctx.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(1,ctx.currentTime+2);g.connect(this.master);
+   const len=ctx.sampleRate*2,b=ctx.createBuffer(1,len,ctx.sampleRate),a=b.getChannelData(0);let last=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+.02*w)/1.02;a[i]=last*3.5}
+   const fan=ctx.createBufferSource();fan.buffer=b;fan.loop=true;const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=420;const fg=ctx.createGain();fg.gain.value=.11;
+   const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=3.2;lg.gain.value=.03;lfo.connect(lg);lg.connect(fg.gain);lfo.start();fan.connect(lp);lp.connect(fg);fg.connect(g);fan.start();
+   const pad=ctx.createGain();pad.gain.value=.035;pad.connect(g);const chords=[[220,277.18,329.63],[196,246.94,293.66],[174.61,220,261.63],[196,246.94,329.63]];let k=0;
+   const play=()=>{const t=ctx.currentTime;chords[k%4].forEach(f=>{const o=ctx.createOscillator(),og=ctx.createGain();o.type="sine";o.frequency.value=f;og.gain.setValueAtTime(0,t);og.gain.linearRampToValueAtTime(.5,t+1);og.gain.linearRampToValueAtTime(0,t+4.6);o.connect(og);og.connect(pad);o.start(t);o.stop(t+5)});k++};
+   play();const iv=setInterval(play,4500);
+   const bird=()=>{if(!this.on)return;const n=2+Math.floor(Math.random()*3);for(let i=0;i<n;i++)setTimeout(()=>this.tone(2600+Math.random()*900,.09,"sine",.025,3400+Math.random()*600),i*130)};const bi=setInterval(()=>{if(Math.random()<.5)bird()},5200);
+   this.amb={g,stop:()=>{clearInterval(iv);clearInterval(bi);g.gain.linearRampToValueAtTime(0,ctx.currentTime+.6);setTimeout(()=>{try{fan.stop();lfo.stop()}catch(e){}g.disconnect()},800)}}}
+  if(!start&&this.amb){this.amb.stop();this.amb=null}},
+ set(on){this.init();this.on=on;if(this.ctx&&this.ctx.state==="suspended")this.ctx.resume();this.ambient(on&&curPage==="room");$("#snd").textContent=on?"Sound: on":"Sound: off";$("#snd").setAttribute("aria-pressed",on);if(!on)speech.stop()}
+};
+$("#snd").onclick=()=>SND.set(!SND.on);
+$("#withsound").onclick=()=>{$("#door").classList.add("gone");SND.set(true);SND.chime()};
+$("#nosound").onclick=()=>{$("#door").classList.add("gone");SND.set(false)};
+document.addEventListener("click",e=>{if(e.target.closest("a,button,.obj,.char,.ev,.pair,.exl,.binx,.jar,.chk"))SND.click()},true);
+
+/* ================= SPEECH ================= */
+const speech={synth:window.speechSynthesis||null,voice:null,
+ pick(){if(!this.synth)return;const vs=this.synth.getVoices();this.voice=vs.find(v=>/en-IN/i.test(v.lang))||vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null},
+ say(text,onend){if(!this.synth||!SND.on){const ms=Math.max(2600,text.length*58);const t=setTimeout(onend,ms);this._t=t;return}
+  try{this.synth.cancel();const u=new SpeechSynthesisUtterance(text);if(!this.voice)this.pick();if(this.voice)u.voice=this.voice;u.rate=.98;let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(this._g);onend()};u.onend=fin;u.onerror=fin;
+   this._g=setTimeout(fin,text.length*95+3000);this.synth.speak(u)}catch(e){this._t=setTimeout(onend,text.length*58)}},
+ stop(){clearTimeout(this._t);clearTimeout(this._g);if(this.synth)this.synth.cancel()}};
+if(speech.synth){speech.pick();speech.synth.onvoiceschanged=()=>speech.pick()}
 
 /* ================= ROUTER ================= */
-const PAGES=["room","question","design","analysis","reels","board","window","mirror","log","credits"];
-function route(){let h=(location.hash||"#room").slice(1);if(h==="radio"){openRadio();h="room";history.replaceState(null,"","#room")}if(!PAGES.includes(h))h="room";
- $$(".page").forEach(p=>p.classList.toggle("on",p.id===h));$("#back").classList.toggle("show",h!=="room");window.scrollTo(0,0);if(h==="reels")setTimeout(()=>goReel(curReel),50)}
+const PAGES=["room","tv","question","design","analysis","reels","board","window","mirror","log","credits"];
+let curPage="room";
+function route(){let h=(location.hash||"#room").slice(1);if(!PAGES.includes(h))h="room";const changed=h!==curPage;curPage=h;
+ $$(".page").forEach(p=>p.classList.toggle("on",p.id===h));$("#back").classList.toggle("show",h!=="room");window.scrollTo(0,0);
+ if(changed)SND.whoosh();SND.ambient(SND.on&&h==="room");if(h!=="tv")tvStop();
+ const init=ENTER[h];if(init)init()}
+$("#back").onclick=()=>location.hash="room";
 addEventListener("hashchange",route);
+const ENTER={};
 
 /* ================= ROOM ================= */
-$$(".obj").forEach(o=>{const go=()=>{const t=o.dataset.go;if(t==="radio")openRadio();else location.hash=t};o.addEventListener("click",go);o.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
-const CREW=[["Avneel","Group member","The phone on the bed has the findings, made as reels."],["Vanshija","Group member","The laptop holds every version of our research question."],["Preeti","Group member","Turn on the radio if you would rather listen."]];
-$$(".char").forEach(c=>{const show=e=>{const k=+c.dataset.c,b=$("#bubble");b.innerHTML=`<b>${CREW[k][0]}</b>${CREW[k][2]}`;const r=c.getBoundingClientRect();b.style.left=Math.max(10,Math.min(innerWidth-270,r.left+r.width/2-125))+"px";b.style.top=Math.max(150,r.top-90)+"px";b.classList.add("on");clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove("on"),4200)};
+// fairy lights
+{const g=$("#lights");const cols=["#FFE08A","#FFB4A2","#FFF1C6","#A6D4FF"];for(let i=0;i<34;i++){const x=20+i*47,y=52+Math.sin(i*.7)*18+18;const c=document.createElementNS(NS,"circle");c.setAttribute("cx",x);c.setAttribute("cy",y);c.setAttribute("r",6);c.setAttribute("fill",cols[i%4]);c.setAttribute("class","twinkle");c.style.animationDelay=(-i*.37)+"s";g.appendChild(c)}}
+// mini calendar
+{const g=$("#calmini");let s="";for(let r=0;r<4;r++)for(let c=0;c<6;c++){const hi=(r===1&&c===2)?"#E2A93B":(r===2&&c===3)||(r===3&&c===1)?"#C25B3F":"#E1D6C3";s+=`<rect x="${918+c*16}" y="${302+r*18}" width="12" height="12" fill="${hi}"/>`}g.innerHTML=s}
+// TV loop in the room
+{let k=0,w=0;setInterval(()=>{w+=2;if(w>244){w=0;k=(k+1)%3;$$("#tvscreen .tvs").forEach(t=>t.style.display=+t.dataset.k===k?"":"none")}$("#tvbar").setAttribute("width",w)},60)}
+$$(".obj").forEach(o=>{const go=()=>location.hash=o.dataset.go;o.addEventListener("click",go);o.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});o.addEventListener("mouseenter",()=>SND.hover())});
+const CREW=[["Avneel","Recording a vlog. The phone in his hand has the findings, made as reels."],["Vanshija","Editing. The laptop holds every version of the research question."],["Preeti","Eating on camera. The TV plays the whole study as short episodes."]];
+$$(".char").forEach(c=>{const show=()=>{const k=+c.dataset.c,b=$("#bubble");b.innerHTML=`<b>${CREW[k][0]}</b>${CREW[k][1]}`;const r=c.getBoundingClientRect();b.style.left=Math.max(10,Math.min(innerWidth-270,r.left+r.width/2-125))+"px";b.style.top=Math.max(150,r.top-60)+"px";b.classList.add("on");SND.rec();clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove("on"),4500)};
  c.addEventListener("click",show);c.addEventListener("keydown",e=>{if(e.key==="Enter")show()})});
+
+/* ================= TV EPISODES ================= */
+const SC={
+ title:(t)=>`<rect width="800" height="500" fill="#C25B3F"/><circle cx="640" cy="120" r="70" fill="#E2A93B" class="pulse"/><text x="60" y="250" font-family="Fraunces" font-size="54" font-weight="700" fill="#fff" class="fadein">${t}</text><text x="60" y="300" font-family="IBM Plex Mono" font-size="18" fill="#FCE3B4">SPL 7750 · IIT Delhi</text>`,
+ people:()=>`<rect width="800" height="500" fill="#E9F0F4"/><ellipse cx="400" cy="340" rx="330" ry="120" fill="#D8C9A8"/>`+[[150,320],[240,290],[330,280],[420,285],[510,300],[280,370],[460,375]].map(([x,y],i)=>`<g class="pop" style="animation-delay:${i*.15}s"><circle cx="${x}" cy="${y-40}" r="14" fill="#23222A"/><rect x="${x-14}" y="${y-26}" width="28" height="42" rx="12" fill="${i%2?'#C25B3F':'#2F5F8A'}"/></g>`).join("")+`<text x="400" y="80" text-anchor="middle" font-family="Fraunces" font-size="40" fill="#23222A">seven creators</text>`,
+ question:()=>`<rect width="800" height="500" fill="#FFFCF5"/><text x="60" y="160" font-family="Fraunces" font-size="30" fill="#A39D93">perform an “IIT Delhi identity”?</text><line x1="60" y1="150" x2="520" y2="150" stroke="#B4433B" stroke-width="4" class="grow"/><text x="60" y="260" font-family="Fraunces" font-size="30" fill="#1E5E39" class="fadein" style="animation-delay:1.4s;animation-fill-mode:both">develop and present their content?</text>`,
+ gate:()=>`<rect width="800" height="500" fill="#8FB4D0"/><rect y="330" width="800" height="170" fill="#D7C39E"/><rect x="230" y="140" width="40" height="200" fill="#8F3A26"/><rect x="530" y="140" width="40" height="200" fill="#8F3A26"/><rect x="200" y="110" width="400" height="50" fill="#7A2F1F"/><text x="400" y="145" text-anchor="middle" font-family="Work Sans" font-weight="600" font-size="28" fill="#F7E2B5" letter-spacing="6">IIT DELHI</text><g class="drift"><ellipse cx="100" cy="70" rx="70" ry="18" fill="#fff" opacity=".8"/></g>`,
+ views:()=>`<rect width="800" height="500" fill="#23222A"/><text x="80" y="150" font-family="IBM Plex Mono" font-size="22" fill="#C9C0B2">before IIT Delhi · about 200 views</text><rect x="80" y="170" width="12" height="30" fill="#8A8580"/><text x="80" y="270" font-family="IBM Plex Mono" font-size="22" fill="#FCE3B4">as an IIT Delhi student · millions</text><rect x="80" y="290" width="640" height="30" fill="#E2A93B" class="grow"/>`,
+ split:()=>`<rect width="400" height="500" fill="#2F5F8A"/><rect x="400" width="400" height="500" fill="#C25B3F"/><text x="200" y="120" text-anchor="middle" font-family="Fraunces" font-size="30" fill="#fff">tag on</text><text x="600" y="120" text-anchor="middle" font-family="Fraunces" font-size="30" fill="#fff">tag off</text><g class="pop"><rect x="150" y="160" width="100" height="180" rx="16" fill="#141318"/><text x="200" y="260" text-anchor="middle" font-family="Work Sans" font-size="14" fill="#fff">#IITDelhi</text></g><g class="pop" style="animation-delay:.4s"><rect x="550" y="160" width="100" height="180" rx="16" fill="#141318"/><text x="600" y="260" text-anchor="middle" font-family="Work Sans" font-size="14" fill="#fff">#relatable</text></g><text x="200" y="400" text-anchor="middle" font-family="Work Sans" font-size="18" fill="#fff">wider reach</text><text x="600" y="400" text-anchor="middle" font-family="Work Sans" font-size="18" fill="#fff">wider reach</text>`,
+ walk:()=>`<rect width="800" height="500" fill="#F0C9A0"/><rect y="330" width="800" height="170" fill="#D7C39E"/><rect x="120" y="140" width="30" height="200" fill="#8F3A26"/><rect x="320" y="140" width="30" height="200" fill="#8F3A26"/><rect x="100" y="110" width="270" height="40" fill="#7A2F1F"/><g style="animation:walkx 6s linear forwards"><circle cx="260" cy="280" r="16" fill="#23222A"/><rect x="246" y="296" width="28" height="54" rx="12" fill="#2F5F8A"/></g><style>@keyframes walkx{to{transform:translateX(420px)}}</style>`,
+ rings:()=>`<rect width="800" height="500" fill="#2F5F8A"/><g fill="none" stroke="#fff" stroke-opacity=".35" stroke-dasharray="4 8"><circle cx="400" cy="260" r="90"/><circle cx="400" cy="260" r="160"/><circle cx="400" cy="260" r="230"/></g><circle cx="400" cy="260" r="80" fill="#fff" opacity=".2" class="pulse"/><circle cx="400" cy="260" r="36" fill="#23222A"/><text x="400" y="266" text-anchor="middle" font-family="Work Sans" font-size="14" fill="#fff">creator</text>`+[["aspirants",400,60],["parents",620,220],["alumni",180,380],["missed out",620,400],["family",170,140]].map((a,i)=>`<g class="pop" style="animation-delay:${.3+i*.3}s"><circle cx="${a[1]}" cy="${a[2]}" r="14" fill="#E2A93B"/><text x="${a[1]}" y="${a[2]-22}" text-anchor="middle" font-family="Work Sans" font-weight="600" font-size="18" fill="#fff">${a[0]}</text></g>`).join(""),
+ loop:()=>`<rect width="800" height="500" fill="#7A5C9E"/><circle cx="400" cy="250" r="160" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="4"/><circle r="12" fill="#FFE08A"><animateMotion dur="5s" repeatCount="indefinite" path="M400 90 A160 160 0 1 1 399.9 90"/></circle><g font-family="Fraunces" font-size="28" fill="#fff" text-anchor="middle"><text x="400" y="74">watch</text><text x="620" y="258">get in</text><text x="400" y="452">notice a gap</text><text x="180" y="258">create</text></g>`,
+ drafts:()=>`<rect width="800" height="500" fill="#23222A"/><line x1="0" y1="250" x2="800" y2="250" stroke="#fff" stroke-opacity=".4"/><text x="40" y="40" font-family="IBM Plex Mono" font-size="16" fill="#C9C0B2">posted</text><text x="40" y="285" font-family="IBM Plex Mono" font-size="16" fill="#C9C0B2">held back</text>`+["festival food","placements","campus tour"].map((t,i)=>`<g><rect x="${40+i*250}" y="70" width="220" height="50" rx="10" fill="#E2A93B"/><text x="${60+i*250}" y="102" font-family="Work Sans" font-size="18" fill="#23222A">${t}</text></g>`).join("")+["protest","curfew-breaking","criticism of IIT"].map((t,i)=>`<g class="fall" style="--dy:200px;animation-delay:${.6+i*.5}s"><rect x="${40+i*250}" y="140" width="220" height="50" rx="10" fill="none" stroke="#C25B3F" stroke-width="3" stroke-dasharray="7 5"/><text x="${60+i*250}" y="172" font-family="Work Sans" font-size="18" fill="#fff">${t}</text></g>`).join(""),
+ stage:()=>`<rect width="800" height="500" fill="#3B2F2A"/><rect x="100" y="80" width="600" height="300" fill="#E9D9B5"/><path d="M100 80 h300 v300 q-150 -40 -300 0z" fill="#C25B3F" style="animation:curt 2.4s ease forwards;transform-origin:100px 80px"/><path d="M700 80 h-300 v300 q150 -40 300 0z" fill="#C25B3F" style="animation:curt2 2.4s ease forwards;transform-origin:700px 80px"/><text x="400" y="240" text-anchor="middle" font-family="Fraunces" font-size="34" fill="#23222A">front stage, back stage</text><style>@keyframes curt{to{transform:scaleX(.2)}}@keyframes curt2{to{transform:scaleX(.2)}}</style>`
+};
+const EPS=[
+ ["The study in brief",[["title:Seven creators","This is a qualitative case study of student content creators at IIT Delhi, by Avneel, Vanshija and Preeti."],["people","We interviewed seven students who make videos about the institute for YouTube and Instagram, and read their public videos alongside what they told us."],["question","Our first question assumed they perform an IIT Delhi identity. The early interviews did not bear that out, so we asked instead how they develop and present their content."],["gate","We found four things. The next four episodes take them one at a time."]]],
+ ["Affiliation",[["gate","Everyone we spoke to linked the IIT Delhi name to a bigger audience."],["views","One creator's videos rarely passed two hundred views before he joined. Afterwards, they reached millions."],["split","But they used the name differently. One adds it to reach more people. Another leaves it out when he wants to reach beyond the campus."],["walk","For one it is a responsibility, for another a right. And most of them plan to rely on it less as time goes on."]]],
+ ["Audiences",[["rings","Most creators pictured viewers outside the institute."],["rings","Aspirants preparing for entrance exams, who often write to them for advice. Parents, who watch to see that their children are doing well."],["rings","Alumni, who watch to remember. And people who did not get in. Only one creator said her viewers were mostly people from IIT."]]],
+ ["Aspiration",[["loop","Most of our participants watched IIT videos while they were preparing for their own exams."],["loop","Now they make videos for the next aspirants, often the content they had wanted and could not find."],["loop","The cycle carries a gap with it. The videos they watched showed festivals and freedom more than academic pressure, and much of what they post now does the same."]]],
+ ["Selection",[["drafts","Creators told us that negative content about the institute gets the most attention. It is also what they most often leave out."],["drafts","Some protect the institute's image. One deletes videos that could get him in trouble with the disciplinary committee. One keeps parts of her life off camera because being seen has cost her before."],["stage","And some adjust themselves on screen, looking more disciplined, or less, than they really are."]]]
+];
+let tvEp=0,tvStep=0,tvPlaying=false;
+$("#eps").innerHTML=EPS.map((e,i)=>`<button class="ep" data-i="${i}">${i+1}. ${e[0]}<small>${e[1].length} scenes</small></button>`).join("");
+function tvScene(){const s=EPS[tvEp][1][tvStep];const [k,arg]=s[0].split(":");$("#tvsvg").innerHTML=SC[k](arg);$("#subs").innerHTML=`<span>${s[1]}</span>`;$("#tvprog").style.width=((tvStep+1)/EPS[tvEp][1].length*100)+"%"}
+function tvNext(){if(!tvPlaying)return;tvScene();SND.swipe();speech.say(EPS[tvEp][1][tvStep][1],()=>{if(!tvPlaying)return;tvStep++;if(tvStep>=EPS[tvEp][1].length){tvStep=0;if(tvEp<EPS.length-1){tvEp++;markEp();setTimeout(tvNext,900)}else{tvPlaying=false;$("#tvplay").textContent="Play again";SND.chime()}}else tvNext()})}
+function markEp(){$$(".ep").forEach((b,j)=>b.classList.toggle("on",j===tvEp));$("#knob").style.transform=`rotate(${tvEp*55-110}deg)`}
+function tvStart(i){tvEp=i;tvStep=0;tvPlaying=true;markEp();$("#tvplay").textContent="Pause";SND.flip();tvNext()}
+function tvStop(){tvPlaying=false;speech.stop();$("#tvplay")&&($("#tvplay").textContent="Play")}
+$$(".ep").forEach(b=>b.onclick=()=>{speech.stop();tvStart(+b.dataset.i)});
+$("#knob").onclick=()=>{speech.stop();tvStart((tvEp+1)%EPS.length)};
+$("#tvplay").onclick=()=>{if(tvPlaying){tvStop()}else{if($("#tvplay").textContent==="Play again")tvEp=0;tvStart(tvEp)}};
+ENTER.tv=()=>{if(!tvPlaying){tvEp=0;tvStep=0;markEp();tvScene();$("#subs").innerHTML=`<span>Press Play, or choose an episode.</span>`;$("#tvprog").style.width="0"}};
 
 /* ================= QUESTION ================= */
 const VER=[
- {n:"Version 1",d:"6 November",html:"How do student <del>vloggers</del> construct and perform an “IIT Delhi student” identity for online audiences?",c:[["bad","Leading: assumes an “IIT Delhi identity” exists and is performed."],["","Borderline packed: “construct and perform” are two processes."],["ok","Open, not yes/no, not too broad."]],why:"The first transcripts did not show an identity being performed. Creators used the name to reach people and spoke of moving away from it. Most also make Instagram reels, not vlogs."},
- {n:"Version 2",d:"After the first transcripts",html:"<del>How do student vloggers construct and perform an “IIT Delhi student” identity</del> <ins>What role does the IIT Delhi name play in how student creators build and present their channels?</ins>",c:[["ok","Open: “what role” allows the answer “very little”, which one participant gave."],["","Borderline leading: the name is still placed at the centre."],["bad","Too narrow for our data on audiences, motives and omissions."]],why:"Much of what participants told us sat outside a question about the name alone."},
- {n:"Version 3",d:"During coding",html:"<del>What role does the IIT Delhi name play</del> <ins>How do IIT Delhi student content creators produce and use representations of the Institution for online audiences?</ins>",c:[["bad","Leading again: presumes creators represent the institution."],["ok","Not yes/no, not packed."]],why:"Several participants described their channels as being about themselves, not the institute."},
- {n:"Final",d:"Final report",html:"<ins>How do IIT Delhi student content creators develop and present their online content?</ins><ol class='sqlist'><li>What informs the selection of content that creators choose to produce and share?</li><li>How does affiliation with IIT Delhi feature in the creation and presentation of their content and channels?</li><li>How do creators understand and engage with their online audiences?</li></ol>",c:[["ok","Passes all four tests."],["ok","Affiliation moves to a sub-question, where it can be found to matter, or not."]],why:"Six sub-questions were reduced to three where two overlapped."}
+ {n:"Version 1",d:"6 November",who:"group draft",old:"",nw:"How do student vloggers construct and perform an “IIT Delhi student” identity for online audiences?",c:[["bad","Leading: assumes an “IIT Delhi identity” exists and is performed."],["","Borderline packed: “construct and perform” are two processes."],["ok","Open, not yes/no, not too broad."]],why:"The first transcripts did not show an identity being performed. Creators used the name to reach people and spoke of moving away from it. Most also make Instagram reels, not vlogs."},
+ {n:"Version 2",d:"After the first transcripts",old:"How do student vloggers construct and perform an “IIT Delhi student” identity for online audiences?",nw:"What role does the IIT Delhi name play in how student creators build and present their channels?",c:[["ok","Open: “what role” allows the answer “very little”, which one participant gave."],["","Borderline leading: the name is still placed at the centre."],["bad","Too narrow for our data on audiences, motives and omissions."]],why:"Much of what participants told us sat outside a question about the name alone."},
+ {n:"Version 3",d:"During coding",old:"What role does the IIT Delhi name play in how student creators build and present their channels?",nw:"How do IIT Delhi student content creators produce and use representations of the Institution for online audiences?",c:[["bad","Leading again: presumes creators represent the institution."],["ok","Not yes/no, not packed."]],why:"Several participants described their channels as being about themselves, not the institute."},
+ {n:"Final",d:"Final report",old:"How do IIT Delhi student content creators produce and use representations of the Institution for online audiences?",nw:"How do IIT Delhi student content creators develop and present their online content?",sq:true,c:[["ok","Passes all four tests."],["ok","Affiliation moves to a sub-question, where it can be found to matter, or not."]],why:"Six sub-questions were reduced to three where two overlapped."}
 ];
-function showVer(i){$$("#vh button").forEach((b,j)=>b.classList.toggle("on",i===j));const v=VER[i];
- $("#docmain").innerHTML=`<span class="mono">${v.n} · ${v.d}</span><div class="rq" style="margin-top:10px">${v.html}</div><div class="cmts">${v.c.map(c=>`<div class="cmt ${c[0]}">${c[1]}</div>`).join("")}</div><p style="color:var(--ink2);margin:0">${v.why}</p>`}
-VER.forEach((v,i)=>{const b=document.createElement("button");b.innerHTML=`${v.n}<small>${v.d}</small>`;b.onclick=()=>showVer(i);$("#vh").appendChild(b)});showVer(3);
+let typeTimer=null;
+function showVer(i){$$("#vh button").forEach((b,j)=>b.classList.toggle("on",i===j));const v=VER[i];clearInterval(typeTimer);
+ $("#docmain").innerHTML=`<span class="mono">${v.n} · ${v.d}</span><div class="rq" style="margin-top:10px">${v.old?`<del>${v.old}</del><br>`:""}<ins id="typ"></ins><span class="caret"></span></div><div id="after"></div>`;
+ let k=0;const el=$("#typ");typeTimer=setInterval(()=>{k+=2;el.textContent=v.nw.slice(0,k);if(k%4===0)SND.type();if(k>=v.nw.length){clearInterval(typeTimer);$(".caret")?.remove();
+  $("#after").innerHTML=(v.sq?`<ol class="sqlist"><li>What informs the selection of content that creators choose to produce and share?</li><li>How does affiliation with IIT Delhi feature in the creation and presentation of their content and channels?</li><li>How do creators understand and engage with their online audiences?</li></ol>`:"")+`<div class="cmts">${v.c.map((c,j)=>`<div class="cmt ${c[0]}" style="animation-delay:${j*.15}s">${c[1]}</div>`).join("")}</div><p style="color:var(--ink2);margin:0">${v.why}</p>`;SND.pin()}},22)}
+VER.forEach((v,i)=>{const b=document.createElement("button");b.innerHTML=`${v.n}<small>${v.d}</small>`;b.onclick=()=>showVer(i);$("#vh").appendChild(b)});
+ENTER.question=()=>showVer(0);
 
 /* ================= DESIGN ================= */
 const pins=[[230,290],[262,276],[300,300],[246,318],[320,286],[210,306],[286,322]];
-pins.forEach(([x,y],i)=>{$("#pins").insertAdjacentHTML("beforeend",`<g transform="translate(${x} ${y})"><circle r="11" fill="${i%2?'#C25B3F':'#2F5F8A'}" stroke="#fff" stroke-width="2"/><text y="4" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#fff">P${i+1}</text></g>`)});
+ENTER.design=()=>{$("#pins").innerHTML=pins.map(([x,y],i)=>`<g transform="translate(${x} ${y})"><g class="dropin" style="animation-delay:${.2+i*.18}s"><circle r="11" fill="${i%2?'#C25B3F':'#2F5F8A'}" stroke="#fff" stroke-width="2"/><text y="4" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#fff">P${i+1}</text></g></g>`).join("");pins.forEach((_,i)=>setTimeout(()=>SND.drop(),200+i*180+500))};
 const CONS=[["Information sheet shared in advance","Participants knew the study's purpose, its voluntary nature, and their right to stop at any point."],["Consent to audio recording","Recordings were used only for transcription and kept within the group."],["Consent to quotation","Quotations are attributed by participant number, never by name or channel."],["Consent to use of public videos","Public is not the same as permission. Video content is paraphrased, and identifying view counts are omitted."],["Neutral invitation","The invitation described the study plainly, without terms like “identity” or “representation” that could shape answers."]];
 $("#consent").innerHTML=CONS.map(c=>`<div class="chk" tabindex="0"><div class="bx"></div><div><b>${c[0]}</b><div class="ex">${c[1]}</div></div></div>`).join("");
-$$(".chk").forEach(k=>{const t=()=>{k.classList.toggle("on");k.querySelector(".bx").textContent=k.classList.contains("on")?"✓":""};k.onclick=t;k.onkeydown=e=>{if(e.key==="Enter")t()}});
+$$(".chk").forEach(k=>{const t=()=>{k.classList.toggle("on");k.querySelector(".bx").textContent=k.classList.contains("on")?"✓":"";SND.pen()};k.onclick=t;k.onkeydown=e=>{if(e.key==="Enter")t()}});
 const APP=[["Narrative","Close, but no","Participants' life stories shape their content, but our question concerns a shared practice across seven people, not the structure of individual lives."],["Phenomenology","No","Seeks the essence of a lived experience; our question asks how content is made and presented."],["Grounded theory","No","Builds theory from the data alone; we drew on existing concepts from the start, and seven interviews would not reach theoretical saturation."],["Ethnography","No","Requires sustained immersion in a culture-sharing group; we had interviews and public videos."],["Case study","Our choice","A bounded case (one institution, one period, one practice) that lets interviews and public videos be read together."]];
 $("#jars").innerHTML=APP.map((a,i)=>`<button class="jar ${i===4?'pick':''}" data-i="${i}">${a[0]}</button>`).join("");
 function showApp(i){$$(".jar").forEach((j,k)=>j.classList.toggle("on",i===k));$("#appnote").innerHTML=`<span class="mono">${APP[i][1]}</span><h3 style="margin:6px 0 6px">${APP[i][0]}</h3><p style="margin:0;color:var(--ink2)">${APP[i][2]}</p>`}
@@ -627,38 +872,32 @@ $$(".jar").forEach(j=>j.onclick=()=>showApp(+j.dataset.i));showApp(4);
 
 /* ================= ANALYSIS ================= */
 const BINS=[["Affiliation","#5E8FBF","The IIT Delhi name used, emphasised or dropped."],["Audiences","#D6A23C","Who creators picture watching."],["Aspiration","#8E6FB5","Watching IIT content as aspirants, making it for aspirants."],["Selection","#C25B3F","What gets shown, cut or staged."]];
-const EXS=[
- ["P3, M.Tech","with IIT, this brand comes to your channel as well.",0,"In vivo: “this brand comes to your channel”. Code: before-and-after proof of the brand effect."],
- ["P2, B.Tech","I feel I have every right to use it.",0,"In vivo: “every right to use it”. Code: IIT Delhi tag as a matter of course or right."],
- ["P3, M.Tech","she watches the video and she's like, “Yeah, he's okay.”",1,"Code: videos as reassurance for parents. Parents are one of the audiences outside the gate."],
- ["P5, B.Tech","the middle bunch who need guidance",1,"Code: JEE aspirants as imagined viewers, described precisely."],
- ["P1, PhD","once I got into an IIT, I would be able to enjoy student life.",2,"Code: IIT life as first seen through vlogs."],
- ["P2, B.Tech","I deleted two or three reels",3,"Code: deleting evidence of rule-breaking. The reels showed curfew being broken."],
- ["P3, M.Tech","it was actually me sleeping at 4 a.m.",3,"Code: staging a more disciplined day. Selection includes what is staged, not only what is cut."]
-];
-$("#sheet").innerHTML=`<span class="mono">interview excerpts · five transcripts</span>`+EXS.map((e,i)=>`<div><span class="mono" style="display:inline;margin-right:8px">${e[0]}</span><span class="ex" data-i="${i}" tabindex="0">“${e[1]}”</span></div>`).join("");
-$("#binsx").innerHTML=BINS.map((b,i)=>`<button class="binx" data-b="${i}" style="border-color:${b[1]}"><b>${b[0]}</b>${b[2]}</button>`).join("");
-let selEx=-1,score=0,done=new Set();
-$$(".sheet .ex").forEach(x=>{const pick=()=>{$$(".sheet .ex").forEach(y=>y.classList.remove("sel"));selEx=+x.dataset.i;x.classList.add("sel");$("#sortmsg").textContent="Now select the category you would file it under."};x.onclick=pick;x.onkeydown=e=>{if(e.key==="Enter")pick()}});
-$$(".binx").forEach(b=>b.onclick=()=>{if(selEx<0){$("#sortmsg").textContent="Select a highlighted line first.";return}const e=EXS[selEx],bi=+b.dataset.b,x=$(`.sheet .ex[data-i="${selEx}"]`);
- const right=bi===e[2];if(!done.has(selEx)&&right)score++;done.add(selEx);x.classList.remove("sel");x.classList.add("done");x.style.setProperty("--c",BINS[e[2]][1]+"55");
- b.classList.add("flash");setTimeout(()=>b.classList.remove("flash"),400);
- $("#sortmsg").innerHTML=`${right?"<b>Same as ours.</b>":`<b>We filed it under ${BINS[e[2]][0]}.</b>`} ${e[3]} <span class="mono">· ${score} of ${done.size} matched</span>`;selEx=-1});
+const EXS=[["P3, M.Tech","with IIT, this brand comes to your channel as well.",0,"In vivo: “this brand comes to your channel”. Code: before-and-after proof of the brand effect."],["P2, B.Tech","I feel I have every right to use it.",0,"In vivo: “every right to use it”. Code: IIT Delhi tag as a matter of course or right."],["P3, M.Tech","she watches the video and she's like, “Yeah, he's okay.”",1,"Code: videos as reassurance for parents. Parents are one of the audiences outside the gate."],["P5, B.Tech","the middle bunch who need guidance",1,"Code: JEE aspirants as imagined viewers, described precisely."],["P1, PhD","once I got into an IIT, I would be able to enjoy student life.",2,"Code: IIT life as first seen through vlogs."],["P2, B.Tech","I deleted two or three reels",3,"Code: deleting evidence of rule-breaking. The reels showed curfew being broken."],["P3, M.Tech","it was actually me sleeping at 4 a.m.",3,"Code: staging a more disciplined day. Selection covers what is staged, not only what is cut."]];
+$("#sheet").innerHTML=`<span class="mono" style="display:block;margin-bottom:6px">interview excerpts · five transcripts</span>`+EXS.map((e,i)=>`<div><span class="mono" style="margin-right:8px">${e[0]}</span><span class="exl" data-i="${i}" tabindex="0">“${e[1]}”</span></div>`).join("");
+$("#binsx").innerHTML=BINS.map((b,i)=>`<button class="binx" data-b="${i}" style="border-color:${b[1]}"><span class="n">0</span><b>${b[0]}</b>${b[2]}</button>`).join("");
+let selEx=-1,score=0;const done=new Set();
+$$(".sheet .exl").forEach(x=>{const pick=()=>{if(done.has(+x.dataset.i))return;$$(".sheet .exl").forEach(y=>y.classList.remove("sel"));selEx=+x.dataset.i;x.classList.add("sel");SND.pen();$("#sortmsg").textContent="Now select the category you would file it under."};x.onclick=pick;x.onkeydown=e=>{if(e.key==="Enter")pick()}});
+$$(".binx").forEach(b=>b.onclick=()=>{if(selEx<0){$("#sortmsg").textContent="Select a line on the transcript first.";return}const e=EXS[selEx],bi=+b.dataset.b,x=$(`.sheet .exl[data-i="${selEx}"]`);
+ const fr=x.getBoundingClientRect(),tr=b.getBoundingClientRect();const f=document.createElement("div");f.className="flyer";f.textContent=x.textContent;f.style.left=fr.left+"px";f.style.top=fr.top+"px";document.body.appendChild(f);
+ requestAnimationFrame(()=>{f.style.transform=`translate(${tr.left-fr.left+10}px,${tr.top-fr.top+20}px) scale(.6)`;f.style.opacity=".2"});setTimeout(()=>f.remove(),750);
+ const right=bi===e[2];if(right)score++;done.add(selEx);x.classList.remove("sel");x.classList.add("done");x.style.setProperty("--c",BINS[e[2]][1]+"66");
+ const tgt=$$(".binx")[e[2]];const n=tgt.querySelector(".n");setTimeout(()=>{n.textContent=+n.textContent+1;tgt.classList.add("flash");SND.drop();setTimeout(()=>tgt.classList.remove("flash"),300)},650);
+ $("#sortmsg").innerHTML=`${right?"<b>Same as ours.</b>":`<b>We filed it under ${BINS[e[2]][0]}.</b>`} ${e[3]} <span class="mono">· ${score} of ${done.size} matched</span>`+(done.size===EXS.length?` <b style="color:var(--terra)">All lines filed.</b>`:"");selEx=-1});
 const CATS=[["C1","Chasing reach","Views, virality, hooks, trends and posting frequency as influences on what is made."],["C2","IIT Delhi as a lever","The name used, emphasised or dropped: for reach, as a right, as credibility, as something to outgrow."],["C3","Representing the institution","Responsibility for the institute's image, tied to the effort of getting in."],["C4","Rules, risk and the unposted","Content deleted or never posted because of discipline, seniors' advice, protests or outside threats."],["C5","Who is watching","Imagined and known audiences and how creators learn about them."],["C6","The self on screen","Toned down, made relatable, staged, or described as natural."],["C7","Borrowed templates","Creating from what was watched: aspirant viewing, copied formats, inherited images of IIT life."],["C8","Informing vs relating","The criterion for what is worth posting: information, relatability, mood or craft."],["C9","People in the frame","Others in videos: asking, assuming consent, taking down."],["C10","What creating gives and takes","Time, attention, popularity and income."],["C11","Why they make content","A personal record, creative expression, helping aspirants, a future identity."],["C12","Visibility and judgement","Costs of being seen: concealment, family judgement, fear of being misread."]];
 const M=[[4,7,4,2,0],[7,6,6,3,4],[6,0,1,1,0],[3,5,2,1,0],[8,5,5,2,2],[5,7,3,2,0],[4,8,5,2,6],[5,4,3,3,3],[1,2,1,1,0],[7,3,0,2,1],[0,0,3,2,4],[0,0,0,2,6]];
 const PL=["P1 PhD","P2 B.Tech","P3 M.Tech","P4 PhD","P5 B.Tech"];
-$("#mtx").innerHTML=`<tr><th></th>${PL.map(p=>`<th class="c">${p}</th>`).join("")}</tr>`+CATS.map((c,i)=>`<tr><th>${c[0]} ${c[1]}</th>${M[i].map((v,j)=>`<td><button data-i="${i}" data-j="${j}" aria-label="${c[1]}, ${PL[j]}: ${v}" style="background:rgba(194,91,63,${v?0.12+0.8*v/8:0.04});color:${v>4?'#fff':'#23222A'}">${v||""}</button></td>`).join("")}</tr>`).join("");
+$("#mtx").innerHTML=`<tr><th></th>${PL.map(p=>`<th class="c">${p}</th>`).join("")}</tr>`+CATS.map((c,i)=>`<tr><th>${c[0]} ${c[1]}</th>${M[i].map((v,j)=>`<td><button data-i="${i}" data-j="${j}" aria-label="${c[1]}, ${PL[j]}: ${v}" style="animation-delay:${(i*5+j)*.012}s;background:rgba(194,91,63,${v?0.12+0.8*v/8:0.04});color:${v>4?'#fff':'#23222A'}">${v||""}</button></td>`).join("")}</tr>`).join("");
 $("#mtx").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=CATS[+b.dataset.i];$("#mxn").innerHTML=`<b style="font-family:var(--sans);color:var(--ink)">${c[0]} ${c[1]}.</b> <span style="font-family:var(--sans);color:var(--ink2)">${c[2]}</span> · ${PL[+b.dataset.j]}: ${M[+b.dataset.i][+b.dataset.j]} excerpts`});
 $$("#analysis .tab").forEach(t=>t.onclick=()=>{$$("#analysis .tab").forEach(x=>x.classList.toggle("on",x===t));$("#tab-m").style.display=t.dataset.t==="m"?"":"none";$("#tab-s").style.display=t.dataset.t==="s"?"":"none"});
 
 /* ================= REELS ================= */
 const REELS=[
- {h:"Finding 1 of 4",t:"Institutional affiliation",p:"All participants linked the IIT Delhi name to wider reach. They differed in how they used it, what it meant to them, and how long they meant to rely on it.",
-  bg:`<rect width="400" height="800" fill="#C25B3F"/><rect y="520" width="400" height="280" fill="#E2A93B"/><rect x="80" y="230" width="34" height="300" fill="#7A2F1F"/><rect x="286" y="230" width="34" height="300" fill="#7A2F1F"/><rect x="60" y="196" width="280" height="46" fill="#5E2316"/><text x="200" y="227" text-anchor="middle" font-family="Work Sans" font-weight="600" font-size="20" fill="#FCE3B4" letter-spacing="4">IIT DELHI</text><g font-family="IBM Plex Mono" font-size="13" fill="#fff"><text x="40" y="100">before · ~200 views</text><rect x="40" y="110" width="8" height="12" fill="#fff"/><text x="40" y="150">after · millions</text><rect x="40" y="160" width="0" height="12" fill="#FFE08A"><animate attributeName="width" from="0" to="320" dur="2.2s" fill="freeze" begin="indefinite" class="go"/></rect></g>`,
+ {h:"Finding 1 of 4",t:"Institutional affiliation",live:"views",p:"All participants linked the IIT Delhi name to wider reach. They differed in how they used it, what it meant to them, and how long they meant to rely on it.",
+  bg:`<rect width="400" height="800" fill="#C25B3F"/><rect y="520" width="400" height="280" fill="#E2A93B"/><rect x="80" y="230" width="34" height="300" fill="#7A2F1F"/><rect x="286" y="230" width="34" height="300" fill="#7A2F1F"/><rect x="60" y="196" width="280" height="46" fill="#5E2316"/><text x="200" y="227" text-anchor="middle" font-family="Work Sans" font-weight="600" font-size="20" fill="#FCE3B4" letter-spacing="4">IIT DELHI</text><g font-family="IBM Plex Mono" font-size="13" fill="#fff"><text x="40" y="110">before · ~200 views</text><rect x="40" y="120" width="8" height="12" fill="#fff"/><text x="40" y="158">after · millions</text><rect x="40" y="168" width="320" height="12" fill="#FFE08A" class="grow"/></g>`,
   cm:[["P3","M.Tech","“with IIT, this brand comes to your channel as well.”"],["P1","PhD","“If you include IIT Delhi in the video or mention the institute, the video can reach a much wider audience.”"],["P2","B.Tech","“When I want to reach a wider audience beyond the IIT Delhi campus... I generally don't mention IIT Delhi.”"],["P2","B.Tech","“I feel I have every right to use it.”"],["P1","PhD","“I feel responsible for how I represent the institute.”"]],
   dt:"<p>One participant's videos rarely passed 200 views before he joined IIT Delhi and reached millions afterwards. The name was held as a <b>responsibility</b> (P1), a <b>right</b> (P2) and a source of <b>credibility</b> that separates enrolled students from outsiders who film at the gate (P3).</p><p>Most planned to rely on it less. P1 is adding personal content so the channel outlasts her degree; P3 plans eventually to make his channel private. <b>Exception:</b> P4 said her channel would be no different elsewhere, though she began IIT Delhi content because “many people aspire to study here.”</p>"},
  {h:"Finding 2 of 4",t:"Audiences",p:"Participants mostly imagined audiences outside the institute: aspirants, parents, alumni, and those who did not get in.",
-  bg:`<rect width="400" height="800" fill="#2F5F8A"/><g fill="none" stroke="#fff" stroke-opacity=".35" stroke-dasharray="4 8"><circle cx="200" cy="330" r="80"/><circle cx="200" cy="330" r="150"/><circle cx="200" cy="330" r="220"/></g><circle cx="200" cy="330" r="34" fill="#23222A"/><text x="200" y="335" text-anchor="middle" font-family="Work Sans" font-size="12" fill="#fff">creator</text><g font-family="Work Sans" font-size="13" font-weight="600" fill="#fff" text-anchor="middle"><circle cx="200" cy="180" r="12" fill="#E2A93B"/><text x="200" y="164">aspirants</text><circle cx="340" cy="300" r="12" fill="#E2A93B"/><text x="340" y="284">parents</text><circle cx="70" cy="420" r="12" fill="#E2A93B"/><text x="70" y="404">alumni</text><circle cx="300" cy="500" r="12" fill="#E2A93B"/><text x="300" y="484">missed out</text><circle cx="160" cy="380" r="9" fill="#fff"/><text x="160" y="410">peers</text></g>`,
+  bg:`<rect width="400" height="800" fill="#2F5F8A"/><g fill="none" stroke="#fff" stroke-opacity=".35" stroke-dasharray="4 8"><circle cx="200" cy="330" r="80"/><circle cx="200" cy="330" r="150"/><circle cx="200" cy="330" r="220"/></g><circle cx="200" cy="330" r="70" fill="#fff" opacity=".2" class="pulse"/><circle cx="200" cy="330" r="34" fill="#23222A"/><text x="200" y="335" text-anchor="middle" font-family="Work Sans" font-size="12" fill="#fff">creator</text><g font-family="Work Sans" font-size="13" font-weight="600" fill="#fff" text-anchor="middle"><g class="pop" style="animation-delay:.2s"><circle cx="200" cy="180" r="12" fill="#E2A93B"/><text x="200" y="164">aspirants</text></g><g class="pop" style="animation-delay:.5s"><circle cx="340" cy="300" r="12" fill="#E2A93B"/><text x="340" y="284">parents</text></g><g class="pop" style="animation-delay:.8s"><circle cx="70" cy="420" r="12" fill="#E2A93B"/><text x="70" y="404">alumni</text></g><g class="pop" style="animation-delay:1.1s"><circle cx="300" cy="500" r="12" fill="#E2A93B"/><text x="300" y="484">missed out</text></g><g class="pop" style="animation-delay:1.4s"><circle cx="160" cy="380" r="9" fill="#fff"/><text x="160" y="410">peers</text></g></g>`,
   cm:[["P5","B.Tech","writes for “the middle bunch who need guidance” and answers aspirants by email"],["P3","M.Tech","on his mother: “she watches the video and she's like, ‘Yeah, he's okay.’”"],["P2","B.Tech","pictures “IIT students and Indian parents” as his audience"],["P3","M.Tech","on viewers who did not get in: “this is what we were missing” (the word “longing” was the interviewer's first)"],["P4","PhD","“Most of my audience consists of people from IIT, particularly those belonging to my own age group.”"]],
   dt:"<p>Marwick and boyd (2011) call this the <b>imagined audience</b>. Knowledge of viewers came from analytics, comments and direct messages; one participant with a small following recognised commenters' profiles.</p><p>Two participants said they make content for themselves, then explained in detail which videos attract views and why. Family is both audience and constraint: P1 posts carefully because relatives follow her account. <b>Exception:</b> only P4 named campus peers as her main viewers.</p>"},
  {h:"Finding 3 of 4",t:"Aspiration",p:"Most participants watched IIT content while preparing for entrance exams. Now they make content addressed to aspirants.",
@@ -666,92 +905,74 @@ const REELS=[
   cm:[["P1","PhD","“once I got into an IIT, I would be able to enjoy student life.”"],["P1","PhD","“I did not fully understand the academic pressure involved.”"],["P5","B.Tech","“every other person is making around the boys' hostel”"],["P3","M.Tech","“don't ever stop trying.”"]],
   dt:"<p>P2 watched IIT creators during JEE preparation; P5 found a single IIT Delhi video at the time; P3 could find no account of how placements work. They now make what they had wanted to see: motivational edits, campus tours, preparation strategy, placement week.</p><p>The cycle carries a gap forward: the vlogs P1 watched showed festivals, not pressure, and her own channel features food, festivals and facilities. One participant's channel name rejects the picture outright. <b>Exception:</b> P4, a PhD entrant, never watched IIT content.</p>"},
  {h:"Finding 4 of 4",t:"Content selection",p:"What participants said draws the most attention, criticism of the institute, is what they most consistently withheld. Their reasons differed.",
-  bg:`<rect width="400" height="800" fill="#23222A"/><g font-family="Work Sans" font-size="13" fill="#23222A"><g><rect x="30" y="90" width="160" height="38" rx="8" fill="#E2A93B"/><text x="44" y="114">festival food</text></g><g><rect x="210" y="90" width="160" height="38" rx="8" fill="#E2A93B"/><text x="224" y="114">placements</text></g><g><rect x="30" y="140" width="160" height="38" rx="8" fill="#E2A93B"/><text x="44" y="164">campus tours</text></g></g><text x="30" y="250" font-family="IBM Plex Mono" font-size="12" fill="#C9C0B2">drafts · not posted</text><g font-family="Work Sans" font-size="13" fill="#fff"><g opacity=".9"><rect x="30" y="266" width="160" height="38" rx="8" fill="none" stroke="#C25B3F" stroke-width="2" stroke-dasharray="5 4"/><text x="44" y="290">protest</text></g><g><rect x="210" y="266" width="160" height="38" rx="8" fill="none" stroke="#C25B3F" stroke-width="2" stroke-dasharray="5 4"/><text x="224" y="290">curfew-breaking</text></g><g><rect x="30" y="316" width="160" height="38" rx="8" fill="none" stroke="#C25B3F" stroke-width="2" stroke-dasharray="5 4"/><text x="44" y="340">criticism of IIT</text></g><g><rect x="210" y="316" width="160" height="38" rx="8" fill="none" stroke="#C25B3F" stroke-width="2" stroke-dasharray="5 4"/><text x="224" y="340">own JEE story</text></g><g><rect x="30" y="366" width="160" height="38" rx="8" fill="none" stroke="#C25B3F" stroke-width="2" stroke-dasharray="5 4"/><text x="44" y="390">male friends</text></g><g><rect x="210" y="366" width="160" height="38" rx="8" fill="none" stroke="#C25B3F" stroke-width="2" stroke-dasharray="5 4"/><text x="224" y="390">placement tests</text></g></g>`,
+  bg:`<rect width="400" height="800" fill="#23222A"/><g font-family="Work Sans" font-size="13" fill="#23222A"><rect x="30" y="90" width="160" height="38" rx="8" fill="#E2A93B"/><text x="44" y="114">festival food</text><rect x="210" y="90" width="160" height="38" rx="8" fill="#E2A93B"/><text x="224" y="114">placements</text><rect x="30" y="140" width="160" height="38" rx="8" fill="#E2A93B"/><text x="44" y="164">campus tours</text></g><text x="30" y="250" font-family="IBM Plex Mono" font-size="12" fill="#C9C0B2">drafts · not posted</text><g font-family="Work Sans" font-size="13" fill="#fff">`+["protest","curfew-breaking","criticism of IIT","own JEE story","male friends","placement tests"].map((t,i)=>`<g class="fall" style="--dy:${116}px;animation-delay:${.3+i*.25}s"><rect x="${i%2?210:30}" y="${150+Math.floor(i/2)*50}" width="160" height="38" rx="8" fill="none" stroke="#C25B3F" stroke-width="2" stroke-dasharray="5 4"/><text x="${i%2?224:44}" y="${174+Math.floor(i/2)*50}">${t}</text></g>`).join("")+`</g>`,
   cm:[["P3","M.Tech","“You say anything bad about the institute, people will come.”"],["P3","M.Tech","“I don't want to tarnish the image of the institute.”"],["P2","B.Tech","deleted reels showing curfew-breaking; removed a hostel video on a senior's advice"],["P5","B.Tech","avoided Instagram so peers would not see her as “a girl who just makes videos and does not study”"],["P4","PhD","“I do not want people to misunderstand my perspective or judge me negatively.”"],["P3","M.Tech","“it was actually me sleeping at 4 a.m.”"]],
   dt:"<p>Reasons for withholding fell into four groups: <b>institutional image</b> (P1, P3), <b>discipline</b> (P2), <b>external constraints</b> such as an outside legal threat and placement confidentiality (P3), and <b>personal visibility</b> (P4, P5).</p><p>Selection also covers what is staged. Every participant described their content as an expression of themselves, and every one described something they adjust (Goffman, 1959): P1 tones herself down, P2 plays a less studious student, P3 presented a more disciplined routine than his own.</p>"}
 ];
 const feed=$("#feed");
-feed.innerHTML=REELS.map((r,i)=>`<article class="reel" data-i="${i}"><svg class="bg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${r.bg}</svg><div class="shade"></div>
+function buildReels(){feed.innerHTML=REELS.map((r,i)=>`<article class="reel" data-i="${i}"><svg class="bg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${r.bg}</svg><div class="shade"></div>
+ <div class="live"><span class="blink" style="color:#FF6B6B">●</span> ${i+1}/4</div>
  <div class="cap"><div class="h">${r.h}</div><h3>${r.t}</h3><p>${r.p}</p></div>
- <div class="rail"><button data-d="c">Com&shy;ments</button><button data-d="d">Detail</button><button data-d="l" aria-label="Listen on the radio">Listen</button></div>
- <div class="drawer" data-k="c"><div class="hd"><b>What participants said</b><button aria-label="Close">×</button></div>${r.cm.map(c=>`<div class="cm"><div class="av">${c[0]}</div><div><div class="nm">${c[0]} · ${c[1]}</div>${c[2]}</div></div>`).join("")}</div>
+ <div class="rail"><button class="heart" aria-label="Like">♥</button><button data-d="c">Com&shy;ments</button><button data-d="d">Detail</button></div>
+ <div class="drawer" data-k="c"><div class="hd"><b>What participants said</b><button aria-label="Close">×</button></div>${r.cm.map((c,j)=>`<div class="cm" style="animation-delay:${j*.08}s"><div class="av">${c[0]}</div><div><div class="nm">${c[0]} · ${c[1]}</div>${c[2]}</div></div>`).join("")}</div>
  <div class="drawer" data-k="d"><div class="hd"><b>Detail</b><button aria-label="Close">×</button></div><div style="font-size:14.5px">${r.dt}</div></div></article>`).join("");
+ $$(".reel").forEach(r=>{r.querySelectorAll(".rail button[data-d]").forEach(b=>b.onclick=()=>{const d=b.dataset.d;r.querySelectorAll(".drawer").forEach(x=>x.classList.toggle("on",x.dataset.k===d&&!x.classList.contains("on")));SND.swipe()});
+  r.querySelector(".heart").onclick=function(){this.classList.toggle("on");SND.pin()};r.querySelectorAll(".drawer .hd button").forEach(b=>b.onclick=()=>b.closest(".drawer").classList.remove("on"))})}
 $("#rdots").innerHTML=REELS.map((r,i)=>`<button data-i="${i}">${i+1}. ${r.t}</button>`).join("");
 let curReel=0;
-function goReel(i){curReel=Math.max(0,Math.min(REELS.length-1,i));const el=feed.children[curReel];feed.scrollTo({top:el.offsetTop,behavior:"smooth"});}
+function goReel(i){curReel=Math.max(0,Math.min(REELS.length-1,i));feed.scrollTo({top:feed.children[curReel].offsetTop,behavior:"smooth"})}
 $$("#rdots button").forEach(b=>b.onclick=()=>goReel(+b.dataset.i));$("#up").onclick=()=>goReel(curReel-1);$("#down").onclick=()=>goReel(curReel+1);
-feed.addEventListener("scroll",()=>{const i=Math.round(feed.scrollTop/feed.clientHeight);if(i!==curReel){curReel=i}$$("#rdots button").forEach((b,j)=>b.classList.toggle("on",j===i));const a=feed.children[i]?.querySelector(".go");if(a&&!a._done){a._done=1;a.beginElement()}},{passive:true});
-$$(".reel").forEach(r=>{r.querySelectorAll(".rail button").forEach(b=>b.onclick=()=>{const d=b.dataset.d;if(d==="l"){openRadio();play(+r.dataset.i+1);return}r.querySelectorAll(".drawer").forEach(x=>x.classList.toggle("on",x.dataset.k===d&&!x.classList.contains("on")))});r.querySelectorAll(".drawer .hd button").forEach(b=>b.onclick=()=>b.closest(".drawer").classList.remove("on"))});
-addEventListener("keydown",e=>{if(!$("#reels").classList.contains("on"))return;if(e.key==="ArrowDown"){e.preventDefault();goReel(curReel+1)}if(e.key==="ArrowUp"){e.preventDefault();goReel(curReel-1)}});
-$$("#rdots button")[0].classList.add("on");
+let lastR=0;feed.addEventListener("scroll",()=>{const i=Math.round(feed.scrollTop/feed.clientHeight);curReel=i;$$("#rdots button").forEach((b,j)=>b.classList.toggle("on",j===i));if(i!==lastR){lastR=i;SND.swipe();const svg=feed.children[i].querySelector("svg");svg.innerHTML=REELS[i].bg}},{passive:true});
+addEventListener("keydown",e=>{if(curPage!=="reels")return;if(e.key==="ArrowDown"){e.preventDefault();goReel(curReel+1)}if(e.key==="ArrowUp"){e.preventDefault();goReel(curReel-1)}});
+ENTER.reels=()=>{buildReels();curReel=0;lastR=0;$$("#rdots button").forEach((b,j)=>b.classList.toggle("on",j===0))};
 
 /* ================= BOARD ================= */
-const CT=[["within","P2","Feels no pressure to keep an image; his message is “do what you like.”","Deleted curfew reels, removed a video on a senior's advice, holds back for fear of the Disciplinary Committee.","constraint felt as free choice"],
-["within","P2","Views are luck; there is no strategy.","Uses IIT hashtags selectively and omits IIT Delhi to reach wider.","strategy in the language of chance"],
-["within","P1","Shows IIT Delhi beyond the usual highlights and festivals.","Festival food is what she posts most and what performs best.","the platform pulls content back to highlights"],
-["within","P1","“I want to show the reality.”","“…but I also need to be careful about how I present it.”","honesty bounded by loyalty"],
-["within","P3","A personal diary, “not for them, but for me.”","Posted daily for a year; explains in detail what draws views.","ignoring the audience and knowing it well"],
-["within","P3","IIT Delhi is “a part of my character.”","Not the main subject of the channel; plans to make it private.","embraced personally, limited as content"],
-["within","P5","Does not want to become popular.","Was not satisfied until 1,000 subscribers; knows her own story would grow the channel.","reach, but at a distance from campus"],
-["within","P4","Her channel would be no different elsewhere.","Began IIT Delhi content because many aspire to study there.","even the sceptic is shaped by the institution"],
-["across","P1 and P2","P1: mentioning IIT Delhi widens reach.","P2: omitting it widens reach.","the name's effect depends on the audience"],
-["across","P1 and P2","P1: the name is a responsibility, earned.","P2: the name is a right that comes with enrolment.","duty or entitlement"],
-["across","P2 and P3","P2 presents himself as less studious than he is.","P3 presented a more disciplined routine than his own.","adjustment runs both ways"],
-["across","P1, P2, P4","All withheld protest content.","For image, for discipline, for fear of judgement.","one omission, three causes"]];
-function drawPairs(g){$$("#cf .tab").forEach(t=>t.classList.toggle("on",t.dataset.g===g));$("#pairs").innerHTML=CT.filter(c=>g==="all"||c[0]===g).map(c=>`<div class="pair" tabindex="0"><div class="string"></div><div class="note"><span class="k">${c[1]} · says</span>${c[2]}</div><div class="note"><span class="k">but also</span>${c[3]}</div><div class="reading">${c[4]}</div></div>`).join("");
- $$(".pair").forEach(p=>{p.onclick=()=>p.classList.toggle("open");p.onkeydown=e=>{if(e.key==="Enter")p.classList.toggle("open")}})}
-[["all","All"],["within","Within an interview"],["across","Across interviews"]].forEach(([k,v])=>{const b=document.createElement("button");b.className="tab";b.dataset.g=k;b.textContent=v;b.onclick=()=>drawPairs(k);$("#cf").appendChild(b)});drawPairs("all");
+const CT=[["within","P2","Feels no pressure to keep an image; his message is “do what you like.”","Deleted curfew reels, removed a video on a senior's advice, holds back for fear of the Disciplinary Committee.","constraint felt as free choice"],["within","P2","Views are luck; there is no strategy.","Uses IIT hashtags selectively and omits IIT Delhi to reach wider.","strategy in the language of chance"],["within","P1","Shows IIT Delhi beyond the usual highlights and festivals.","Festival food is what she posts most and what performs best.","the platform pulls content back to highlights"],["within","P1","“I want to show the reality.”","“…but I also need to be careful about how I present it.”","honesty bounded by loyalty"],["within","P3","A personal diary, “not for them, but for me.”","Posted daily for a year; explains in detail what draws views.","ignoring the audience and knowing it well"],["within","P3","IIT Delhi is “a part of my character.”","Not the main subject of the channel; plans to make it private.","embraced personally, limited as content"],["within","P5","Does not want to become popular.","Was not satisfied until 1,000 subscribers; knows her own story would grow the channel.","reach, but at a distance from campus"],["within","P4","Her channel would be no different elsewhere.","Began IIT Delhi content because many aspire to study there.","even the sceptic is shaped by the institution"],["across","P1 and P2","P1: mentioning IIT Delhi widens reach.","P2: omitting it widens reach.","the name's effect depends on the audience"],["across","P1 and P2","P1: the name is a responsibility, earned.","P2: the name is a right that comes with enrolment.","duty or entitlement"],["across","P2 and P3","P2 presents himself as less studious than he is.","P3 presented a more disciplined routine than his own.","adjustment runs both ways"],["across","P1, P2, P4","All withheld protest content.","For image, for discipline, for fear of judgement.","one omission, three causes"]];
+function drawPairs(g){$$("#cf .tab").forEach(t=>t.classList.toggle("on",t.dataset.g===g));$("#pairs").innerHTML=CT.filter(c=>g==="all"||c[0]===g).map((c,i)=>`<div class="pair" tabindex="0" style="animation-delay:${i*.06}s"><div class="string"></div><div class="note"><span class="k">${c[1]} · says</span>${c[2]}</div><div class="note"><span class="k">but also</span>${c[3]}</div><div class="reading">${c[4]}</div></div>`).join("");
+ $$(".pair").forEach(p=>{const t=()=>{p.classList.toggle("open");SND.pin()};p.onclick=t;p.onkeydown=e=>{if(e.key==="Enter")t()}})}
+[["all","All"],["within","Within an interview"],["across","Across interviews"]].forEach(([k,v])=>{const b=document.createElement("button");b.className="tab";b.dataset.g=k;b.textContent=v;b.onclick=()=>drawPairs(k);$("#cf").appendChild(b)});
+ENTER.board=()=>drawPairs("all");
 
 /* ================= WINDOW ================= */
 const ED=[["Institution and creator","The institution supplies the name that brings an audience, and the limits on what can be shown. Those limits worked mostly through anticipation, the Disciplinary Committee and seniors' advice, rather than written rules. Creators took the name on as a responsibility or a right, and most planned to depend on it less."],["Creator and audience","Creators wrote for an imagined audience mostly outside the institute. Aspirants asked for guidance, and creators who had been aspirants supplied it, sometimes beyond the video, by email and message."],["Creator and platform","Metrics taught creators what works: festivals, food, placements, anything unique to IIT Delhi. Two participants explained success as luck while describing detailed lessons drawn from their metrics."],["Platform and audience","What performs shapes what viewers come to expect. Negative content performs especially well, which places creators between what the platform rewards and what the institution and their own visibility allow."],["Audience and institution","Through these videos, aspirants and parents form a picture of IIT Delhi curated by omission. Their demand for that picture is what gives the name its value on the platform."]];
-function showEdge(k){$$("#mk [data-e]").forEach(x=>x.classList.toggle("on",+x.dataset.e===k));$("#edgenote").innerHTML=`<span class="mono">${k+1} of 5</span><h3 style="margin:6px 0 8px">${ED[k][0]}</h3><p style="margin:0;color:var(--ink2)">${ED[k][1]}</p>`}
-$$("#mk [data-e]").forEach(x=>x.addEventListener("click",()=>showEdge(+x.dataset.e)));showEdge(0);
+function showEdge(k){$$("#mk [data-e]").forEach(x=>x.classList.toggle("on",+x.dataset.e===k));$("#edgenote").innerHTML=`<span class="mono">${k+1} of 5</span><h3 style="margin:6px 0 8px">${ED[k][0]}</h3><p style="margin:0;color:var(--ink2)">${ED[k][1]}</p>`;SND.pen()}
+$$("#mk [data-e]").forEach(x=>x.addEventListener("click",()=>showEdge(+x.dataset.e)));
+ENTER.window=()=>{const m=$("#mk");const c=m.cloneNode(true);m.replaceWith(c);$$("#mk [data-e]").forEach(x=>x.addEventListener("click",()=>showEdge(+x.dataset.e)));$("#edgenote").innerHTML=`<span class="mono">select a line on the glass</span><h3 style="margin:6px 0 8px">Five relationships</h3><p style="margin:0;color:var(--ink2)">Each line on the window is one relationship that shapes what creators make and show.</p>`};
 
-/* ================= MIRROR ================= */
+/* ================= MIRROR (wipeable fog) ================= */
 const RF=[["Our first question assumed its answer","Version 1 took for granted an “IIT Delhi identity”. The early transcripts did not support it, and we revised the question and recorded why."],["Insider familiarity","Shared campus knowledge made rapport easy, but we may not have asked about things that seemed too obvious to explain, such as hostel rules."],["Interviewer wording","In one interview the interviewer suggested “a sense of longing” before the participant used it. Such passages are flagged and not treated as the participant's own framing."],["A paired interview","Two participants are friends and collaborators, and one spoke during the other's interview. Their accounts are not fully independent."],["The setting","Interviews took place in an open campus space with fellow students. Answers on protests, rules and criticism may have been more guarded than elsewhere."],["Transcription","Transcripts were checked against the recordings. One line turned out to be a tool's note rather than the participant's words and was excluded."],["Our lens","Having begun with a question about performance, we may have read some accounts as adjustments where participants described themselves as natural. Each such reading was discussed before it was kept."]];
-$("#fogs").innerHTML=RF.map(r=>`<button class="fog"><b>${r[0]}</b><span>${r[1]}</span></button>`).join("");
-$$(".fog").forEach(f=>{f.onclick=()=>f.classList.add("clear");f.onmouseenter=()=>f.classList.add("clear")});
+$("#rfs").innerHTML=RF.map(r=>`<div class="rf"><b>${r[0]}</b><span>${r[1]}</span></div>`).join("");
+const fog=$("#fog"),fctx=fog.getContext("2d");let wiping=false,lastSq=0;
+function paintFog(){const r=fog.getBoundingClientRect();fog.width=r.width*devicePixelRatio;fog.height=r.height*devicePixelRatio;fctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);fctx.globalCompositeOperation="source-over";
+ const g=fctx.createRadialGradient(r.width*.35,r.height*.25,10,r.width*.5,r.height*.5,r.width*.8);g.addColorStop(0,"rgba(240,245,247,.96)");g.addColorStop(1,"rgba(214,225,231,.97)");fctx.fillStyle=g;fctx.fillRect(0,0,r.width,r.height);
+ for(let i=0;i<500;i++){fctx.fillStyle=`rgba(255,255,255,${Math.random()*.25})`;fctx.beginPath();fctx.arc(Math.random()*r.width,Math.random()*r.height,Math.random()*3,0,7);fctx.fill()}$("#wipehint").style.opacity=1}
+function wipe(e){if(!wiping)return;const r=fog.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;fctx.globalCompositeOperation="destination-out";const g=fctx.createRadialGradient(x,y,6,x,y,62);g.addColorStop(0,"rgba(0,0,0,1)");g.addColorStop(1,"rgba(0,0,0,0)");fctx.fillStyle=g;fctx.beginPath();fctx.arc(x,y,62,0,7);fctx.fill();$("#wipehint").style.opacity=0;const n=performance.now();if(n-lastSq>120){lastSq=n;SND.squeak()}}
+fog.addEventListener("pointerdown",e=>{wiping=true;fog.setPointerCapture(e.pointerId);wipe(e)});fog.addEventListener("pointermove",wipe);fog.addEventListener("pointerup",()=>wiping=false);fog.addEventListener("pointercancel",()=>wiping=false);
+fog.addEventListener("mousemove",e=>{if(e.buttons===0&&matchMedia("(hover:hover)").matches){wiping=true;wipe(e);wiping=false}});
+$("#wipeall").onclick=()=>{let a=1;const r=fog.getBoundingClientRect();const iv=setInterval(()=>{a-=.08;fctx.globalCompositeOperation="destination-out";fctx.fillStyle="rgba(0,0,0,.2)";fctx.fillRect(0,0,r.width,r.height);if(a<=0)clearInterval(iv)},40);$("#wipehint").style.opacity=0;SND.noise(.8,2500,.06)};
+ENTER.mirror=()=>requestAnimationFrame(paintFog);
+addEventListener("resize",()=>{if(curPage==="mirror")paintFog()});
 
 /* ================= CALENDAR ================= */
 const EV={6:["Version 1 of the question","A question on identity performance, with a case study design and Goffman as a lens."],10:["Interview guide","A semi-structured guide in eight sections, moving from open to specific, with a neutral study title."],12:["Outreach","Invitations by DM and email asking for a 30-minute conversation."],19:["The presupposition is spotted","A group member pointed out that the question assumed an identity. The first two transcripts showed the name used for reach instead. Coding began."],20:["More transcripts coded","Three further transcripts coded; twelve categories and a contradictions log."],23:["Versions 2 and 3","The question narrowed to the IIT Delhi name, then to representations of the institution, and was then broadened again."],25:["Final question and report","How do IIT Delhi student content creators develop and present their online content? Six sub-questions reduced to three."]};
 const band=[13,14,15,16,17,18];
-let g=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<div class="dow">${d}</div>`).join("");
-for(let i=0;i<6;i++)g+=`<div></div>`;
-for(let d=1;d<=30;d++){const ev=EV[d];g+=`<div class="${ev?'ev':band.includes(d)?'band':''}" data-d="${d}">${d}${ev?`<span class="t">${ev[0]}</span>`:band.includes(d)&&d===13?`<span class="mono" style="display:block;margin-top:4px">interviews this week</span>`:""}</div>`}
-$("#calgrid").innerHTML=g;
-function showDay(d){$$(".calgrid .ev").forEach(x=>x.classList.toggle("on",+x.dataset.d===d));const e=EV[d];$("#calnote").innerHTML=`<span class="mono">${d} November</span><h3 style="margin:6px 0 6px">${e[0]}</h3><p style="margin:0;color:var(--ink2)">${e[1]}</p>`}
-$$(".calgrid .ev").forEach(x=>x.onclick=()=>showDay(+x.dataset.d));showDay(6);
+let cg=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<div class="dow">${d}</div>`).join("");
+for(let i=0;i<6;i++)cg+=`<div></div>`;
+for(let d=1;d<=30;d++){const ev=EV[d];cg+=`<div class="${ev?'ev':band.includes(d)?'band':''}" data-d="${d}" ${ev?'tabindex="0"':''}>${d}${ev?`<span class="t">${ev[0]}</span>`:d===13?`<span class="mono" style="display:block;margin-top:4px">interviews this week</span>`:""}</div>`}
+$("#calgrid").innerHTML=cg;
+function showDay(d){$$(".calgrid .ev").forEach(x=>x.classList.toggle("on",+x.dataset.d===d));const e=EV[d];$("#calnote").innerHTML=`<span class="mono">${d} November</span><h3 style="margin:6px 0 6px">${e[0]}</h3><p style="margin:0;color:var(--ink2)">${e[1]}</p>`;SND.flip()}
+$$(".calgrid .ev").forEach(x=>{x.onclick=()=>showDay(+x.dataset.d);x.onkeydown=e=>{if(e.key==="Enter")showDay(+x.dataset.d)}});
+ENTER.log=()=>{showDay(6);const c=$(".cal");c.style.animation="none";c.offsetHeight;c.style.animation=""};
 
-/* ================= CREW ================= */
-const figs=[`<svg viewBox="0 0 140 160"><path d="M30 160 q-4 -70 40 -74 q44 4 40 74z" fill="#2F5F8A"/><circle cx="70" cy="58" r="30" fill="#A8734E"/><path d="M40 54 q2 -36 31 -36 q31 0 29 36 q-8 -16 -29 -16 q-21 0 -31 16z" fill="#23222A"/><rect x="51" y="52" width="15" height="10" rx="4" fill="none" stroke="#23222A" stroke-width="2"/><rect x="74" y="52" width="15" height="10" rx="4" fill="none" stroke="#23222A" stroke-width="2"/><line x1="66" y1="56" x2="74" y2="56" stroke="#23222A" stroke-width="2"/><path d="M62 74 q8 5 16 0" stroke="#23222A" stroke-width="2" fill="none"/></svg>`,
-`<svg viewBox="0 0 140 160"><path d="M30 160 q-4 -70 40 -74 q44 4 40 74z" fill="#C25B3F"/><circle cx="70" cy="58" r="29" fill="#B9825B"/><path d="M41 60 q-2 -40 31 -40 q32 0 28 40 q-4 -18 -28 -22 q-24 4 -31 22z" fill="#23222A"/><path d="M96 62 q12 40 2 76 q-10 -8 -8 -60z" fill="#23222A"/><circle cx="60" cy="62" r="2.6" fill="#23222A"/><circle cx="80" cy="62" r="2.6" fill="#23222A"/><path d="M63 74 q7 5 14 0" stroke="#23222A" stroke-width="2" fill="none"/></svg>`,
-`<svg viewBox="0 0 140 160"><path d="M30 160 q-4 -70 40 -74 q44 4 40 74z" fill="#7A5C9E"/><circle cx="70" cy="60" r="28" fill="#C28F69"/><path d="M41 64 q-4 -40 30 -40 q32 0 28 40 q-6 -20 -28 -24 q-22 4 -30 24z" fill="#2C2228"/><circle cx="70" cy="22" r="12" fill="#2C2228"/><circle cx="60" cy="64" r="2.6" fill="#23222A"/><circle cx="80" cy="64" r="2.6" fill="#23222A"/><path d="M63 76 q7 5 14 0" stroke="#23222A" stroke-width="2" fill="none"/></svg>`];
-$("#crew").innerHTML=CREW.map((c,i)=>`<div class="cardx">${figs[i]}<h3 style="margin-top:8px">${c[0]}</h3><span class="mono">MPP · School of Public Policy</span></div>`).join("");
+/* ================= CREDITS ================= */
+const figs=[
+`<svg viewBox="0 0 150 170"><path d="M35 170 q-4 -70 40 -74 q44 4 40 74z" fill="#2F5F8A"/><path class="wave" d="M112 130 q20 -20 18 -56" stroke="#2F5F8A" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="75" cy="64" r="30" fill="#A8734E"/><path d="M45 60 q2 -36 31 -36 q31 0 29 36 q-8 -16 -29 -16 q-21 0 -31 16z" fill="#23222A"/><rect x="56" y="58" width="15" height="10" rx="4" fill="none" stroke="#23222A" stroke-width="2"/><rect x="79" y="58" width="15" height="10" rx="4" fill="none" stroke="#23222A" stroke-width="2"/><line x1="71" y1="62" x2="79" y2="62" stroke="#23222A" stroke-width="2"/><path d="M67 80 q8 5 16 0" stroke="#23222A" stroke-width="2" fill="none"/></svg>`,
+`<svg viewBox="0 0 150 170"><path d="M35 170 q-4 -70 40 -74 q44 4 40 74z" fill="#C25B3F"/><path class="wave" style="animation-delay:-.5s" d="M112 130 q20 -20 18 -56" stroke="#C25B3F" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="75" cy="64" r="29" fill="#B9825B"/><path d="M46 66 q-2 -40 31 -40 q32 0 28 40 q-4 -18 -28 -22 q-24 4 -31 22z" fill="#23222A"/><path d="M101 68 q12 40 2 76 q-10 -8 -8 -60z" fill="#23222A"/><circle cx="65" cy="68" r="2.6" fill="#23222A"/><circle cx="85" cy="68" r="2.6" fill="#23222A"/><path d="M68 80 q7 5 14 0" stroke="#23222A" stroke-width="2" fill="none"/></svg>`,
+`<svg viewBox="0 0 150 170"><path d="M35 170 q-4 -70 40 -74 q44 4 40 74z" fill="#7A5C9E"/><path class="wave" style="animation-delay:-1s" d="M112 130 q20 -20 18 -56" stroke="#7A5C9E" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="75" cy="66" r="28" fill="#C28F69"/><path d="M46 70 q-4 -40 30 -40 q32 0 28 40 q-6 -20 -28 -24 q-22 4 -30 24z" fill="#2C2228"/><circle cx="75" cy="28" r="12" fill="#2C2228"/><circle cx="65" cy="70" r="2.6" fill="#23222A"/><circle cx="85" cy="70" r="2.6" fill="#23222A"/><path d="M68 82 q7 5 14 0" stroke="#23222A" stroke-width="2" fill="none"/></svg>`];
+$("#crew").innerHTML=["Avneel","Vanshija","Preeti"].map((n,i)=>`<div class="cardx" tabindex="0">${figs[i]}<h3 style="margin-top:8px">${n}</h3><span class="mono">MPP · School of Public Policy</span></div>`).join("");
+$$("#crew .cardx").forEach(c=>c.onclick=()=>{const s=c.querySelector("svg");s.classList.remove("jump");s.offsetWidth;s.classList.add("jump");SND.chime()});
 
-/* ================= RADIO ================= */
-const TR=[["The study in brief","This is a qualitative case study of student content creators at IIT Delhi, by Avneel, Vanshija and Preeti. We interviewed seven students who make videos about the institute for YouTube and Instagram, and we read their public videos alongside what they told us. Our question was how these creators develop and present their content. Our first version of the question assumed that they perform an IIT Delhi identity. The early interviews did not bear that out, so we changed it. We found four things, which the next four tracks describe."],
-["Affiliation","Everyone we spoke to linked the IIT Delhi name to a bigger audience. One creator said his videos rarely passed two hundred views before he joined, and reached millions after. But they used the name differently. One adds it to reach more people. Another leaves it out when he wants to reach beyond the campus. For one it is a responsibility, for another a right. And most of them plan to rely on it less as time goes on."],
-["Audiences","Most creators pictured viewers outside the institute. Aspirants preparing for entrance exams, who often write to them for advice. Parents, who watch to see their children, or someone else's, are doing well. Alumni, who watch to remember. And people who did not get in. Only one creator said her viewers were mostly people from IIT."],
-["Aspiration","Most of our participants watched IIT videos while they were preparing for their own exams. Now they make videos for the next aspirants, often the content they had wanted and could not find. The cycle carries a gap with it. The videos they watched showed festivals and freedom more than academic pressure, and much of what they post now does the same."],
-["Selection","Creators told us that negative content about the institute gets the most attention. It is also what they most often leave out. Some protect the institute's image. One deletes videos that could get him in trouble with the disciplinary committee. One keeps parts of her life off camera because being seen has cost her before. And some adjust themselves on screen, looking more disciplined, or less, than they really are."]];
-$("#tracks").innerHTML=TR.map((t,i)=>`<button class="tr" data-i="${i}"><span>${i+1}. ${t[0]}</span><span>▶</span></button>`).join("");
-function openRadio(){$("#radio").classList.add("on")}
-$("#rclose").onclick=()=>{$("#radio").classList.remove("on");stopAll()};
-const synth=window.speechSynthesis;
-function play(i){stopSpeech();$$(".tr").forEach((b,j)=>b.classList.toggle("on",i===j));$("#needle").style.left=(10+i*20)+"%";$("#rcap").textContent=TR[i][1];
- if(!synth){$("#rcap").textContent="Your browser cannot read aloud. "+TR[i][1];return}
- const u=new SpeechSynthesisUtterance(TR[i][1]);u.rate=.97;const vs=synth.getVoices();const v=vs.find(v=>/en-IN/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;u.onend=()=>$$(".tr").forEach(b=>b.classList.remove("on"));synth.speak(u)}
-function stopSpeech(){if(synth)synth.cancel()}
-$$(".tr").forEach(b=>b.onclick=()=>play(+b.dataset.i));$("#rstop").onclick=()=>{stopSpeech();$$(".tr").forEach(b=>b.classList.remove("on"))};
-let actx=null,music=null;
-function startMusic(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const master=actx.createGain();master.gain.value=.05;master.connect(actx.destination);
- const chords=[[220,277.18,329.63],[196,246.94,293.66],[174.61,220,261.63],[196,246.94,329.63]];let k=0;const nodes=[];
- const tick=()=>{const t=actx.currentTime;chords[k%4].forEach(f=>{const o=actx.createOscillator(),g=actx.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.6,t+.6);g.gain.linearRampToValueAtTime(0,t+3.8);o.connect(g);g.connect(master);o.start(t);o.stop(t+4)});k++};
- tick();const id=setInterval(tick,4000);music={id,master}}catch(e){$("#rmusic").textContent="Tune unavailable"}}
-function stopMusic(){if(music){clearInterval(music.id);music.master.disconnect();music=null}}
-function stopAll(){stopSpeech();stopMusic();$("#rmusic").textContent="Background tune: off"}
-$("#rmusic").onclick=function(){if(music){stopMusic();this.textContent="Background tune: off"}else{startMusic();this.textContent="Background tune: on"}};
-
+if(matchMedia('(max-width:760px)').matches)$('#room svg.scene').setAttribute('preserveAspectRatio','xMidYMid meet');
 route();
 }
 </script>
