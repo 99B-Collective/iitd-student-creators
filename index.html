@@ -487,12 +487,51 @@ h1,h2,h3{color:var(--ink);font-weight:500;letter-spacing:-.01em}
 #sun{cursor:grab}
 #room.zooming .tagg,#room.zooming .titlecard,#room.zooming .tod,#room.zooming .roomlist{opacity:0;transition:opacity .25s}
 @media(max-width:760px){.tod{position:relative;top:auto;left:auto;transform:none;margin:10px 12px 0;justify-content:space-between}.tod input{width:auto;flex:1}}
+
+/* door intro */
+#door{background:none!important;perspective:2200px;backdrop-filter:none}
+#door .leaf{position:absolute;top:0;bottom:0;width:50.2%;background:linear-gradient(90deg,#7A4E32,#8E5E3E 45%,#7A4E32);box-shadow:inset 0 0 0 26px rgba(0,0,0,.06),inset 0 0 0 28px rgba(255,255,255,.06),inset 0 0 120px rgba(0,0,0,.35);transition:transform 1.5s cubic-bezier(.6,.05,.2,1);z-index:0}
+#door .leaf:before,#door .leaf:after{content:"";position:absolute;left:12%;right:12%;border:2px solid rgba(0,0,0,.16);box-shadow:inset 0 0 30px rgba(0,0,0,.18),1px 1px 0 rgba(255,255,255,.08);border-radius:4px}
+#door .leaf:before{top:8%;height:38%}#door .leaf:after{top:52%;height:40%}
+#door .leaf.l{left:0;transform-origin:left center}#door .leaf.r{right:0;transform-origin:right center}
+#door .handle{position:absolute;left:28px;top:50%;width:14px;height:70px;border-radius:7px;background:linear-gradient(#E6CF95,#B8964F);box-shadow:0 3px 6px rgba(0,0,0,.35)}
+#door .plate{position:absolute;right:36px;top:14%;font-family:var(--mono);font-size:13px;letter-spacing:.2em;color:#3A2A1A;background:linear-gradient(#EBD9A6,#C9A862);padding:6px 12px;border-radius:3px;box-shadow:0 2px 4px rgba(0,0,0,.35)}
+#door .card{position:relative;z-index:2;transition:opacity .45s,transform .45s}
+#door.gone{opacity:1!important;visibility:hidden;transition:visibility 0s 1.6s}
+#door.gone .card{opacity:0;transform:scale(.96) translateY(10px)}
+#door.gone .leaf.l{transform:rotateY(-108deg)}#door.gone .leaf.r{transform:rotateY(108deg)}
+#room svg.scene{animation:none}
+body.entering #room svg.scene{animation:enter 1.8s cubic-bezier(.2,.8,.2,1)}
+@keyframes enter{from{transform:scale(1.12)}to{transform:scale(1)}}
+/* focus brackets */
+#focus{position:absolute;z-index:5;pointer-events:none;opacity:0;transition:left .35s cubic-bezier(.2,.8,.2,1),top .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+#focus.on{opacity:1}
+#focus i{position:absolute;width:22px;height:22px;border:2.5px solid #fff;filter:drop-shadow(0 0 2px rgba(0,0,0,.45))}
+#focus i:nth-child(1){left:-6px;top:-6px;border-right:0;border-bottom:0}#focus i:nth-child(2){right:-6px;top:-6px;border-left:0;border-bottom:0}
+#focus i:nth-child(3){left:-6px;bottom:-6px;border-right:0;border-top:0}#focus i:nth-child(4){right:-6px;bottom:-6px;border-left:0;border-top:0}
+#focus.on i{animation:af .5s ease-out}
+@keyframes af{0%{transform:scale(1.35);opacity:.3}60%{transform:scale(.92)}100%{transform:scale(1);opacity:1}}
+#flabel{position:absolute;left:-6px;top:-34px;white-space:nowrap;font-family:var(--mono);font-size:11.5px;color:#fff;background:rgba(20,18,16,.72);padding:3px 9px 3px 20px;border-radius:5px;letter-spacing:.04em}
+#flabel:before{content:"";position:absolute;left:8px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#E04A3A;animation:blink 1s steps(2) infinite}
+@media(hover:none){#focus{display:none}}
+/* floaties */
+.fl{animation:flup 2.6s ease-out forwards}
+@keyframes flup{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:1;transform:translate(0,-10px) scale(1)}100%{transform:translate(var(--dx),-110px) scale(.9);opacity:0}}
+/* chapter strip */
+#chap{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:60;display:none;align-items:center;gap:6px;background:rgba(251,248,242,.9);backdrop-filter:blur(10px);border:1px solid rgba(36,32,28,.12);border-radius:999px;padding:7px 14px;box-shadow:var(--soft)}
+#chap.on{display:flex}
+#chap a{width:9px;height:9px;border-radius:50%;background:#DDD3C2;display:block;transition:all .25s;position:relative}
+#chap a.seen{background:#D59A7E}
+#chap a.cur{width:26px;border-radius:5px;background:var(--terra)}
+#chap a:hover:after{content:attr(data-l);position:absolute;top:18px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11.5px;background:var(--ink);color:#fff;padding:3px 8px;border-radius:5px}
+#chap span{font-family:var(--mono);font-size:11.5px;color:var(--ink2);margin-left:6px;white-space:nowrap}
+@media(max-width:760px){#chap{top:62px}#chap span{display:none}}
 </style>
 </head>
 <body>
 
 <!-- ======================= DOOR ======================= -->
-<div id="door" role="dialog" aria-label="Welcome">
+<div id="door" role="dialog" aria-label="Welcome"><div class="leaf l"><span class="plate">SPL 7750</span></div><div class="leaf r"><i class="handle"></i></div>
  <div class="card">
   <span class="rec"><i></i>recording · SPL 7750 Qualitative Research Methods · IIT Delhi</span>
   <h1>Student content creation at IIT Delhi</h1>
@@ -503,6 +542,7 @@ h1,h2,h3{color:var(--ink);font-weight:500;letter-spacing:-.01em}
 </div>
 
 <div id="guide" aria-live="polite"><div id="gav" title="Show or hide the guide"></div><div class="gbub"><b id="gname"></b><p id="gtext"></p><div class="gbtns"><a id="gnext" href="#tv"></a><button id="ghide">Hide</button></div></div></div>
+<nav id="chap" aria-label="Chapters"></nav>
 <button class="back" id="back">← Back to the room</button>
 <button class="snd" id="snd" aria-pressed="false">Sound: off</button>
 
@@ -514,6 +554,7 @@ h1,h2,h3{color:var(--ink);font-weight:500;letter-spacing:-.01em}
   <div class="hint">Click anything in the room.</div>
  </div>
  <div class="bubble" id="bubble"></div>
+ <div id="focus" aria-hidden="true"><i></i><i></i><i></i><i></i><span id="flabel"></span></div>
  <div class="tod" id="todbox"><span class="todi" aria-hidden="true">☀</span><input type="range" id="tod" min="0" max="1000" value="720" aria-label="Time of day"><span class="todl" id="todl">5 pm</span><button id="todplay">Play a day</button></div>
  <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A hostel room at IIT Delhi. Each object opens a part of the study.">
   <defs>
@@ -559,6 +600,12 @@ h1,h2,h3{color:var(--ink);font-weight:500;letter-spacing:-.01em}
   <polygon points="470,700 1130,700 1250,880 350,880" fill="url(#dhurrie)"/>
   <g stroke="#E9DFCC" stroke-width="2"><path d="M350 880 v8 M380 880 v8 M410 880 v8 M440 880 v8 M470 880 v8 M500 880 v8 M530 880 v8 M1100 880 v8 M1130 880 v8 M1160 880 v8 M1190 880 v8 M1220 880 v8 M1250 880 v8"/></g>
 
+
+  <g id="sunpatch" pointer-events="none" style="mix-blend-mode:screen">
+   <polygon points="960,690 1250,690 1370,872 900,872" fill="#FFE2B0" opacity=".55" filter="url(#blur2)"/>
+   <g stroke="#C9A77A" stroke-width="7" opacity=".55"><line x1="1105" y1="690" x2="1135" y2="872"/><line x1="930" y1="780" x2="1310" y2="780"/></g>
+   <g stroke="#C9A77A" stroke-width="2.5" opacity=".45"><line x1="996" y1="690" x2="1005" y2="872"/><line x1="1032" y1="690" x2="1048" y2="872"/><line x1="1068" y1="690" x2="1091" y2="872"/><line x1="1142" y1="690" x2="1178" y2="872"/><line x1="1178" y1="690" x2="1221" y2="872"/><line x1="1214" y1="690" x2="1264" y2="872"/></g>
+  </g>
   <!-- fairy lights -->
   <path d="M120 44 Q320 92 520 54 T920 56 T1320 54 T1480 60" stroke="#7A7062" stroke-width="1.4" fill="none"/>
   <g id="lights"></g>
@@ -726,6 +773,7 @@ h1,h2,h3{color:var(--ink);font-weight:500;letter-spacing:-.01em}
   <g transform="translate(905 770)"><line x1="-14" y1="70" x2="0" y2="0" stroke="#2A2622" stroke-width="3"/><line x1="14" y1="70" x2="0" y2="0" stroke="#2A2622" stroke-width="3"/><rect x="-14" y="-40" width="28" height="48" rx="5" fill="#22201C"/><rect x="-10" y="-36" width="20" height="40" rx="3" fill="url(#scr)"/><g class="blink"><circle cx="-6" cy="-30" r="2.6" fill="#E04A3A"/></g></g>
   <g class="char" data-c="2" tabindex="0" role="button" aria-label="Preeti, eating on camera" id="ch2"></g>
 
+  <g id="floaties" pointer-events="none"></g>
   <!-- lighting layers (time of day) -->
   <rect id="warm" width="1600" height="900" fill="#FF9F43" opacity=".1" style="mix-blend-mode:soft-light" pointer-events="none"/>
   <rect id="night" width="1600" height="900" fill="#101A3A" opacity="0" pointer-events="none"/>
@@ -993,7 +1041,7 @@ const SND={ctx:null,on:false,master:null,amb:null,
    const play=()=>{const t=ctx.currentTime;chords[k%4].forEach(f=>{const o=ctx.createOscillator(),og=ctx.createGain();o.type="sine";o.frequency.value=f;og.gain.setValueAtTime(0,t);og.gain.linearRampToValueAtTime(.5,t+1);og.gain.linearRampToValueAtTime(0,t+4.6);o.connect(og);og.connect(pad);o.start(t);o.stop(t+5)});k++};
    play();const iv=setInterval(play,4500);
    const mur=ctx.createBufferSource();mur.buffer=b;mur.loop=true;mur.playbackRate.value=.7;const bp=ctx.createBiquadFilter();bp.type="bandpass";bp.frequency.value=520;bp.Q.value=.6;const mg=ctx.createGain();mg.gain.value=.05;const ml=ctx.createOscillator(),mlg=ctx.createGain();ml.frequency.value=.07;mlg.gain.value=.025;ml.connect(mlg);mlg.connect(mg.gain);ml.start();mur.connect(bp);bp.connect(mg);mg.connect(g);mur.start();
-   const bird=()=>{if(!this.on)return;const n=2+Math.floor(Math.random()*3);for(let i=0;i<n;i++)setTimeout(()=>this.tone(2600+Math.random()*900,.09,"sine",.025,3400+Math.random()*600),i*130)};const bi=setInterval(()=>{if(Math.random()<.5)bird()},5200);
+   const bird=()=>{if(!this.on)return;const n=2+Math.floor(Math.random()*3);for(let i=0;i<n;i++)setTimeout(()=>this.tone(2600+Math.random()*900,.09,"sine",.025,3400+Math.random()*600),i*130)};const bi=setInterval(()=>{if(Math.random()<((window.TOD||.7)>.82?0:.55))bird()},5200);
    this.amb={g,stop:()=>{clearInterval(iv);clearInterval(bi);g.gain.linearRampToValueAtTime(0,ctx.currentTime+.6);setTimeout(()=>{try{fan.stop();lfo.stop();mur.stop();ml.stop()}catch(e){}g.disconnect()},800)}}}
   if(!start&&this.amb){this.amb.stop();this.amb=null}},
  set(on){this.init();this.on=on;if(this.ctx&&this.ctx.state==="suspended")this.ctx.resume();this.ambient(on);$("#snd").textContent=on?"Sound: on":"Sound: off";$("#snd").setAttribute("aria-pressed",on);if(!on)speech.stop()}
@@ -1048,8 +1096,8 @@ function head(w,cx,cy,talk){const L=LOOK[w];let front="",extra="";
   front=`<path d="M${cx-30} ${cy+2} C${cx-36} ${cy-42} ${cx+32} ${cy-50} ${cx+30} ${cy-2} C${cx+26} ${cy-18} ${cx+16} ${cy-14} ${cx+10} ${cy-22} C${cx+4} ${cy-12} ${cx-6} ${cy-18} ${cx-10} ${cy-11} C${cx-16} ${cy-18} ${cx-24} ${cy-8} ${cx-30} ${cy+2}Z" fill="${L.hair}"/><path d="M${cx-14} ${cy-34} q12 -8 26 -2" stroke="${L.hl}" stroke-width="2" fill="none"/>`;
  }
  const eye=(x)=>w==="A"
-  ?`<path d="M${x-5} ${cy+3} q5 -3.5 10 0" stroke="#2E2433" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="${x}" cy="${cy+4.5}" rx="2.6" ry="2.2" fill="#2E2433"/>`
-  :`<ellipse cx="${x}" cy="${cy+4}" rx="2.9" ry="3.6" fill="#2E2433"/><circle cx="${x+1}" cy="${cy+2.6}" r="1" fill="#fff"/><path d="M${x-4.5} ${cy+.6} q4.5 -3.6 9 0" stroke="#2E2433" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+  ?`<path d="M${x-5} ${cy+3} q5 -3.5 10 0" stroke="#2E2433" stroke-width="2.2" fill="none" stroke-linecap="round"/><g class="pup"><ellipse cx="${x}" cy="${cy+4.5}" rx="2.6" ry="2.2" fill="#2E2433"/></g>`
+  :`<g class="pup"><ellipse cx="${x}" cy="${cy+4}" rx="2.9" ry="3.6" fill="#2E2433"/><circle cx="${x+1}" cy="${cy+2.6}" r="1" fill="#fff"/></g><path d="M${x-4.5} ${cy+.6} q4.5 -3.6 9 0" stroke="#2E2433" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
  return `<rect x="${cx-7}" y="${cy+20}" width="14" height="18" fill="${L.shade}"/>
   <ellipse cx="${cx-27}" cy="${cy+6}" rx="4.5" ry="6.5" fill="${L.shade}"/><ellipse cx="${cx+27}" cy="${cy+6}" rx="4.5" ry="6.5" fill="${L.shade}"/>
   <ellipse cx="${cx}" cy="${cy+2}" rx="26" ry="29" fill="${L.skin}"/>
@@ -1300,8 +1348,8 @@ $$("#crew .cardx").forEach(c=>c.onclick=()=>{const s=c.querySelector("svg");s.cl
   $("#warm").setAttribute("opacity",Math.max(0,1-Math.abs(t-.74)/.14)*.4+Math.max(0,1-t/.16)*.2);
   $("#beamp").style.opacity=(1-n)*(.35+Math.max(0,1-Math.abs(t-.72)/.2)*.65);
   $$("#bwin rect").forEach((r,j)=>r.setAttribute("fill",n>(.2+(j%5)*.15)?"#FFD98A":"#5A3324"));
-  $("#cloud").style.opacity=1-n*.7;
-  const hr=6+t*17,H=Math.floor(hr),ap=H>=12?"pm":"am",h12=((H+11)%12)+1;$("#todl").textContent=h12+" "+ap;$("#todbox").classList.toggle("night",n>.5);
+  $("#cloud").style.opacity=1-n*.7;const sp=$("#sunpatch");sp.setAttribute("transform",`translate(${(.5-u)*300} 0)`);sp.style.opacity=(1-n)*(.35+Math.max(0,1-Math.abs(t-.72)/.25)*.65)*(t<.04?t/.04:1);
+  const hr=6+t*17,H=Math.floor(hr),ap=H>=12?"pm":"am",h12=((H+11)%12)+1;window.TOD=t;$("#todl").textContent=h12+" "+ap;$("#todbox").classList.toggle("night",n>.5);
   $("#tod").value=Math.round(t*1000)};
  $("#tod").addEventListener("input",e=>setTime(e.target.value/1000));
  let playing=null;$("#todplay").onclick=()=>{if(playing){cancelAnimationFrame(playing);playing=null;$("#todplay").textContent="Play a day";return}const t0=performance.now();$("#todplay").textContent="Stop";const f=now=>{const k=(now-t0)/16000;setTime(Math.min(1,k));if(k<1)playing=requestAnimationFrame(f);else{playing=null;$("#todplay").textContent="Play a day"}};playing=requestAnimationFrame(f)};
@@ -1340,6 +1388,30 @@ function showGuide(p){const g=GUIDE[p];const el=$("#guide");if(!g||!$("#door").c
 addEventListener("hashchange",()=>showGuide(curPage));
 ["#withsound","#nosound"].forEach(s=>$(s).addEventListener("click",()=>setTimeout(()=>showGuide(curPage),650)));
 $("#gav").onclick=()=>{const m=$("#guide").classList.toggle("min");if(!m)gMin=false};$("#ghide").onclick=()=>{gMin=true;$("#guide").classList.add("min")};
+
+/* ================= LEVEL-UP: focus brackets, eyes, floaties, chapters, door ================= */
+{const room=$("#room"),fo=$("#focus"),fl=$("#flabel");
+ const best=o=>{let el=o,a=0;[...o.children].filter(c=>/^(rect|ellipse|path)$/.test(c.tagName)).forEach(c=>{const q=c.getBoundingClientRect();if(q.width*q.height>a){a=q.width*q.height;el=c}});return el.getBoundingClientRect()};
+ const show=o=>{const r=best(o),R=room.getBoundingClientRect();fo.style.left=(r.left-R.left-8)+"px";fo.style.top=(r.top-R.top-8)+"px";fo.style.width=(r.width+16)+"px";fo.style.height=(r.height+16)+"px";fl.textContent=(o.getAttribute("aria-label")||"").split(":").pop().trim();fo.classList.remove("on");void fo.offsetWidth;fo.classList.add("on")};
+ $$("#room .obj").forEach(o=>{o.addEventListener("mouseenter",()=>show(o));o.addEventListener("focus",()=>show(o));o.addEventListener("mouseleave",()=>fo.classList.remove("on"));o.addEventListener("blur",()=>fo.classList.remove("on"))});
+ // eyes follow the cursor
+ let mx=innerWidth/2,my=innerHeight/2,raf=0;const pups=$$("#room .pup");
+ addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY;if(raf||curPage!=="room")return;raf=requestAnimationFrame(()=>{raf=0;pups.forEach(p=>{const b=p.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;const dx=Math.max(-1,Math.min(1,(mx-cx)/260)),dy=Math.max(-1,Math.min(1,(my-cy)/260));p.setAttribute("transform",`translate(${(dx*1.8).toFixed(2)} ${(dy*1.3).toFixed(2)})`)})})});
+ // likes and views rising from the phones being used to record
+ const FL=$("#floaties"),SRC=[[372,496],[905,726]];
+ const spawn=()=>{if(curPage!=="room"||document.hidden)return;const [x,y]=SRC[Math.random()<.55?0:1],k=Math.random(),g=document.createElementNS(NS,"g");g.setAttribute("transform",`translate(${x+(Math.random()*16-8)} ${y})`);
+  g.innerHTML=`<g class="fl" style="--dx:${(Math.random()*40-20).toFixed(0)}px">`+(k<.55?`<path d="M0 6 c-10 -8 -12 -16 -6 -19 c3 -2 6 0 6 3 c0 -3 3 -5 6 -3 c6 3 4 11 -6 19z" fill="#E0566F"/>`:k<.8?`<rect x="-26" y="-12" width="52" height="20" rx="10" fill="rgba(20,18,16,.75)"/><text x="0" y="3" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#fff">+1 view</text>`:`<rect x="-38" y="-12" width="76" height="20" rx="10" fill="#FBF8F2" stroke="#E4DCCE"/><text x="0" y="3" text-anchor="middle" font-family="Work Sans" font-size="11" fill="#24201C">“iit life?? 😍”</text>`)+`</g>`;
+  FL.appendChild(g);setTimeout(()=>g.remove(),2700)};setInterval(spawn,1500);
+ // crickets at night
+ setInterval(()=>{if(!SND.on||!SND.ctx||(window.TOD||0)<.84)return;for(let i=0;i<3;i++)setTimeout(()=>SND.tone(4300+Math.random()*200,.04,"sine",.012),i*70)},900);
+ // chapter strip
+ const CH=PAGES.filter(p=>p!=="room"),seen=new Set();
+ $("#chap").innerHTML=CH.map((p,i)=>`<a href="#${p}" data-p="${p}" data-l="${i+1}. ${GL[p]}" aria-label="${GL[p]}"></a>`).join("")+`<span id="chapl"></span>`;
+ const upd=()=>{const on=curPage!=="room";$("#chap").classList.toggle("on",on);if(!on)return;seen.add(curPage);$$("#chap a").forEach(a=>{a.classList.toggle("cur",a.dataset.p===curPage);a.classList.toggle("seen",seen.has(a.dataset.p))});$("#chapl").textContent=(CH.indexOf(curPage)+1)+" / "+CH.length+" · "+GL[curPage]};
+ addEventListener("hashchange",upd);upd();
+ // door: room pushes in as the doors open
+ ["#withsound","#nosound"].forEach(s=>$(s).addEventListener("click",()=>{document.body.classList.add("entering");setTimeout(()=>document.body.classList.remove("entering"),1900)}));
+}
 if(matchMedia('(max-width:760px)').matches)$('#room svg.scene').setAttribute('preserveAspectRatio','xMidYMid meet');
 route();
 }
