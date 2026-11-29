@@ -343,7 +343,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <h1>Student content creation at IIT Delhi</h1>
   <p>A qualitative case study by Avneel, Vanshija and Preeti. Seven students who make videos about the institute told us how they decide what to film, what to leave out, and whom they make it for.</p>
   <p style="margin:0">Step into a hostel room where three friends are making content. Everything in it opens a part of the study.</p>
-  <div class="row"><button id="withsound">Enter with sound</button><button id="nosound">Enter quietly</button></div>
+  <div class="row"><button id="withsound">Enter with room sound</button><button id="nosound">Enter quietly</button></div>
  </div>
 </div>
 
@@ -365,15 +365,24 @@ button{font:inherit;color:inherit;cursor:pointer}
    <radialGradient id="lampg" cx=".5" cy=".1" r=".9"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".6"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient>
    <radialGradient id="ring" cx=".5" cy=".5" r=".5"><stop offset=".6" stop-color="#FFF6DA" stop-opacity="0"/><stop offset=".8" stop-color="#FFF6DA" stop-opacity=".9"/><stop offset="1" stop-color="#FFF6DA" stop-opacity="0"/></radialGradient>
    <pattern id="cork" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#C9955F"/><circle cx="3" cy="3" r="1" fill="#B07F4C"/><circle cx="8" cy="7" r="1" fill="#D9A974"/></pattern>
+   <filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#3B2A1E" flood-opacity=".32"/></filter>
+   <filter id="blur6"><feGaussianBlur stdDeviation="5"/></filter>
+   <linearGradient id="wallg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A9BFCB"/><stop offset=".7" stop-color="#C3D5DE"/><stop offset="1" stop-color="#D3E1E8"/></linearGradient>
+   <linearGradient id="floorg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B98B5E"/><stop offset="1" stop-color="#D4A676"/></linearGradient>
+   <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9C2" stop-opacity=".38"/><stop offset="1" stop-color="#FFE9C2" stop-opacity="0"/></linearGradient>
+   <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1B1410" stop-opacity=".38"/></radialGradient>
+   <pattern id="wallp" width="38" height="38" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.2" fill="#fff" opacity=".18"/><circle cx="23" cy="23" r="1.2" fill="#fff" opacity=".12"/></pattern>
    <clipPath id="winclip"><rect x="1106" y="86" width="368" height="328"/></clipPath>
    <clipPath id="tvclip"><rect x="548" y="392" width="244" height="138" rx="6"/></clipPath>
    <clipPath id="lapclip"><rect x="1150" y="480" width="170" height="98"/></clipPath>
   </defs>
   <!-- wall, floor -->
-  <rect width="1600" height="900" fill="#B9CCD6"/>
-  <rect width="1600" height="40" fill="#A7BDC9"/>
-  <rect y="640" width="1600" height="260" fill="#C99A6B"/>
-  <g stroke="#B7865A" stroke-width="2"><line x1="0" y1="700" x2="1600" y2="700"/><line x1="0" y1="770" x2="1600" y2="770"/><line x1="0" y1="850" x2="1600" y2="850"/></g>
+  <rect width="1600" height="900" fill="url(#wallg)"/><rect width="1600" height="640" fill="url(#wallp)"/>
+  <rect width="1600" height="40" fill="#97AFBC"/>
+  <rect y="640" width="1600" height="260" fill="url(#floorg)"/>
+  <g stroke="#A8784D" stroke-width="2" opacity=".7"><line x1="800" y1="644" x2="-600" y2="900"/><line x1="800" y1="644" x2="-100" y2="900"/><line x1="800" y1="644" x2="350" y2="900"/><line x1="800" y1="644" x2="800" y2="900"/><line x1="800" y1="644" x2="1250" y2="900"/><line x1="800" y1="644" x2="1700" y2="900"/><line x1="800" y1="644" x2="2200" y2="900"/></g>
+  <g stroke="#A8784D" stroke-width="1.5" opacity=".5"><line x1="0" y1="680" x2="1600" y2="680"/><line x1="0" y1="740" x2="1600" y2="740"/><line x1="0" y1="820" x2="1600" y2="820"/></g>
+  <polygon points="1106,414 1474,414 1600,900 1000,900" fill="url(#beam)" class="glow"/>
   <rect y="632" width="1600" height="12" fill="#8B5E3C"/>
   <!-- fairy lights -->
   <path d="M0 52 Q200 92 400 56 T800 58 T1200 56 T1600 60" stroke="#5A4A44" stroke-width="2" fill="none"/>
@@ -484,11 +493,11 @@ button{font:inherit;color:inherit;cursor:pointer}
    <g class="bob">
     <path d="M430 650 q-6 -86 40 -90 q46 4 40 90z" fill="#2F5F8A"/>
     <path d="M440 650 h60 l20 90 h-28 l-12 -60 l-12 60 h-28z" fill="#3B3843"/>
-    <circle cx="470" cy="532" r="29" fill="#A8734E"/>
-    <path d="M441 528 q2 -34 30 -34 q30 0 28 34 q-8 -16 -28 -16 q-20 0 -30 16z" fill="#23222A"/>
-    <rect x="452" y="526" width="15" height="10" rx="4" fill="none" stroke="#23222A" stroke-width="2"/><rect x="474" y="526" width="15" height="10" rx="4" fill="none" stroke="#23222A" stroke-width="2"/><line x1="467" y1="530" x2="474" y2="530" stroke="#23222A" stroke-width="2"/>
+    <circle cx="470" cy="534" r="29" fill="#F0D6BA"/>
+    <path d="M440 534 q-4 -44 31 -44 q34 0 30 44 l-5 -14 q-6 6 -10 -2 q-6 6 -10 -2 q-6 6 -10 -2 q-6 6 -10 -2 q-6 8 -12 0z" fill="#1E1C22"/>
+    <path d="M455 537 q5 -3 10 0" stroke="#23222A" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M476 537 q5 -3 10 0" stroke="#23222A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
     <ellipse class="talk" cx="470" cy="550" rx="6" ry="2.4" fill="#5A2E22"/>
-    <path d="M440 590 q-40 -10 -60 -40" stroke="#2F5F8A" stroke-width="16" stroke-linecap="round" fill="none"/>
+    <path d="M440 590 q-40 -10 -60 -40" stroke="#2F5F8A" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="380" cy="548" r="8" fill="#F0D6BA"/>
    </g>
   </g>
   <g class="obj" data-go="reels" tabindex="0" role="link" aria-label="Phone: Findings">
@@ -531,11 +540,14 @@ button{font:inherit;color:inherit;cursor:pointer}
    <rect x="1250" y="690" width="90" height="12" fill="#55525C"/><rect x="1290" y="700" width="10" height="120" fill="#55525C"/><rect x="1260" y="820" width="70" height="8" rx="4" fill="#55525C"/>
    <path d="M1258 690 q-6 -80 37 -84 q43 4 37 84z" fill="#C25B3F"/>
    <path d="M1268 690 l-10 110 h22 l12 -110z M1322 690 l10 110 h-22 l-12 -110z" fill="#2F5F8A"/>
-   <g class="tap"><path d="M1270 640 q-40 -10 -60 -40" stroke="#C25B3F" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="1208" cy="598" r="8" fill="#B9825B"/></g>
-   <g class="bob"><circle cx="1295" cy="580" r="28" fill="#B9825B"/>
-   <path d="M1266 582 q-2 -40 31 -40 q32 0 28 40 q-4 -18 -28 -22 q-24 4 -31 22z" fill="#23222A"/><path d="M1320 584 q12 40 2 76 q-10 -8 -8 -60z" fill="#23222A"/>
-   <circle cx="1285" cy="584" r="2.6" fill="#23222A"/><circle cx="1305" cy="584" r="2.6" fill="#23222A"/><path d="M1288 596 q7 5 14 0" stroke="#23222A" stroke-width="2" fill="none"/>
-   <path d="M1268 560 q27 -30 54 0" stroke="#3B3843" stroke-width="5" fill="none"/><rect x="1262" y="568" width="10" height="16" rx="4" fill="#3B3843"/><rect x="1318" y="568" width="10" height="16" rx="4" fill="#3B3843"/></g>
+   <g class="tap"><path d="M1270 640 q-40 -10 -60 -40" stroke="#C25B3F" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="1208" cy="598" r="8" fill="#E6BE9A"/></g>
+   <g class="bob">
+   <path d="M1264 572 q-8 40 -4 70 q4 18 -4 34 q16 4 22 -8 q8 14 22 2 q14 12 24 -4 q10 10 20 -2 q-8 -18 -4 -36 q4 -30 -6 -58z" fill="#2A1E1B"/>
+   <circle cx="1295" cy="580" r="28" fill="#E6BE9A"/>
+   <path d="M1266 578 q-2 -40 30 -40 q32 0 28 40 q-2 -10 -8 -14 q-6 6 -12 0 q-6 6 -12 0 q-6 6 -12 0 q-8 4 -14 14z" fill="#2A1E1B"/>
+   <path d="M1268 590 q-8 24 -2 50 M1322 590 q8 24 2 50" stroke="#2A1E1B" stroke-width="8" fill="none" stroke-linecap="round"/>
+   <circle cx="1285" cy="586" r="2.6" fill="#23222A"/><circle cx="1305" cy="586" r="2.6" fill="#23222A"/><path d="M1288 597 q7 5 14 0" stroke="#23222A" stroke-width="2" fill="none"/>
+   <path d="M1266 562 q29 -34 58 0" stroke="#3B3843" stroke-width="5" fill="none"/><rect x="1260" y="570" width="10" height="18" rx="4" fill="#3B3843"/><rect x="1320" y="570" width="10" height="18" rx="4" fill="#3B3843"/></g>
   </g>
 
   <!-- Preeti on beanbag, eating on camera -->
@@ -548,9 +560,14 @@ button{font:inherit;color:inherit;cursor:pointer}
    <path class="steam" d="M778 756 q-6 -10 0 -20" stroke="#fff" stroke-width="3" fill="none"/><path class="steam s2" d="M790 756 q6 -10 0 -20" stroke="#fff" stroke-width="3" fill="none"/><path class="steam s3" d="M784 756 q-4 -12 2 -22" stroke="#fff" stroke-width="3" fill="none"/>
    <g class="eat"><path d="M790 770 q-10 -30 -24 -54" stroke="#7A5C9E" stroke-width="13" stroke-linecap="round" fill="none"/><line x1="768" y1="720" x2="782" y2="690" stroke="#8B5E3C" stroke-width="3"/><line x1="772" y1="722" x2="788" y2="692" stroke="#8B5E3C" stroke-width="3"/></g>
    <g class="bob"><circle cx="760" cy="690" r="28" fill="#C28F69"/>
-   <path d="M731 694 q-4 -40 30 -40 q32 0 28 40 q-6 -20 -28 -24 q-22 4 -30 24z" fill="#2C2228"/><circle cx="760" cy="650" r="12" fill="#2C2228"/>
+   <path d="M784 672 q30 4 30 36 q0 26 -16 44 q6 -30 -8 -50z" fill="#2C2228"/><rect x="782" y="668" width="9" height="10" rx="3" fill="#C25B3F"/><path d="M731 694 q-4 -40 30 -40 q32 0 28 40 q-6 -20 -28 -24 q-22 4 -30 24z" fill="#2C2228"/>
    <circle cx="750" cy="694" r="2.6" fill="#23222A"/><circle cx="770" cy="694" r="2.6" fill="#23222A"/><ellipse class="talk" cx="760" cy="707" rx="5" ry="2.2" fill="#5A2E22"/></g>
   </g>
+  <g id="fg" filter="url(#blur6)" pointer-events="none">
+   <path d="M-10 900 v-120 q0 -40 40 -46 h120 q40 6 40 46 v120z" fill="#3B5E7E"/><rect x="40" y="790" width="80" height="40" rx="8" fill="#2F4D68"/>
+   <ellipse cx="1560" cy="905" rx="120" ry="60" fill="#5A3B28"/>
+  </g>
+  <rect width="1600" height="900" fill="url(#vig)" pointer-events="none"/>
  </svg>
  <nav class="roomlist" aria-label="All parts">
   <a href="#tv">Watch the study</a><a href="#question">Research question</a><a href="#design">Design</a><a href="#analysis">Analysis</a><a href="#reels">Findings</a><a href="#board">Contradictions</a><a href="#window">Discussion</a><a href="#mirror">Reflexivity</a><a href="#log">Process</a><a href="#credits">Credits</a>
@@ -559,7 +576,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <!-- ======================= TV ======================= -->
 <section class="page" id="tv">
- <div class="ptitle"><span class="mono" style="color:#C9C0B2">On the TV</span><h2>Watch the study</h2><p>Five short episodes, narrated with subtitles. Turn the knob or pick an episode. With sound off, the subtitles play on their own.</p></div>
+ <div class="ptitle"><span class="mono" style="color:#C9C0B2">On the TV</span><h2>Watch the study</h2><p>Five short captioned episodes, played like silent vlogs over a soft background track. Turn the knob or pick an episode.</p></div>
  <div class="pbody">
   <div class="tvset">
    <div class="screen"><div class="prog"><i id="tvprog"></i></div><svg id="tvsvg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="subs" id="subs"><span>Choose an episode to begin.</span></div></div>
@@ -589,16 +606,27 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="g2">
    <div>
     <div class="mapbox">
-     <svg viewBox="0 0 520 380" aria-label="Map showing where interviews took place">
-      <rect width="520" height="380" fill="#E6DCC3"/>
-      <path d="M0 250 Q140 170 260 220 T520 160" stroke="#B9CCD6" stroke-width="28" fill="none"/>
-      <g fill="#C25B3F" opacity=".75"><rect x="40" y="40" width="110" height="70"/><rect x="190" y="30" width="150" height="80"/><rect x="380" y="50" width="100" height="90"/><rect x="60" y="290" width="120" height="60"/><rect x="380" y="270" width="110" height="80"/></g>
-      <ellipse cx="270" cy="300" rx="90" ry="44" fill="#9DB08C"/>
-      <text x="270" y="358" text-anchor="middle" font-family="Caveat" font-size="24" fill="#23222A">Mechanical Lawns</text>
+     <svg viewBox="0 0 560 420" aria-label="Schematic map of IIT Delhi showing places that appear in participants' content">
+      <defs><filter id="msh"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-opacity=".25"/></filter></defs>
+      <rect width="560" height="420" fill="#EFE7D4"/>
+      <path d="M40 30 H520 V390 H40 Z" fill="#E4DABF" stroke="#BDAF8E" stroke-width="3" stroke-dasharray="8 6"/>
+      <g fill="none" stroke="#FFFCF5" stroke-width="10" stroke-linecap="round"><path d="M40 120 H520"/><path d="M200 30 V390"/><path d="M200 250 H520"/></g>
+      <g font-family="Work Sans" font-size="12.5" fill="#23222A" text-anchor="middle" filter="url(#msh)">
+       <rect x="70" y="56" width="104" height="44" rx="6" fill="#C25B3F"/><text x="122" y="83" fill="#fff">Main Gate</text>
+       <rect x="226" y="54" width="130" height="50" rx="6" fill="#A9472F"/><text x="291" y="84" fill="#fff">Main Building</text>
+       <rect x="380" y="58" width="116" height="44" rx="6" fill="#B95238"/><text x="438" y="85" fill="#fff">Central Library</text>
+       <rect x="226" y="140" width="130" height="44" rx="6" fill="#C9785E"/><text x="291" y="167" fill="#fff">Lecture Hall Complex</text>
+       <rect x="380" y="140" width="116" height="44" rx="6" fill="#D9A05A"/><text x="438" y="167">SAC · OAT</text>
+       <rect x="226" y="276" width="270" height="44" rx="6" fill="#7E6A9C"/><text x="361" y="303" fill="#fff">Boys' hostels</text>
+       <rect x="226" y="332" width="150" height="40" rx="6" fill="#9A7FB8"/><text x="301" y="357" fill="#fff">Girls' hostels</text>
+       <rect x="64" y="300" width="112" height="44" rx="6" fill="#E8DFCB" stroke="#8A8580" stroke-dasharray="4 3"/><text x="120" y="327" fill="#4F4C55">Jia Sarai</text>
+      </g>
+      <text x="120" y="290" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8A8580">outside campus</text>
+      <text x="530" y="408" text-anchor="end" font-family="IBM Plex Mono" font-size="10" fill="#8A8580">schematic, not to scale</text>
       <g id="pins"></g>
      </svg>
     </div>
-    <p style="margin-top:14px"><b>Seven creators</b>, chosen purposively: current IIT Delhi students who make content related to the institute on YouTube or Instagram (Creswell &amp; Poth, 2018; Mills et al., 2010), found through keyword searches on both platforms. They span B.Tech, M.Tech and PhD students. Interviews were semi-structured, 35–45 minutes, held in person, mostly on the Mechanical Lawns. Public videos were read alongside the transcripts. By the seventh interview, responses were largely recurring.</p>
+    <p class="mono" id="pinnote" style="margin-top:10px;min-height:34px;font-size:13px;color:var(--ink2)">Pins mark places that come up in participants' videos. Select one.</p><p style="margin-top:10px"><b>Seven creators</b>, chosen purposively: current IIT Delhi students who make content related to the institute on YouTube or Instagram (Creswell &amp; Poth, 2018; Mills et al., 2010), found through keyword searches on both platforms. They span B.Tech, M.Tech and PhD students. Interviews were semi-structured, 35–45 minutes, held in person on campus. Public videos were read alongside the transcripts. By the seventh interview, responses were largely recurring.</p>
    </div>
    <div><div class="clip"><div class="form">
     <span class="mono">Consent form · tick each item to see how it was handled</span>
@@ -769,20 +797,21 @@ const SND={ctx:null,on:false,master:null,amb:null,
    const pad=ctx.createGain();pad.gain.value=.035;pad.connect(g);const chords=[[220,277.18,329.63],[196,246.94,293.66],[174.61,220,261.63],[196,246.94,329.63]];let k=0;
    const play=()=>{const t=ctx.currentTime;chords[k%4].forEach(f=>{const o=ctx.createOscillator(),og=ctx.createGain();o.type="sine";o.frequency.value=f;og.gain.setValueAtTime(0,t);og.gain.linearRampToValueAtTime(.5,t+1);og.gain.linearRampToValueAtTime(0,t+4.6);o.connect(og);og.connect(pad);o.start(t);o.stop(t+5)});k++};
    play();const iv=setInterval(play,4500);
+   const mur=ctx.createBufferSource();mur.buffer=b;mur.loop=true;mur.playbackRate.value=.7;const bp=ctx.createBiquadFilter();bp.type="bandpass";bp.frequency.value=520;bp.Q.value=.6;const mg=ctx.createGain();mg.gain.value=.05;const ml=ctx.createOscillator(),mlg=ctx.createGain();ml.frequency.value=.07;mlg.gain.value=.025;ml.connect(mlg);mlg.connect(mg.gain);ml.start();mur.connect(bp);bp.connect(mg);mg.connect(g);mur.start();
    const bird=()=>{if(!this.on)return;const n=2+Math.floor(Math.random()*3);for(let i=0;i<n;i++)setTimeout(()=>this.tone(2600+Math.random()*900,.09,"sine",.025,3400+Math.random()*600),i*130)};const bi=setInterval(()=>{if(Math.random()<.5)bird()},5200);
-   this.amb={g,stop:()=>{clearInterval(iv);clearInterval(bi);g.gain.linearRampToValueAtTime(0,ctx.currentTime+.6);setTimeout(()=>{try{fan.stop();lfo.stop()}catch(e){}g.disconnect()},800)}}}
+   this.amb={g,stop:()=>{clearInterval(iv);clearInterval(bi);g.gain.linearRampToValueAtTime(0,ctx.currentTime+.6);setTimeout(()=>{try{fan.stop();lfo.stop();mur.stop();ml.stop()}catch(e){}g.disconnect()},800)}}}
   if(!start&&this.amb){this.amb.stop();this.amb=null}},
- set(on){this.init();this.on=on;if(this.ctx&&this.ctx.state==="suspended")this.ctx.resume();this.ambient(on&&curPage==="room");$("#snd").textContent=on?"Sound: on":"Sound: off";$("#snd").setAttribute("aria-pressed",on);if(!on)speech.stop()}
+ set(on){this.init();this.on=on;if(this.ctx&&this.ctx.state==="suspended")this.ctx.resume();this.ambient(on);$("#snd").textContent=on?"Sound: on":"Sound: off";$("#snd").setAttribute("aria-pressed",on);if(!on)speech.stop()}
 };
 $("#snd").onclick=()=>SND.set(!SND.on);
-$("#withsound").onclick=()=>{$("#door").classList.add("gone");SND.set(true);SND.chime()};
+$("#withsound").onclick=()=>{$("#door").classList.add("gone");SND.set(true)};
 $("#nosound").onclick=()=>{$("#door").classList.add("gone");SND.set(false)};
-document.addEventListener("click",e=>{if(e.target.closest("a,button,.obj,.char,.ev,.pair,.exl,.binx,.jar,.chk"))SND.click()},true);
+["hover","click","whoosh","pin","type","pen","squeak","flip","swipe","rec","chime","drop"].forEach(k=>SND[k]=()=>{});
 
 /* ================= SPEECH ================= */
 const speech={synth:window.speechSynthesis||null,voice:null,
  pick(){if(!this.synth)return;const vs=this.synth.getVoices();this.voice=vs.find(v=>/en-IN/i.test(v.lang))||vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null},
- say(text,onend){if(!this.synth||!SND.on){const ms=Math.max(2600,text.length*58);const t=setTimeout(onend,ms);this._t=t;return}
+ say(text,onend){if(true){const ms=Math.max(2600,text.length*58);const t=setTimeout(onend,ms);this._t=t;return}
   try{this.synth.cancel();const u=new SpeechSynthesisUtterance(text);if(!this.voice)this.pick();if(this.voice)u.voice=this.voice;u.rate=.98;let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(this._g);onend()};u.onend=fin;u.onerror=fin;
    this._g=setTimeout(fin,text.length*95+3000);this.synth.speak(u)}catch(e){this._t=setTimeout(onend,text.length*58)}},
  stop(){clearTimeout(this._t);clearTimeout(this._g);if(this.synth)this.synth.cancel()}};
@@ -793,7 +822,7 @@ const PAGES=["room","tv","question","design","analysis","reels","board","window"
 let curPage="room";
 function route(){let h=(location.hash||"#room").slice(1);if(!PAGES.includes(h))h="room";const changed=h!==curPage;curPage=h;
  $$(".page").forEach(p=>p.classList.toggle("on",p.id===h));$("#back").classList.toggle("show",h!=="room");window.scrollTo(0,0);
- if(changed)SND.whoosh();SND.ambient(SND.on&&h==="room");if(h!=="tv")tvStop();
+ if(changed)SND.whoosh();SND.ambient(SND.on);if(h!=="tv")tvStop();
  const init=ENTER[h];if(init)init()}
 $("#back").onclick=()=>location.hash="room";
 addEventListener("hashchange",route);
@@ -807,7 +836,7 @@ const ENTER={};
 // TV loop in the room
 {let k=0,w=0;setInterval(()=>{w+=2;if(w>244){w=0;k=(k+1)%3;$$("#tvscreen .tvs").forEach(t=>t.style.display=+t.dataset.k===k?"":"none")}$("#tvbar").setAttribute("width",w)},60)}
 $$(".obj").forEach(o=>{const go=()=>location.hash=o.dataset.go;o.addEventListener("click",go);o.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});o.addEventListener("mouseenter",()=>SND.hover())});
-const CREW=[["Avneel","Recording a vlog. The phone in his hand has the findings, made as reels."],["Vanshija","Editing. The laptop holds every version of the research question."],["Preeti","Eating on camera. The TV plays the whole study as short episodes."]];
+const CREW=[["Avneel","PhD, Humanities and Social Sciences. Recording a vlog: the phone in his hand has the findings, made as reels."],["Vanshija","MPP, School of Public Policy. Editing: the laptop holds every version of the research question."],["Preeti","PhD, TRIPC. Eating on camera: the TV plays the whole study as short episodes."]];
 $$(".char").forEach(c=>{const show=()=>{const k=+c.dataset.c,b=$("#bubble");b.innerHTML=`<b>${CREW[k][0]}</b>${CREW[k][1]}`;const r=c.getBoundingClientRect();b.style.left=Math.max(10,Math.min(innerWidth-270,r.left+r.width/2-125))+"px";b.style.top=Math.max(150,r.top-60)+"px";b.classList.add("on");SND.rec();clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove("on"),4500)};
  c.addEventListener("click",show);c.addEventListener("keydown",e=>{if(e.key==="Enter")show()})});
 
@@ -860,8 +889,8 @@ VER.forEach((v,i)=>{const b=document.createElement("button");b.innerHTML=`${v.n}
 ENTER.question=()=>showVer(0);
 
 /* ================= DESIGN ================= */
-const pins=[[230,290],[262,276],[300,300],[246,318],[320,286],[210,306],[286,322]];
-ENTER.design=()=>{$("#pins").innerHTML=pins.map(([x,y],i)=>`<g transform="translate(${x} ${y})"><g class="dropin" style="animation-delay:${.2+i*.18}s"><circle r="11" fill="${i%2?'#C25B3F':'#2F5F8A'}" stroke="#fff" stroke-width="2"/><text y="4" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#fff">P${i+1}</text></g></g>`).join("");pins.forEach((_,i)=>setTimeout(()=>SND.drop(),200+i*180+500))};
+const PINS=[[438,112,"Central Library","P1 posted a video questioning a library renovation; the Head Librarian replied the next morning."],[361,268,"Boys' hostels","P2 deleted reels showing curfew-breaking, and a hostel food video on a senior's advice."],[301,326,"Girls' hostels","P5 found almost no videos about girls' hostel life and began making them."],[120,294,"Jia Sarai","P3 posted about poverty next to campus and took the video down after an outside organisation threatened legal action."],[291,48,"The institute's logo","P3's first successful video showed families posing in front of the IIT logo during admissions."],[438,134,"Fests","Festival food was what performed best for P1."]];
+ENTER.design=()=>{$("#pins").innerHTML=PINS.map(([x,y,n],i)=>`<g transform="translate(${x} ${y})" class="mpin" data-i="${i}" style="cursor:pointer"><g class="dropin" style="animation-delay:${.2+i*.15}s"><path d="M0 0 c-9 -10 -14 -16 -14 -24 a14 14 0 0 1 28 0 c0 8 -5 14 -14 24z" fill="#E2A93B" stroke="#23222A" stroke-width="2"/><circle cy="-24" r="5" fill="#23222A"/></g></g>`).join("");$$(".mpin").forEach(m=>m.addEventListener("click",()=>{const P=PINS[+m.dataset.i];$("#pinnote").innerHTML=`<b style="color:var(--ink)">${P[2]}.</b> ${P[3]}`}))};
 const CONS=[["Information sheet shared in advance","Participants knew the study's purpose, its voluntary nature, and their right to stop at any point."],["Consent to audio recording","Recordings were used only for transcription and kept within the group."],["Consent to quotation","Quotations are attributed by participant number, never by name or channel."],["Consent to use of public videos","Public is not the same as permission. Video content is paraphrased, and identifying view counts are omitted."],["Neutral invitation","The invitation described the study plainly, without terms like “identity” or “representation” that could shape answers."]];
 $("#consent").innerHTML=CONS.map(c=>`<div class="chk" tabindex="0"><div class="bx"></div><div><b>${c[0]}</b><div class="ex">${c[1]}</div></div></div>`).join("");
 $$(".chk").forEach(k=>{const t=()=>{k.classList.toggle("on");k.querySelector(".bx").textContent=k.classList.contains("on")?"✓":"";SND.pen()};k.onclick=t;k.onkeydown=e=>{if(e.key==="Enter")t()}});
@@ -966,12 +995,15 @@ ENTER.log=()=>{showDay(6);const c=$(".cal");c.style.animation="none";c.offsetHei
 
 /* ================= CREDITS ================= */
 const figs=[
-`<svg viewBox="0 0 150 170"><path d="M35 170 q-4 -70 40 -74 q44 4 40 74z" fill="#2F5F8A"/><path class="wave" d="M112 130 q20 -20 18 -56" stroke="#2F5F8A" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="75" cy="64" r="30" fill="#A8734E"/><path d="M45 60 q2 -36 31 -36 q31 0 29 36 q-8 -16 -29 -16 q-21 0 -31 16z" fill="#23222A"/><rect x="56" y="58" width="15" height="10" rx="4" fill="none" stroke="#23222A" stroke-width="2"/><rect x="79" y="58" width="15" height="10" rx="4" fill="none" stroke="#23222A" stroke-width="2"/><line x1="71" y1="62" x2="79" y2="62" stroke="#23222A" stroke-width="2"/><path d="M67 80 q8 5 16 0" stroke="#23222A" stroke-width="2" fill="none"/></svg>`,
-`<svg viewBox="0 0 150 170"><path d="M35 170 q-4 -70 40 -74 q44 4 40 74z" fill="#C25B3F"/><path class="wave" style="animation-delay:-.5s" d="M112 130 q20 -20 18 -56" stroke="#C25B3F" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="75" cy="64" r="29" fill="#B9825B"/><path d="M46 66 q-2 -40 31 -40 q32 0 28 40 q-4 -18 -28 -22 q-24 4 -31 22z" fill="#23222A"/><path d="M101 68 q12 40 2 76 q-10 -8 -8 -60z" fill="#23222A"/><circle cx="65" cy="68" r="2.6" fill="#23222A"/><circle cx="85" cy="68" r="2.6" fill="#23222A"/><path d="M68 80 q7 5 14 0" stroke="#23222A" stroke-width="2" fill="none"/></svg>`,
-`<svg viewBox="0 0 150 170"><path d="M35 170 q-4 -70 40 -74 q44 4 40 74z" fill="#7A5C9E"/><path class="wave" style="animation-delay:-1s" d="M112 130 q20 -20 18 -56" stroke="#7A5C9E" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="75" cy="66" r="28" fill="#C28F69"/><path d="M46 70 q-4 -40 30 -40 q32 0 28 40 q-6 -20 -28 -24 q-22 4 -30 24z" fill="#2C2228"/><circle cx="75" cy="28" r="12" fill="#2C2228"/><circle cx="65" cy="70" r="2.6" fill="#23222A"/><circle cx="85" cy="70" r="2.6" fill="#23222A"/><path d="M68 82 q7 5 14 0" stroke="#23222A" stroke-width="2" fill="none"/></svg>`];
-$("#crew").innerHTML=["Avneel","Vanshija","Preeti"].map((n,i)=>`<div class="cardx" tabindex="0">${figs[i]}<h3 style="margin-top:8px">${n}</h3><span class="mono">MPP · School of Public Policy</span></div>`).join("");
+`<svg viewBox="0 0 150 170"><path d="M35 170 q-4 -70 40 -74 q44 4 40 74z" fill="#2F5F8A"/><path class="wave" d="M112 130 q20 -20 18 -56" stroke="#2F5F8A" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="129" cy="72" r="8" fill="#F0D6BA"/><circle cx="75" cy="66" r="30" fill="#F0D6BA"/><path d="M44 66 q-4 -46 32 -46 q35 0 31 46 l-5 -14 q-6 6 -10 -2 q-6 6 -10 -2 q-6 6 -10 -2 q-6 6 -10 -2 q-6 8 -13 0z" fill="#1E1C22"/><path d="M60 70 q5 -3 10 0" stroke="#23222A" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M81 70 q5 -3 10 0" stroke="#23222A" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M67 84 q8 5 16 0" stroke="#23222A" stroke-width="2" fill="none"/></svg>`,
+`<svg viewBox="0 0 150 170"><path d="M44 60 q-10 44 -6 74 q4 18 -4 30 q16 4 22 -8 q8 14 22 2 q14 12 24 -4 q10 10 20 -2 q-8 -18 -4 -32 q4 -34 -6 -60z" fill="#2A1E1B"/><path d="M35 170 q-4 -70 40 -74 q44 4 40 74z" fill="#C25B3F"/><path class="wave" style="animation-delay:-.5s" d="M112 130 q20 -20 18 -56" stroke="#C25B3F" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="129" cy="72" r="8" fill="#E6BE9A"/><circle cx="75" cy="64" r="29" fill="#E6BE9A"/><path d="M46 62 q-2 -40 30 -40 q32 0 28 40 q-2 -10 -8 -14 q-6 6 -12 0 q-6 6 -12 0 q-6 6 -12 0 q-8 4 -14 14z" fill="#2A1E1B"/><path d="M48 74 q-8 24 -2 50 M102 74 q8 24 2 50" stroke="#2A1E1B" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="65" cy="70" r="2.6" fill="#23222A"/><circle cx="85" cy="70" r="2.6" fill="#23222A"/><path d="M68 81 q7 5 14 0" stroke="#23222A" stroke-width="2" fill="none"/></svg>`,
+`<svg viewBox="0 0 150 170"><path d="M98 50 q30 4 30 36 q0 26 -16 44 q6 -30 -8 -50z" fill="#2C2228"/><rect x="96" y="46" width="9" height="10" rx="3" fill="#C25B3F"/><path d="M35 170 q-4 -70 40 -74 q44 4 40 74z" fill="#7A5C9E"/><path class="wave" style="animation-delay:-1s" d="M112 130 q20 -20 18 -56" stroke="#7A5C9E" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="129" cy="72" r="8" fill="#C28F69"/><circle cx="75" cy="66" r="28" fill="#C28F69"/><path d="M46 70 q-4 -40 30 -40 q32 0 28 40 q-6 -20 -28 -24 q-22 4 -30 24z" fill="#2C2228"/><circle cx="65" cy="70" r="2.6" fill="#23222A"/><circle cx="85" cy="70" r="2.6" fill="#23222A"/><path d="M68 82 q7 5 14 0" stroke="#23222A" stroke-width="2" fill="none"/></svg>`];
+$("#crew").innerHTML=[["Avneel","PhD · Humanities and Social Sciences"],["Vanshija","MPP · School of Public Policy"],["Preeti","PhD · TRIPC"]].map((n,i)=>`<div class="cardx" tabindex="0">${figs[i]}<h3 style="margin-top:8px">${n[0]}</h3><span class="mono">${n[1]}</span></div>`).join("");
 $$("#crew .cardx").forEach(c=>c.onclick=()=>{const s=c.querySelector("svg");s.classList.remove("jump");s.offsetWidth;s.classList.add("jump");SND.chime()});
 
+{const svg=$("#room svg.scene");const L=[];const wrap=(el,d)=>{const g=document.createElementNS(NS,"g");el.replaceWith(g);g.appendChild(el);g.style.transition="transform .25s ease-out";L.push([g,d])};
+ $$("#room .obj").forEach(o=>{o.setAttribute("filter","url(#sh)");wrap(o,o.dataset.go==="window"?3:6)});$$("#room .char").forEach(c=>{c.setAttribute("filter","url(#sh)");wrap(c,11)});$$("#room .tagg").forEach(t=>wrap(t,7));wrap($("#fg"),22);
+ $("#room").addEventListener("mousemove",e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;L.forEach(([g,d])=>g.style.transform=`translate(${-x*d*2}px,${-y*d}px)`)})}
 if(matchMedia('(max-width:760px)').matches)$('#room svg.scene').setAttribute('preserveAspectRatio','xMidYMid meet');
 route();
 }
