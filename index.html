@@ -4,556 +4,755 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Student content creation at IIT Delhi</title>
-<meta name="description" content="A qualitative case study of how IIT Delhi student content creators develop and present their online content. SPL 7750, School of Public Policy, IIT Delhi.">
+<meta name="description" content="A qualitative case study of IIT Delhi student content creators. SPL 7750, School of Public Policy, IIT Delhi. Avneel, Vanshija and Preeti.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Work+Sans:wght@400;500;600&family=Caveat:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE: a research report told as a sequence of scenes; plain headings, exact claims
-IDEA: one scroll-driven story; a sticky scene beside the text changes as each part of the argument is read
-PICTURE: drawn SVG scenes (campus, the gate, audience rings, the cycle, the cutting floor, the model)
-COLOUR and TYPE: sandstone and brick from the campus, sky blue, marigold accent; Source Serif 4 + IBM Plex Sans
-LAYOUT: scene left, text cards right; on phones the scene sits on top and cards scroll over it
+VOICE: a research report you walk into; plain labels, exact claims, playful only in the setting
+IDEA: a creator's hostel room as the hub; each object opens one part of the study
+PICTURE: an illustrated room; findings shown as reels on a phone, contradictions on a pinboard, reflexivity in a mirror
+COLOUR and TYPE: dusty blue walls, mustard, terracotta, warm wood; Fraunces + Work Sans, Caveat for handwriting
+LAYOUT: hub scene full screen; each part opens as its own page with a way back to the room
 */
-:root{--sand:#F3ECE0;--brick:#A9472F;--ink:#1E1D24;--ink2:#4C4A52;--mute:#8C877E;--gold:#E3A23B;--blue:#2D5D86;--card:#FFFDF9;--line:#DCD2C1;
---serif:"Source Serif 4",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+:root{--wall:#B9CCD6;--wall2:#A7BDC9;--floor:#C99A6B;--floor2:#B7865A;--wood:#8B5E3C;--mustard:#E2A93B;--terra:#C25B3F;--ink:#23222A;--ink2:#4F4C55;--mute:#8A8580;--paper:#FFFCF5;--cream:#F6EFE2;--line:#E1D6C3;--blue:#2F5F8A;
+--display:"Fraunces",Georgia,serif;--sans:"Work Sans",system-ui,sans-serif;--hand:"Caveat",cursive;--mono:"IBM Plex Mono",monospace}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--sand);color:var(--ink);font:16.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
-h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12;margin:0;text-wrap:balance}
-h2{font-size:clamp(28px,3.4vw,40px)}
-h3{font-size:20px}
+html,body{margin:0;height:100%}
+body{font:16px/1.55 var(--sans);color:var(--ink);background:var(--cream);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
 p{margin:0 0 .8em}
-button{font:inherit;color:inherit}
-.lab{font-family:var(--mono);font-size:12px;color:var(--mute)}
-.q{font-family:var(--serif);font-size:18px;line-height:1.45;border-left:3px solid var(--brick);padding-left:12px;margin:10px 0 4px}
-.src{font-family:var(--mono);font-size:12px;color:var(--mute)}
-.pill{display:inline-block;font-size:12.5px;padding:3px 9px;border-radius:999px;margin:2px 4px 2px 0;border:1px solid}
-.pill.p{color:#1F6A43;border-color:#B5D6C1;background:#EFF7F2}.pill.f{color:var(--brick);border-color:#E7BFB3;background:#FBEFEA}.pill.w{color:#8A5A00;border-color:#E8D3A2;background:#FBF5E6}
-nav{position:fixed;top:0;left:0;right:0;z-index:30;background:rgba(243,236,224,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .in{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;height:48px;align-items:center}
-nav a{flex:none;text-decoration:none;color:var(--ink2);font-size:13.5px;padding:5px 10px;border-radius:6px}
-nav a.cur{background:var(--ink);color:#fff}
-#prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--brick);width:0}
-.hero{position:relative;min-height:100vh;overflow:hidden;display:flex;align-items:flex-end}
-.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
-.hero .txt{position:relative;z-index:2;max-width:1200px;margin:0 auto;width:100%;padding:0 24px 9vh}
-.hero .box{background:rgba(255,253,249,.93);border:1px solid var(--line);border-radius:14px;padding:28px 30px;max-width:620px;box-shadow:0 20px 50px -25px rgba(30,20,10,.35)}
-.hero h1{font-size:clamp(30px,4.4vw,52px);font-weight:700}
-.hero .by{margin:12px 0 16px;color:var(--ink2);font-size:15px}
-.hero .abs{font-size:16px;color:var(--ink2);margin:0}
-.cue{margin-top:16px;font-family:var(--mono);font-size:12px;color:var(--mute)}
-.chap{position:relative;padding-top:48px}
-.chap-head{max-width:1200px;margin:0 auto;padding:60px 24px 10px}
-.chap-head .lab{display:block;margin-bottom:8px}
-.chap-head p{max-width:640px;color:var(--ink2);margin-top:10px}
-.story{max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px}
-.stage{position:sticky;top:64px;height:calc(100vh - 88px);display:flex;align-items:center;justify-content:center}
-.stage .frame{position:relative;width:100%;height:100%;max-height:640px;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 20px 50px -30px rgba(30,20,10,.4)}
-.stage svg{position:absolute;inset:0;width:100%;height:100%}
-.steps{padding:28vh 0 36vh}
-.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:55vh;opacity:.35;transition:opacity .4s;box-shadow:0 10px 30px -22px rgba(30,20,10,.35)}
-.step.on{opacity:1}
-.step:last-child{margin-bottom:0}
-.step h3{margin-bottom:8px}
-.step p:last-child{margin-bottom:0}
-@media(max-width:900px){.story{grid-template-columns:1fr;gap:0}.stage{top:52px;height:52vh;z-index:1}.steps{position:relative;z-index:2;padding:4vh 0 26vh}.step{margin-bottom:44vh;opacity:.97}}
-.fade{transition:opacity .6s}
-.hide{opacity:0}
-.layer{position:absolute;inset:0;padding:30px;transition:opacity .5s}
-.paper{position:absolute;inset:24px;background:#FFFEFB;border:1px solid var(--line);border-radius:6px;padding:28px 30px;box-shadow:0 8px 20px -14px rgba(0,0,0,.3);overflow:hidden;background-image:repeating-linear-gradient(transparent 0 31px,#EEE6D8 31px 32px)}
-.ver{font-family:var(--serif);font-size:clamp(15px,1.6vw,19px);line-height:1.4;margin:0 0 16px;transition:.5s;color:var(--ink)}
-.ver.old{color:#A39D93;text-decoration:line-through;text-decoration-color:var(--brick);text-decoration-thickness:2px}
-.ver.off{opacity:0;transform:translateY(8px)}
-.ver.final{font-weight:600}
-.sq{font-size:14px;color:var(--ink2);margin:0 0 6px 16px;font-family:var(--sans)}
-.vlab{font-family:var(--mono);font-size:11px;color:var(--mute);display:block}
-.tx{font-family:var(--serif);font-size:clamp(15px,1.5vw,18px);line-height:2}
-.tx .hl{background-size:0 100%;background-repeat:no-repeat;background-image:linear-gradient(rgba(227,162,59,.55),rgba(227,162,59,.55));transition:background-size 1s}
-.tx.go .hl{background-size:100% 100%}
-.note{background:#FFF6DF;border:1px solid #EBCF92;border-radius:6px;padding:8px 10px;font-size:13px;margin-bottom:8px}
-.bins{position:absolute;left:24px;right:24px;bottom:22px;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;transition:opacity .5s}
-.bin{border-radius:6px;padding:6px;font-size:10.5px;line-height:1.2;min-height:46px;border:1px solid rgba(0,0,0,.08);transition:.4s}
-.bin.hit{outline:3px solid var(--ink);transform:translateY(-6px)}
-.mtx{width:100%;border-collapse:collapse;font-size:12px}
-.mtx th{font-weight:500;text-align:left;padding:3px 6px;color:var(--ink2)}
-.mtx th.c{text-align:center;font-family:var(--mono);font-size:10.5px}
-.mtx td{padding:2px}
-.mtx button{width:100%;height:26px;border:0;border-radius:3px;font-family:var(--mono);font-size:10.5px;cursor:pointer}
-#mxn{font-size:13px;color:var(--ink2);margin-top:8px;min-height:40px}
-.block{max-width:1200px;margin:0 auto;padding:40px 24px 20px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
-.chip{border:1px solid var(--line);background:var(--card);font-size:13px;padding:6px 12px;border-radius:999px;cursor:pointer;min-height:36px}
-.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.fbrow{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line);font-size:15px}
-.fbrow>div{padding:12px 14px 12px 0}
-.fbrow .back{color:var(--ink2);transition:filter .4s}
-.fbrow.hidden .back{filter:blur(6px)}
-@media(max-width:700px){.fbrow{grid-template-columns:1fr}.fbrow>div{padding:4px 0}}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media(max-width:900px){.cards{grid-template-columns:1fr}}
-.ct{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
-.ct .a{padding:14px 16px;font-size:14.5px}
-.ct .b{padding:14px 16px;font-size:14.5px;background:#F7EFE3;border-top:1px dashed var(--line);flex:1}
-.ct .m{padding:0 16px;max-height:0;overflow:hidden;transition:.4s;font-size:14px;color:#fff;background:var(--ink)}
-.ct.open .m{max-height:200px;padding:12px 16px}
-.ct .k{font-family:var(--mono);font-size:11px;color:var(--mute);display:block;margin-bottom:4px}
-.answer{background:var(--ink);color:#F7F1E6;border-radius:16px;padding:32px 34px;font-family:var(--serif);font-size:clamp(18px,2vw,22px);line-height:1.5}
-.answer .lab{color:#B8B1A5;display:block;margin-bottom:10px}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media(max-width:900px){.g3{grid-template-columns:1fr}}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;font-size:15px;color:var(--ink2)}
-.tile b{display:block;color:var(--ink);margin-bottom:6px;font-size:16px}
-details{border-top:1px solid var(--line);padding:12px 0}
-summary{cursor:pointer;font-weight:600;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary:before{content:"+";display:inline-block;width:20px;color:var(--brick);font-family:var(--mono)}
-details[open] summary:before{content:"–"}
-details p{margin:6px 0 0 20px;color:var(--ink2);font-size:15px}
-.rl{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
-@media(max-width:820px){.rl{grid-template-columns:1fr}}
-.tl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:18px}
-@media(max-width:820px){.tl{grid-template-columns:1fr 1fr}}
-.tl div{padding:12px 12px 0 0;font-size:14px;position:relative;color:var(--ink2)}
-.tl div:before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--sand);border:2px solid var(--ink)}
-.tl div.k:before{background:var(--brick);border-color:var(--brick)}
-.tl b{display:block;color:var(--ink);margin-top:4px}
-footer{max-width:1200px;margin:60px auto 0;padding:36px 24px 70px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.3fr;gap:30px;font-size:14px;color:var(--ink2)}
-@media(max-width:820px){footer{grid-template-columns:1fr}}
-.refs p{padding-left:22px;text-indent:-22px;margin:0 0 6px}
-:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-@keyframes travel{to{offset-distance:100%}}
-@keyframes drift{50%{transform:translateY(-8px)}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+button{font:inherit;color:inherit;cursor:pointer}
+.mono{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.hand{font-family:var(--hand)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* ---------- pages ---------- */
+.page{display:none;min-height:100vh}
+.page.on{display:block;animation:pin .5s ease}
+@keyframes pin{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.back{position:fixed;top:16px;left:16px;z-index:40;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:8px 16px 8px 12px;font-weight:600;font-size:14px;box-shadow:3px 3px 0 var(--ink);display:none}
+.back.show{display:inline-flex;gap:6px;align-items:center}
+.back:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.ptitle{max-width:1100px;margin:0 auto;padding:84px 24px 18px}
+.ptitle h2{font-size:clamp(30px,4vw,48px)}
+.ptitle p{max-width:640px;color:var(--ink2);margin-top:10px}
+.pbody{max-width:1100px;margin:0 auto;padding:0 24px 80px}
+.nextnav{display:flex;justify-content:space-between;gap:10px;margin-top:40px;flex-wrap:wrap}
+.nextnav a{text-decoration:none;color:var(--ink);font-weight:600;border-bottom:2px solid var(--mustard)}
+
+/* ---------- room ---------- */
+#room{position:relative;height:100vh;min-height:560px;overflow:hidden;background:var(--wall)}
+#room svg{position:absolute;inset:0;width:100%;height:100%}
+.obj{cursor:pointer;transition:filter .2s,transform .25s;transform-box:fill-box;transform-origin:center}
+.obj:hover,.obj:focus-visible{filter:drop-shadow(0 0 10px rgba(255,232,160,.95)) brightness(1.06);outline:none}
+.tag{font-family:Work Sans,sans-serif;font-size:19px;font-weight:600;pointer-events:none}
+.tagbg{fill:#FFFCF5;stroke:#23222A;stroke-width:2}
+.char{cursor:pointer}
+.char:hover .body{filter:brightness(1.08)}
+.titlecard{position:absolute;left:24px;top:22px;z-index:5;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:16px 20px;max-width:420px;box-shadow:5px 5px 0 var(--ink)}
+.titlecard h1{font-size:clamp(22px,2.6vw,32px)}
+.titlecard .by{font-size:14px;color:var(--ink2);margin-top:6px}
+.titlecard .hint{font-family:var(--hand);font-size:22px;color:var(--terra);margin-top:6px}
+.bubble{position:absolute;z-index:6;background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:10px 14px;font-size:14.5px;max-width:250px;box-shadow:3px 3px 0 var(--ink);display:none}
+.bubble b{display:block;font-family:var(--display)}
+.bubble.on{display:block;animation:pin .3s}
+.roomlist{position:absolute;right:16px;bottom:14px;z-index:5;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:60%}
+.roomlist a{font-size:12.5px;background:rgba(255,252,245,.9);border:1px solid var(--ink);border-radius:999px;padding:4px 10px;text-decoration:none;color:var(--ink)}
+@media(max-width:760px){.roomlist{display:none}.titlecard{left:12px;right:12px;top:12px;max-width:none;padding:12px 14px}.tag{font-size:24px}}
+
+/* ---------- radio ---------- */
+#radio{position:fixed;right:16px;bottom:16px;z-index:50;width:330px;max-width:calc(100vw - 32px);background:#3B2F2A;color:#F6EFE2;border-radius:18px;padding:16px 16px 14px;box-shadow:0 20px 40px -18px rgba(0,0,0,.6);display:none;border:3px solid #23222A}
+#radio.on{display:block;animation:pin .3s}
+#radio .top{display:flex;justify-content:space-between;align-items:center}
+#radio .dial{height:30px;border-radius:6px;background:#E9D9B5;margin:10px 0;position:relative;overflow:hidden;background-image:repeating-linear-gradient(90deg,#B49A6A 0 1px,transparent 1px 14px)}
+#radio .needle{position:absolute;top:0;bottom:0;width:3px;background:var(--terra);left:10%;transition:left .6s}
+#radio .tracks{display:flex;flex-direction:column;gap:4px}
+#radio .tr{display:flex;justify-content:space-between;background:rgba(255,255,255,.06);border:0;border-radius:8px;padding:8px 10px;text-align:left;color:#F6EFE2;font-size:14px}
+#radio .tr.on{background:var(--mustard);color:#23222A}
+#radio .cap{font-size:13px;line-height:1.45;color:#E9DFCB;margin-top:10px;min-height:38px;max-height:110px;overflow:auto}
+#radio .ctrl{display:flex;gap:8px;margin-top:8px}
+#radio .ctrl button{flex:1;border:1px solid #6B5A50;background:transparent;color:#F6EFE2;border-radius:8px;padding:6px;font-size:13px}
+#radio .x{background:none;border:0;color:#F6EFE2;font-size:20px;line-height:1}
+
+/* ---------- question page (doc with version history) ---------- */
+.docwrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(0,0,0,.5)}
+@media(max-width:820px){.docwrap{grid-template-columns:1fr}}
+.docbar{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:10px 16px;background:#F3F1EC;border-bottom:1px solid var(--line);font-size:14px}
+.docbar i{width:12px;height:12px;border-radius:50%;background:#E0675B;display:inline-block}.docbar i+i{background:#E7B54A}.docbar i+i+i{background:#6CAE75}
+.docmain{padding:34px 40px;min-height:420px;position:relative}
+.docmain .rq{font-family:var(--display);font-size:clamp(20px,2.4vw,28px);line-height:1.35}
+.docmain del{color:#B4433B;text-decoration-thickness:2px}
+.docmain ins{background:#E6F2E9;text-decoration:none;color:#1E5E39}
+.cmts{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 14px}
+.cmt{border-left:4px solid var(--mustard);background:#FFF7E2;padding:8px 12px;border-radius:4px;font-size:14px;flex:1 1 200px}
+.cmt.bad{border-color:var(--terra);background:#FCEDE8}.cmt.ok{border-color:#4E9A68;background:#ECF6EF}
+.vh{border-left:1px solid var(--line);background:#FAF8F4;padding:16px}
+.vh h3{font-size:16px;font-family:var(--sans);margin-bottom:10px}
+.vh button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px 10px;border-radius:8px;font-size:14px}
+.vh button.on{background:#E8EEF5}
+.vh button small{display:block;color:var(--mute);font-size:12px}
+.sqlist{margin:14px 0 0;padding-left:22px;color:var(--ink2)}
+
+/* ---------- design page ---------- */
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:820px){.g2{grid-template-columns:1fr}}
+.cardx{background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:20px 22px;box-shadow:4px 4px 0 var(--ink)}
+.clip{background:#B98A5B;border-radius:16px;padding:40px 18px 18px;position:relative}
+.clip:before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:26px;background:#8D8F95;border-radius:6px}
+.form{background:#fff;padding:22px;border-radius:4px;min-height:300px}
+.chk{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;padding:10px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.chk .bx{width:24px;height:24px;border:2px solid var(--ink);border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:var(--hand);font-size:28px;color:var(--blue);line-height:1}
+.chk .ex{display:none;color:var(--ink2);font-size:14px;margin-top:4px}
+.chk.on .ex{display:block}
+.jars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:10px}
+@media(max-width:700px){.jars{grid-template-columns:repeat(2,1fr)}}
+.jar{border:2px solid var(--ink);border-radius:12px 12px 18px 18px;padding:12px 10px;background:#fff;text-align:center;font-weight:600;font-size:14px;min-height:80px}
+.jar.on{background:var(--mustard)}
+.jar.pick{box-shadow:inset 0 -8px 0 #4E9A68}
+#appnote{margin-top:12px;min-height:60px}
+.mapbox{position:relative;border-radius:14px;overflow:hidden;border:2px solid var(--ink)}
+.mapbox svg{display:block;width:100%;height:auto}
+
+/* ---------- analysis ---------- */
+.desk{background:#9C6B45;border-radius:18px;padding:24px;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.04) 0 2px,transparent 2px 40px)}
+.sheet{background:#FFFDF8;border-radius:4px;padding:22px 24px;box-shadow:0 10px 24px -14px rgba(0,0,0,.5);font-family:var(--display);font-size:17px;line-height:1.9}
+.sheet .mono{display:block;margin-bottom:6px}
+.ex{cursor:pointer;border-radius:3px;transition:background .3s}
+.ex:hover{background:#FFF1C9}
+.ex.sel{background:#FFE08A;box-shadow:0 0 0 2px var(--ink)}
+.ex.done{background:var(--c)}
+.binsx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+@media(max-width:700px){.binsx{grid-template-columns:repeat(2,1fr)}}
+.binx{border:2px dashed #F6EFE2;border-radius:12px;padding:12px;color:#FFF7E6;min-height:90px;font-size:14px;background:rgba(0,0,0,.12);text-align:left}
+.binx b{display:block;font-family:var(--display);font-size:16px}
+.binx.flash{background:rgba(255,255,255,.25)}
+#sortmsg{margin-top:14px;background:var(--paper);border-radius:10px;padding:12px 14px;min-height:50px;font-size:15px}
+.tabs{display:flex;gap:8px;margin:28px 0 12px;flex-wrap:wrap}
+.tab{border:2px solid var(--ink);background:var(--paper);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
+.tab.on{background:var(--ink);color:#fff}
+.mtx{width:100%;border-collapse:collapse;font-size:13px;background:var(--paper);border-radius:12px;overflow:hidden}
+.mtx th{text-align:left;padding:6px 8px;font-weight:500;color:var(--ink2)}
+.mtx th.c{text-align:center;font-family:var(--mono);font-size:11px}
+.mtx td{padding:3px}
+.mtx button{width:100%;height:28px;border:0;border-radius:4px;font-family:var(--mono);font-size:11px}
+.scroll{overflow-x:auto}
+
+/* ---------- reels ---------- */
+#reels .stagewrap{display:grid;grid-template-columns:minmax(0,1fr) 380px minmax(0,1fr);gap:24px;align-items:center;max-width:1200px;margin:0 auto;padding:70px 24px 40px;min-height:100vh}
+@media(max-width:900px){#reels .stagewrap{grid-template-columns:1fr;padding-top:70px}#reels .side{display:none}}
+.phone{width:360px;max-width:92vw;height:720px;max-height:calc(100vh - 110px);margin:0 auto;background:#141318;border-radius:46px;padding:12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);position:relative}
+.phone .notch{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:90px;height:22px;background:#141318;border-radius:12px;z-index:5}
+.feed{height:100%;border-radius:36px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;background:#000}
+.feed::-webkit-scrollbar{display:none}
+.reel{height:100%;scroll-snap-align:start;position:relative;overflow:hidden;color:#fff}
+.reel svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.reel .cap{position:absolute;left:16px;right:70px;bottom:24px;z-index:3}
+.reel .cap .h{font-family:var(--mono);font-size:12px;opacity:.85}
+.reel .cap h3{font-size:24px;margin:6px 0 8px;color:#fff}
+.reel .cap p{font-size:14px;line-height:1.45;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.reel .rail{position:absolute;right:10px;bottom:30px;display:flex;flex-direction:column;gap:16px;z-index:3;align-items:center}
+.reel .rail button{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:11px;line-height:1.1;backdrop-filter:blur(4px)}
+.reel .shade{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.65));z-index:2}
+.drawer{position:absolute;left:0;right:0;bottom:0;max-height:72%;background:#FFFCF5;color:var(--ink);border-radius:22px 22px 0 0;z-index:6;transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.8,.2,1);overflow:auto;padding:16px 18px 24px}
+.drawer.on{transform:none}
+.drawer .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.drawer .hd button{border:0;background:none;font-size:22px}
+.cm{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.cm .av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:#fff;background:var(--blue)}
+.cm .nm{font-weight:600;font-size:13px}
+.side{font-size:15px;color:var(--ink2)}
+.side h3{color:var(--ink);margin-bottom:8px}
+.dots{display:flex;flex-direction:column;gap:10px}
+.dots button{border:2px solid var(--ink);background:var(--paper);border-radius:10px;padding:8px 12px;text-align:left;font-size:14px;font-weight:500}
+.dots button.on{background:var(--ink);color:#fff}
+.updown{display:flex;gap:8px;margin-top:14px}
+.updown button{border:2px solid var(--ink);background:var(--paper);border-radius:999px;width:44px;height:44px;font-size:18px}
+
+/* ---------- pinboard ---------- */
+.cork{position:relative;background:#C9955F;border:14px solid #7A4F30;border-radius:10px;padding:26px;background-image:radial-gradient(rgba(0,0,0,.08) 1px,transparent 1.5px),radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.5px);background-size:9px 9px,13px 13px;box-shadow:inset 0 0 30px rgba(0,0,0,.25)}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 34px}
+@media(max-width:820px){.pairs{grid-template-columns:1fr}}
+.pair{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px;cursor:pointer}
+.note{background:#FFF6B8;padding:14px 14px 18px;font-size:14px;line-height:1.4;box-shadow:2px 6px 10px -4px rgba(0,0,0,.4);position:relative;transform:rotate(-1.5deg);min-height:120px}
+.note+.note{background:#FFD9C9;transform:rotate(1.8deg)}
+.note:before{content:"";position:absolute;top:-6px;left:50%;width:14px;height:14px;border-radius:50%;background:var(--terra);transform:translateX(-50%);box-shadow:0 2px 2px rgba(0,0,0,.3)}
+.note .k{font-family:var(--mono);font-size:10.5px;color:#7A6A4D;display:block;margin-bottom:4px;text-transform:none}
+.string{position:absolute;left:25%;right:25%;top:4px;height:2px;background:#B3261E;z-index:2}
+.reading{grid-column:1/-1;background:#23222A;color:#F6EFE2;font-family:var(--hand);font-size:22px;padding:8px 14px;border-radius:6px;display:none;transform:rotate(-.5deg)}
+.pair.open .reading{display:block}
+.filters{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+
+/* ---------- window ---------- */
+.winframe{position:relative;border:18px solid #F2EDE4;outline:6px solid #8B5E3C;border-radius:6px;overflow:hidden;background:linear-gradient(#9FC2D9,#F0D2AE)}
+.winframe svg{display:block;width:100%;height:auto}
+.mk path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;cursor:pointer;opacity:.85}
+.mk path.on{stroke:#FFE08A;stroke-width:7;opacity:1}
+.mk text{font-family:Caveat,cursive;font-size:24px;fill:#fff;cursor:pointer}
+.mk text.on{fill:#FFE08A}
+.mk .nd rect{fill:rgba(255,255,255,.2);stroke:#fff;stroke-width:3}
+.mk .nd text{font-family:Caveat,cursive;font-size:32px;fill:#fff;font-weight:700}
+#edgenote{min-height:120px}
+.answer{background:var(--ink);color:#F6EFE2;border-radius:16px;padding:28px 30px;font-family:var(--display);font-size:clamp(18px,2vw,22px);line-height:1.5;margin-top:26px}
+.answer .mono{color:#B9B0A2;display:block;margin-bottom:10px}
+.stickies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+@media(max-width:820px){.stickies{grid-template-columns:1fr}}
+.sticky{background:#FFF6B8;padding:18px;box-shadow:2px 8px 14px -6px rgba(0,0,0,.35);font-size:15px;transform:rotate(-1deg)}
+.sticky:nth-child(2){background:#D9ECFF;transform:rotate(1deg)}.sticky:nth-child(3){background:#FFDCE3;transform:rotate(-.6deg)}
+.sticky b{display:block;font-family:var(--hand);font-size:26px;line-height:1;margin-bottom:8px}
+
+/* ---------- mirror ---------- */
+.mirrorwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:start}
+@media(max-width:860px){.mirrorwrap{grid-template-columns:1fr}}
+.mirror{border:16px solid #C8A46A;border-radius:50% / 40%;background:radial-gradient(ellipse at 35% 25%,#F4F8FA,#C9D7DF 70%);padding:60px 46px;min-height:560px;box-shadow:inset 0 0 40px rgba(255,255,255,.7),0 20px 40px -20px rgba(0,0,0,.4)}
+.fog{display:block;width:100%;text-align:left;border:0;background:rgba(255,255,255,.55);border-radius:12px;padding:10px 14px;margin-bottom:10px;backdrop-filter:blur(2px);transition:.4s}
+.fog b{display:block;font-size:15px}
+.fog span{display:block;font-size:14px;color:var(--ink2);filter:blur(5px);transition:filter .5s;user-select:none}
+.fog.clear{background:rgba(255,255,255,.9)}
+.fog.clear span{filter:none;user-select:auto}
+.lims{background:#FFF6B8;padding:22px 24px 18px;box-shadow:2px 10px 18px -8px rgba(0,0,0,.35);transform:rotate(1deg)}
+.lims h3{font-family:var(--hand);font-size:34px;font-weight:700}
+.lims li{margin-bottom:8px;font-size:15px}
+
+/* ---------- calendar ---------- */
+.cal{background:var(--paper);border:2px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:5px 5px 0 var(--ink)}
+.calhd{background:var(--terra);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:baseline}
+.calhd h3{color:#fff}
+.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.calgrid div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:84px;padding:6px 8px;font-size:13px;position:relative}
+.calgrid .dow{min-height:auto;font-family:var(--mono);font-size:11px;color:var(--mute);background:#F7F1E6}
+.calgrid .ev{cursor:pointer;background:#FFF3D6}
+.calgrid .ev .t{font-family:var(--hand);font-size:19px;line-height:1;color:var(--terra);display:block;margin-top:4px}
+.calgrid .band{background:repeating-linear-gradient(45deg,#E8F0F6 0 6px,#F7FAFC 6px 12px)}
+.calgrid .ev.on{outline:3px solid var(--ink);outline-offset:-3px}
+#calnote{margin-top:16px}
+@media(max-width:600px){.calgrid div{min-height:64px;padding:4px;font-size:11px}.calgrid .ev .t{font-size:15px}}
+
+/* ---------- credits ---------- */
+.crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:700px){.crew{grid-template-columns:1fr}}
+.crew .cardx{text-align:center}
+.crew svg{width:140px;height:160px}
+.refs p{padding-left:22px;text-indent:-22px;margin:0 0 6px;font-size:14px;color:var(--ink2)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<nav><div class="in" id="nav">
-<a href="#question">Research question</a><a href="#design">Design</a><a href="#analysis">Analysis</a><a href="#f1">Affiliation</a><a href="#f2">Audiences</a><a href="#f3">Aspiration</a><a href="#f4">Selection</a><a href="#contradictions">Contradictions</a><a href="#discussion">Discussion</a><a href="#reflexivity">Reflexivity</a>
-</div><div id="prog"></div></nav>
+<button class="back" id="back" onclick="location.hash='room'">← Back to the room</button>
 
-<header class="hero">
- <svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<!-- ======================= ROOM ======================= -->
+<section class="page" id="room" aria-label="The room">
+ <div class="titlecard">
+  <span class="mono">SPL 7750 Qualitative Research Methods · IIT Delhi</span>
+  <h1 style="margin-top:6px">Student content creation at IIT Delhi</h1>
+  <div class="by">A qualitative case study by Avneel, Vanshija and Preeti</div>
+  <div class="hint">Click anything in the room to look closer.</div>
+ </div>
+ <div class="bubble" id="bubble"></div>
+ <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="An illustrated hostel room. Each object opens a part of the study.">
   <defs>
-   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FC2D9"/><stop offset=".55" stop-color="#E9D7C0"/><stop offset="1" stop-color="#F3C9A0"/></linearGradient>
-   <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6C27A"/><stop offset=".6" stop-color="#C7694F"/><stop offset="1" stop-color="#5B3B5E"/></linearGradient>
-   <pattern id="win" width="26" height="30" patternUnits="userSpaceOnUse"><rect x="6" y="7" width="12" height="15" fill="#7E3420" opacity=".55"/></pattern>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FB4D0"/><stop offset=".6" stop-color="#F0C9A0"/><stop offset="1" stop-color="#E9A27B"/></linearGradient>
+   <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCD38A"/><stop offset="1" stop-color="#C25B3F"/></linearGradient>
+   <radialGradient id="lamp" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".55"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient>
+   <pattern id="cork" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#C9955F"/><circle cx="3" cy="3" r="1" fill="#B07F4C"/><circle cx="8" cy="7" r="1" fill="#D9A974"/></pattern>
   </defs>
-  <rect width="1440" height="900" fill="url(#sky)"/>
-  <circle cx="1180" cy="250" r="70" fill="#F7E2B5" opacity=".9"/>
-  <rect y="520" width="1440" height="380" fill="#B76148" opacity=".5"/>
-  <rect x="560" y="360" width="560" height="260" fill="#A9472F"/><rect x="560" y="360" width="560" height="260" fill="url(#win)"/>
-  <rect x="520" y="340" width="640" height="26" fill="#8F3A26"/>
-  <rect x="1120" y="430" width="320" height="190" fill="#B95238"/><rect x="1120" y="430" width="320" height="190" fill="url(#win)"/>
-  <rect x="240" y="450" width="320" height="170" fill="#B95238"/><rect x="240" y="450" width="320" height="170" fill="url(#win)"/>
-  <rect x="780" y="250" width="120" height="110" fill="#9A3D28"/><rect x="800" y="270" width="80" height="80" fill="url(#win)"/>
-  <rect y="610" width="1440" height="290" fill="#D8C9A8"/>
-  <ellipse cx="720" cy="770" rx="840" ry="150" fill="#CDBD98"/>
-  <g fill="#5C4C3C" opacity=".75">
-   <g transform="translate(330 690)"><circle r="9" cy="-36"/><rect x="-8" y="-26" width="16" height="30" rx="7"/></g>
-   <g transform="translate(380 700)"><circle r="9" cy="-36"/><rect x="-8" y="-26" width="16" height="30" rx="7"/></g>
-   <g transform="translate(600 724)"><circle r="9" cy="-36"/><rect x="-8" y="-26" width="16" height="30" rx="7"/></g>
-   <g transform="translate(1290 700)"><circle r="9" cy="-36"/><rect x="-8" y="-26" width="16" height="30" rx="7"/></g>
-   <g transform="translate(1330 712)"><circle r="9" cy="-36"/><rect x="-8" y="-26" width="16" height="30" rx="7"/></g>
+  <!-- wall and floor -->
+  <rect width="1600" height="900" fill="#B9CCD6"/>
+  <rect y="0" width="1600" height="40" fill="#A7BDC9"/>
+  <rect y="640" width="1600" height="260" fill="#C99A6B"/>
+  <g stroke="#B7865A" stroke-width="2"><line x1="0" y1="700" x2="1600" y2="700"/><line x1="0" y1="770" x2="1600" y2="770"/><line x1="0" y1="850" x2="1600" y2="850"/></g>
+  <rect y="632" width="1600" height="12" fill="#8B5E3C"/>
+
+  <!-- window: discussion -->
+  <g class="obj" data-go="window" tabindex="0" role="link" aria-label="Window: Discussion">
+   <rect x="1090" y="70" width="400" height="360" fill="#F2EDE4"/>
+   <rect x="1106" y="86" width="368" height="328" fill="url(#sky)"/>
+   <circle cx="1400" cy="170" r="34" fill="#FFF1C6"/>
+   <rect x="1106" y="300" width="368" height="114" fill="#B6604A" opacity=".5"/>
+   <rect x="1190" y="250" width="18" height="110" fill="#8F3A26"/><rect x="1370" y="250" width="18" height="110" fill="#8F3A26"/><rect x="1180" y="232" width="218" height="26" fill="#7A2F1F"/>
+   <text x="1289" y="251" text-anchor="middle" font-family="Work Sans" font-size="15" font-weight="600" fill="#F7E2B5" letter-spacing="3">IIT DELHI</text>
+   <rect x="1106" y="360" width="368" height="54" fill="#D7C39E"/>
+   <line x1="1106" y1="300" x2="1474" y2="300" stroke="#F2EDE4" stroke-width="0"/><line x1="1106" y1="230" x2="1474" y2="230" stroke="#F2EDE4" stroke-width="0"/>
+   <rect x="1076" y="424" width="428" height="18" rx="4" fill="#E4DCCD"/>
   </g>
-  <g transform="translate(1000 420) rotate(-6)"><g style="animation:drift 6s ease-in-out infinite">
-   <rect width="230" height="440" rx="30" fill="#1E1D24"/>
-   <rect x="11" y="12" width="208" height="416" rx="22" fill="url(#scr)"/>
-   <rect x="30" y="40" width="90" height="20" rx="5" fill="rgba(0,0,0,.25)"/>
-   <rect x="30" y="80" width="150" height="14" rx="4" fill="#fff" opacity=".9"/>
-   <rect x="30" y="102" width="100" height="10" rx="4" fill="#fff" opacity=".7"/>
-   <path d="M70 330 v-60 a45 45 0 0 1 90 0 v60" fill="none" stroke="#fff" stroke-width="9" opacity=".85"/>
-   <circle cx="190" cy="230" r="13" fill="#fff" opacity=".35"/><circle cx="190" cy="270" r="13" fill="#fff" opacity=".35"/><circle cx="190" cy="310" r="13" fill="#fff" opacity=".35"/>
-   <rect x="30" y="370" width="140" height="10" rx="4" fill="#fff" opacity=".8"/><rect x="30" y="388" width="90" height="10" rx="4" fill="#FFE08A"/>
-  </g></g>
+  <g pointer-events="none"><rect class="tagbg" x="1228" y="28" width="124" height="34" rx="17"/><text class="tag" x="1290" y="51" text-anchor="middle">Discussion</text></g>
+
+  <!-- map poster: design -->
+  <g class="obj" data-go="design" tabindex="0" role="link" aria-label="Campus map: Design" transform="translate(0 140)">
+   <rect x="90" y="110" width="230" height="250" fill="#FFFCF5" stroke="#23222A" stroke-width="3"/>
+   <rect x="106" y="126" width="198" height="190" fill="#E6DCC3"/>
+   <path d="M120 250 Q170 200 210 230 T300 190" stroke="#B9CCD6" stroke-width="12" fill="none"/>
+   <rect x="130" y="150" width="50" height="34" fill="#C25B3F" opacity=".8"/><rect x="200" y="140" width="70" height="40" fill="#C25B3F" opacity=".8"/><rect x="150" y="270" width="60" height="30" fill="#C25B3F" opacity=".8"/>
+   <ellipse cx="240" cy="270" rx="44" ry="24" fill="#9DB08C"/>
+   <path d="M240 236 c-12 0 -20 9 -20 19 c0 14 20 30 20 30 s20 -16 20 -30 c0 -10 -8 -19 -20 -19z" fill="#E2A93B" stroke="#23222A" stroke-width="2"/><circle cx="240" cy="255" r="6" fill="#23222A"/>
+   <text x="205" y="342" text-anchor="middle" font-family="Caveat" font-size="24" fill="#23222A">campus map</text>
+  </g>
+  <g pointer-events="none"><rect class="tagbg" x="150" y="507" width="110" height="34" rx="17"/><text class="tag" x="205" y="530" text-anchor="middle">Design</text></g>
+
+  <!-- mirror: reflexivity -->
+  <g class="obj" data-go="mirror" tabindex="0" role="link" aria-label="Mirror: Reflexivity and limitations" transform="translate(0 100)">
+   <ellipse cx="400" cy="250" rx="58" ry="92" fill="#C8A46A"/>
+   <ellipse cx="400" cy="250" rx="46" ry="80" fill="#DCE7EC"/>
+   <path d="M378 200 q10 -20 26 -26" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".8"/>
+  </g>
+  <g pointer-events="none"><rect class="tagbg" x="336" y="448" width="128" height="34" rx="17"/><text class="tag" x="400" y="471" text-anchor="middle">Reflexivity</text></g>
+
+  <!-- pinboard: contradictions -->
+  <g class="obj" data-go="board" tabindex="0" role="link" aria-label="Pinboard: Contradictions">
+   <rect x="500" y="90" width="340" height="230" fill="#7A4F30"/>
+   <rect x="512" y="102" width="316" height="206" fill="url(#cork)"/>
+   <rect x="530" y="122" width="70" height="60" fill="#FFF6B8" transform="rotate(-4 565 152)"/><rect x="640" y="118" width="70" height="60" fill="#FFD9C9" transform="rotate(3 675 148)"/>
+   <rect x="740" y="130" width="70" height="60" fill="#FFF6B8" transform="rotate(-2 775 160)"/><rect x="560" y="222" width="70" height="60" fill="#D9ECFF" transform="rotate(4 595 252)"/>
+   <rect x="690" y="226" width="70" height="60" fill="#FFF6B8" transform="rotate(-3 725 256)"/>
+   <path d="M565 130 L675 126 L775 138 M595 230 L725 234 L675 126" stroke="#B3261E" stroke-width="2.5" fill="none"/>
+   <g fill="#C25B3F"><circle cx="565" cy="128" r="5"/><circle cx="675" cy="124" r="5"/><circle cx="775" cy="136" r="5"/><circle cx="595" cy="228" r="5"/><circle cx="725" cy="232" r="5"/></g>
+  </g>
+  <g pointer-events="none"><rect class="tagbg" x="596" y="330" width="148" height="34" rx="17"/><text class="tag" x="670" y="353" text-anchor="middle">Contradictions</text></g>
+
+  <!-- shelf and radio -->
+  <rect x="500" y="452" width="340" height="12" fill="#8B5E3C"/>
+  <rect x="520" y="420" width="22" height="32" fill="#2F5F8A"/><rect x="544" y="414" width="18" height="38" fill="#E2A93B"/><rect x="564" y="424" width="24" height="28" fill="#C25B3F"/>
+  <g class="obj" data-go="radio" tabindex="0" role="button" aria-label="Radio: listen to the study">
+   <rect x="640" y="380" width="160" height="72" rx="12" fill="#3B2F2A"/>
+   <circle cx="680" cy="416" r="24" fill="#E9D9B5"/><g stroke="#3B2F2A" stroke-width="2"><line x1="664" y1="416" x2="696" y2="416"/><line x1="680" y1="400" x2="680" y2="432"/><line x1="668" y1="404" x2="692" y2="428"/></g>
+   <rect x="716" y="398" width="68" height="16" rx="3" fill="#E9D9B5"/><rect x="740" y="398" width="3" height="16" fill="#C25B3F"/>
+   <circle cx="728" cy="434" r="7" fill="#E2A93B"/><circle cx="752" cy="434" r="7" fill="#E2A93B"/>
+   <line x1="780" y1="380" x2="808" y2="330" stroke="#3B2F2A" stroke-width="3"/>
+  </g>
+  <g pointer-events="none"><rect class="tagbg" x="680" y="470" width="82" height="34" rx="17"/><text class="tag" x="721" y="493" text-anchor="middle">Radio</text></g>
+
+  <!-- door with calendar -->
+  <g class="obj" data-go="credits" tabindex="0" role="link" aria-label="Door: Credits and references">
+   <rect x="880" y="220" width="170" height="420" fill="#8B5E3C"/>
+   <rect x="896" y="236" width="138" height="404" fill="#9C6B45"/>
+   <circle cx="1020" cy="450" r="8" fill="#E2A93B"/>
+  </g>
+  <g pointer-events="none"><rect class="tagbg" x="912" y="560" width="106" height="34" rx="17"/><text class="tag" x="965" y="583" text-anchor="middle">Credits</text></g>
+  <g class="obj" data-go="log" tabindex="0" role="link" aria-label="Calendar: Process">
+   <rect x="910" y="266" width="110" height="130" fill="#FFFCF5" stroke="#23222A" stroke-width="2"/>
+   <rect x="910" y="266" width="110" height="28" fill="#C25B3F"/>
+   <text x="965" y="286" text-anchor="middle" font-family="Work Sans" font-size="14" font-weight="600" fill="#fff">NOV</text>
+   <g fill="#E1D6C3">
+    <rect x="918" y="302" width="12" height="12"/><rect x="934" y="302" width="12" height="12"/><rect x="950" y="302" width="12" height="12"/><rect x="966" y="302" width="12" height="12"/><rect x="982" y="302" width="12" height="12"/><rect x="998" y="302" width="12" height="12"/>
+    <rect x="918" y="320" width="12" height="12"/><rect x="934" y="320" width="12" height="12"/><rect x="950" y="320" width="12" height="12" fill="#E2A93B"/><rect x="966" y="320" width="12" height="12"/><rect x="982" y="320" width="12" height="12"/><rect x="998" y="320" width="12" height="12"/>
+    <rect x="918" y="338" width="12" height="12"/><rect x="934" y="338" width="12" height="12"/><rect x="950" y="338" width="12" height="12"/><rect x="966" y="338" width="12" height="12" fill="#C25B3F"/><rect x="982" y="338" width="12" height="12"/><rect x="998" y="338" width="12" height="12"/>
+    <rect x="918" y="356" width="12" height="12"/><rect x="934" y="356" width="12" height="12" fill="#C25B3F"/><rect x="950" y="356" width="12" height="12"/><rect x="966" y="356" width="12" height="12"/><rect x="982" y="356" width="12" height="12"/><rect x="998" y="356" width="12" height="12"/>
+   </g>
+  </g>
+  <g pointer-events="none"><rect class="tagbg" x="915" y="406" width="100" height="34" rx="17"/><text class="tag" x="965" y="429" text-anchor="middle">Process</text></g>
+
+  <!-- bed with phone: findings -->
+  <rect x="40" y="520" width="40" height="230" fill="#8B5E3C"/>
+  <rect x="60" y="600" width="520" height="110" rx="10" fill="#8B5E3C"/>
+  <rect x="70" y="560" width="500" height="80" rx="18" fill="#F6EFE2"/>
+  <path d="M200 560 h370 a18 18 0 0 1 18 18 v74 h-388z" fill="#E2A93B"/>
+  <g stroke="#C9902A" stroke-width="3"><line x1="250" y1="560" x2="250" y2="652"/><line x1="320" y1="560" x2="320" y2="652"/><line x1="390" y1="560" x2="390" y2="652"/><line x1="460" y1="560" x2="460" y2="652"/><line x1="530" y1="560" x2="530" y2="652"/></g>
+  <rect x="86" y="546" width="110" height="48" rx="20" fill="#FFFCF5"/>
+  <g class="obj" data-go="reels" tabindex="0" role="link" aria-label="Phone: Findings">
+   <ellipse cx="330" cy="570" rx="70" ry="22" fill="#FFE9A8" opacity=".5"/>
+   <rect x="300" y="520" width="60" height="100" rx="10" fill="#141318" transform="rotate(-62 330 570)"/>
+   <rect x="306" y="528" width="48" height="84" rx="6" fill="url(#scr)" transform="rotate(-62 330 570)"/>
+  </g>
+  <g pointer-events="none"><rect class="tagbg" x="230" y="612" width="120" height="34" rx="17"/><text class="tag" x="290" y="635" text-anchor="middle">Findings</text></g>
+
+  <!-- desk with laptop and papers -->
+  <rect x="1080" y="600" width="440" height="18" fill="#8B5E3C"/>
+  <rect x="1096" y="618" width="16" height="240" fill="#7A4F30"/><rect x="1490" y="618" width="16" height="240" fill="#7A4F30"/>
+  <ellipse cx="1460" cy="520" rx="120" ry="110" fill="url(#lamp)"/>
+  <path d="M1440 600 v-70 l40 -40" stroke="#23222A" stroke-width="6" fill="none"/><path d="M1462 470 l46 10 l-12 40 z" fill="#E2A93B" stroke="#23222A" stroke-width="3"/>
+  <g class="obj" data-go="question" tabindex="0" role="link" aria-label="Laptop: Research question">
+   <path d="M1120 600 l20 -12 h190 l20 12z" fill="#55525C"/>
+   <rect x="1140" y="470" width="190" height="118" rx="8" fill="#23222A"/>
+   <rect x="1150" y="480" width="170" height="98" rx="3" fill="#FFFCF5"/>
+   <rect x="1162" y="494" width="110" height="7" fill="#23222A"/><rect x="1162" y="510" width="140" height="5" fill="#B4433B"/><rect x="1162" y="522" width="120" height="5" fill="#B4433B"/><rect x="1162" y="538" width="146" height="5" fill="#1E5E39"/><rect x="1162" y="550" width="100" height="5" fill="#1E5E39"/>
+  </g>
+  <g pointer-events="none"><rect class="tagbg" x="1145" y="430" width="180" height="34" rx="17"/><text class="tag" x="1235" y="453" text-anchor="middle">Research question</text></g>
+  <g class="obj" data-go="analysis" tabindex="0" role="link" aria-label="Transcripts: Analysis">
+   <rect x="1356" y="586" width="110" height="16" fill="#FFFCF5" stroke="#C9BFAE" transform="rotate(-4 1410 594)"/>
+   <rect x="1350" y="578" width="110" height="14" fill="#FFFCF5" stroke="#C9BFAE" transform="rotate(3 1405 585)"/>
+   <rect x="1360" y="570" width="100" height="12" fill="#FFF1C9" stroke="#C9BFAE"/>
+   <rect x="1430" y="560" width="40" height="8" rx="3" fill="#E2A93B" transform="rotate(-20 1450 564)"/>
+  </g>
+  <g pointer-events="none"><rect class="tagbg" x="1344" y="628" width="112" height="34" rx="17"/><text class="tag" x="1400" y="651" text-anchor="middle">Analysis</text></g>
+
+  <!-- characters -->
+  <g class="char" data-c="1" tabindex="0" role="button" aria-label="Vanshija">
+   <rect x="1250" y="690" width="90" height="12" fill="#55525C"/><rect x="1290" y="700" width="10" height="120" fill="#55525C"/><rect x="1260" y="820" width="70" height="8" rx="4" fill="#55525C"/>
+   <path d="M1258 690 q-6 -80 37 -84 q43 4 37 84z" class="body" fill="#C25B3F"/>
+   <path d="M1268 690 l-10 110 h22 l12 -110z M1322 690 l10 110 h-22 l-12 -110z" fill="#2F5F8A"/>
+   <circle cx="1295" cy="580" r="28" fill="#B9825B"/>
+   <path d="M1266 582 q-2 -40 31 -40 q32 0 28 40 q-4 -18 -28 -22 q-24 4 -31 22z" fill="#23222A"/><path d="M1320 584 q12 40 2 76 q-10 -8 -8 -60z" fill="#23222A"/>
+   <circle cx="1285" cy="584" r="2.6" fill="#23222A"/><circle cx="1305" cy="584" r="2.6" fill="#23222A"/><path d="M1288 596 q7 5 14 0" stroke="#23222A" stroke-width="2" fill="none"/>
+  </g>
+  <g class="char" data-c="0" tabindex="0" role="button" aria-label="Avneel">
+   <path d="M430 650 q-6 -86 40 -90 q46 4 40 90z" class="body" fill="#2F5F8A"/>
+   <path d="M440 650 h60 l20 90 h-28 l-12 -60 l-12 60 h-28z" fill="#3B3843"/>
+   <circle cx="470" cy="532" r="29" fill="#A8734E"/>
+   <path d="M441 528 q2 -34 30 -34 q30 0 28 34 q-8 -16 -28 -16 q-20 0 -30 16z" fill="#23222A"/>
+   <rect x="452" y="526" width="15" height="10" rx="4" fill="none" stroke="#23222A" stroke-width="2"/><rect x="474" y="526" width="15" height="10" rx="4" fill="none" stroke="#23222A" stroke-width="2"/><line x1="467" y1="530" x2="474" y2="530" stroke="#23222A" stroke-width="2"/>
+   <path d="M462 548 q8 5 16 0" stroke="#23222A" stroke-width="2" fill="none"/>
+  </g>
+  <g class="char" data-c="2" tabindex="0" role="button" aria-label="Preeti">
+   <ellipse cx="760" cy="820" rx="100" ry="50" fill="#E2A93B"/><ellipse cx="760" cy="806" rx="86" ry="36" fill="#EDBB55"/>
+   <path d="M722 800 q-4 -76 38 -80 q42 4 38 80z" class="body" fill="#7A5C9E"/>
+   <path d="M730 800 q30 30 80 10 l40 30 l-10 14 l-50 -26 q-40 10 -70 -10z" fill="#3B3843"/>
+   <circle cx="760" cy="690" r="28" fill="#C28F69"/>
+   <path d="M731 694 q-4 -40 30 -40 q32 0 28 40 q-6 -20 -28 -24 q-22 4 -30 24z" fill="#2C2228"/><circle cx="760" cy="650" r="12" fill="#2C2228"/>
+   <circle cx="750" cy="694" r="2.6" fill="#23222A"/><circle cx="770" cy="694" r="2.6" fill="#23222A"/><path d="M753 706 q7 5 14 0" stroke="#23222A" stroke-width="2" fill="none"/>
+  </g>
+  <rect x="1100" y="380" width="1" height="1" fill="none"/>
  </svg>
- <div class="txt"><div class="box">
-  <span class="lab">SPL 7750 Qualitative Research Methods · School of Public Policy, IIT Delhi · November 2026</span>
-  <h1 style="margin-top:10px">Student content creation at IIT Delhi: a qualitative case study</h1>
-  <div class="by">Avneel, Vanshija and Preeti</div>
-  <p class="abs">Seven IIT Delhi students who make videos for YouTube and Instagram told us how they decide what to film, what to leave out, and whom they make it for. This page follows the study from its first question to its findings.</p>
-  <div class="cue">Scroll to begin ↓</div>
- </div></div>
-</header>
+ <nav class="roomlist" aria-label="All parts">
+  <a href="#question">Research question</a><a href="#design">Design</a><a href="#analysis">Analysis</a><a href="#reels">Findings</a><a href="#board">Contradictions</a><a href="#window">Discussion</a><a href="#mirror">Reflexivity</a><a href="#log">Process</a><a href="#credits">Credits</a>
+ </nav>
+</section>
 
-<section class="chap" id="question">
- <div class="chap-head"><span class="lab">Part 1</span><h2>Research question</h2><p>The question was revised three times, each version tested against Agee's (2009) four faults: a yes/no question, one too broad, one that leads, one that packs several questions together.</p></div>
- <div class="story" data-ch="rq">
-  <div class="stage"><div class="frame"><div class="paper">
-   <span class="vlab">version 1</span><div class="ver" data-v="0">How do student vloggers construct and perform an “IIT Delhi student” identity for online audiences?</div>
-   <span class="vlab">version 2</span><div class="ver off" data-v="1">What role does the IIT Delhi name play in how student creators build and present their channels?</div>
-   <span class="vlab">version 3</span><div class="ver off" data-v="2">How do IIT Delhi student content creators produce and use representations of the Institution for online audiences?</div>
-   <span class="vlab">final</span><div class="ver off final" data-v="3">How do IIT Delhi student content creators develop and present their online content?</div>
-   <div class="sq ver off" data-v="3">1. What informs the selection of content creators choose to produce and share?</div>
-   <div class="sq ver off" data-v="3">2. How does affiliation with IIT Delhi feature in the creation and presentation of their content?</div>
-   <div class="sq ver off" data-v="3">3. How do creators understand and engage with their online audiences?</div>
-  </div></div></div>
-  <div class="steps">
-   <div class="step"><span class="lab">Version 1 · 6 November</span><h3>An identity we had assumed</h3><div><span class="pill p">not yes/no</span><span class="pill p">not too broad</span><span class="pill f">leading</span><span class="pill w">borderline packed</span></div><p style="margin-top:10px">The question took for granted that an “IIT Delhi identity” exists and is performed. The first transcripts did not show that. Creators used the name to reach people and spoke of moving away from it. Most also make Instagram reels, not vlogs.</p></div>
-   <div class="step"><span class="lab">Version 2</span><h3>Open, but narrow</h3><div><span class="pill p">not yes/no</span><span class="pill p">not too broad</span><span class="pill w">borderline leading</span><span class="pill p">not packed</span></div><p style="margin-top:10px">“What role” left room for the answer “very little”, which one participant gave. But much of the data on audiences, motives and omissions sat outside a question about the name alone.</p></div>
-   <div class="step"><span class="lab">Version 3</span><h3>The assumption returns</h3><div><span class="pill p">not yes/no</span><span class="pill p">not too broad</span><span class="pill f">leading</span><span class="pill p">not packed</span></div><p style="margin-top:10px">“Use representations of the Institution” presumed that creators represent IIT Delhi. Several described their channels as being about themselves.</p></div>
-   <div class="step"><span class="lab">Final</span><h3>Development and presentation</h3><div><span class="pill p">not yes/no</span><span class="pill p">not too broad</span><span class="pill p">not leading</span><span class="pill p">not packed</span></div><p style="margin-top:10px">Open, and answerable from what we collected. Affiliation moves into a sub-question, where it can be found to matter, or not. Six sub-questions were reduced to three where two overlapped.</p></div>
+<!-- ======================= QUESTION ======================= -->
+<section class="page" id="question" style="background:#E9EEF2">
+ <div class="ptitle"><span class="mono">On the laptop</span><h2>Research question</h2><p>The question went through four versions. Each was tested against Agee's (2009) four faults: a yes/no question, one too broad, one that leads, and one that packs several questions into one. Open the version history.</p></div>
+ <div class="pbody">
+  <div class="docwrap">
+   <div class="docbar"><i></i><i></i><i></i><span style="margin-left:8px">research question · shared document</span></div>
+   <div class="docmain" id="docmain"></div>
+   <div class="vh"><h3>Version history</h3><div id="vh"></div></div>
   </div>
+  <div class="nextnav"><a href="#room">Back to the room</a><a href="#design">Next: Design →</a></div>
  </div>
 </section>
 
-<section class="chap" id="design">
- <div class="chap-head"><span class="lab">Part 2</span><h2>Design</h2><p>An instrumental case study (Creswell &amp; Poth, 2018): one bounded case, studied for what it shows about content production, affiliation and audiences more widely.</p></div>
- <div class="story" data-ch="design">
-  <div class="stage"><div class="frame" style="background:linear-gradient(#E9F0F4,#F3ECE0)">
-   <svg viewBox="0 0 600 600" aria-label="Seven creators, the case boundary, interviews and videos">
-    <ellipse cx="300" cy="380" rx="280" ry="150" fill="#D8C9A8"/>
-    <g id="dz-people"></g>
-    <g class="fade hide" data-s="1,2,3,4"><ellipse cx="300" cy="375" rx="235" ry="120" fill="none" stroke="#A9472F" stroke-width="2.5" stroke-dasharray="8 7"/>
-     <text x="300" y="525" text-anchor="middle" font-family="IBM Plex Mono" font-size="13" fill="#8C877E">IIT Delhi · student creators · 2026</text></g>
-    <g class="fade hide" data-s="2" id="dz-talk"></g>
-    <g class="fade hide" data-s="3" id="dz-phones"></g>
-    <g class="fade hide" data-s="4"><rect x="150" y="96" width="300" height="70" rx="10" fill="#FFFDF9" stroke="#DCD2C1"/>
-     <text x="300" y="126" text-anchor="middle" font-family="IBM Plex Sans" font-size="15" font-weight="600" fill="#1E1D24">Consent · numbers, not names</text>
-     <text x="300" y="148" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="#8C877E">no channel names · paraphrased videos</text></g>
-    <text x="300" y="66" text-anchor="middle" font-family="Source Serif 4" font-size="24" font-weight="600" fill="#1E1D24" id="dz-cap">Seven creators</text>
-   </svg>
-  </div></div>
-  <div class="steps">
-   <div class="step"><span class="lab">Sampling</span><h3>Seven creators</h3><p>Purposive sampling: current IIT Delhi students who make content related to the institute on YouTube or Instagram (Creswell &amp; Poth, 2018; Mills et al., 2010). They were found by keyword searches on both platforms and span B.Tech, M.Tech and PhD students. By the seventh interview, responses were largely recurring.</p></div>
-   <div class="step"><span class="lab">Approach</span><h3>A bounded case</h3><p>The case is bounded by one institution, one period and one practice. A narrative approach was the closest alternative, but our interest was a shared practice rather than individual life stories. Phenomenology, grounded theory and ethnography fit the question less well.</p></div>
-   <div class="step"><span class="lab">Interviews</span><h3>Conversations on the lawns</h3><p>Semi-structured, 35–45 minutes, in person, mostly on the Mechanical Lawns. The guide moved from open to specific and did not mention “IIT” until a late section, so participants described their work in their own terms first.</p></div>
-   <div class="step"><span class="lab">Public content</span><h3>Reading the videos alongside</h3><p>Each participant's public videos and reels were reviewed before and after the interview and read alongside the transcript. Several contradictions came to light this way.</p></div>
-   <div class="step"><span class="lab">Ethics</span><h3>Consent and anonymity</h3><p>Participants received an information sheet and signed a consent form with separate items for recording, quotation and use of their public videos. The invitation described the study plainly, without terms like “identity” that could shape answers. Because creators are publicly identifiable, they are referred to by number only and video content is paraphrased.</p></div>
-  </div>
- </div>
-</section>
-
-<section class="chap" id="analysis">
- <div class="chap-head"><span class="lab">Part 3</span><h2>Analysis</h2><p>Transcripts were printed and colour-coded by hand, then moved to a shared sheet (Saldaña, 2016; Braun &amp; Clarke, 2006). One excerpt shows the process.</p></div>
- <div class="story" data-ch="an">
-  <div class="stage"><div class="frame">
-   <div class="layer" id="an-paper">
-    <div class="paper">
-     <span class="vlab">P2 · B.Tech · interview transcript</span>
-     <div class="tx" id="an-tx">…I use IIT Delhi in my titles, thumbnails, videos, and hashtags simply because I am an IIT Delhi student. <span class="hl">I feel I have every right to use it.</span> That was the only reason behind my decision…</div>
-     <div id="an-margin" style="opacity:0;margin-top:14px;transition:opacity .5s;max-width:340px">
-      <div class="note"><span class="vlab">in vivo</span>“every right to use it”</div>
-      <div class="note"><span class="vlab">code</span>IIT Delhi tag as a matter of course or right</div>
-     </div>
-    </div>
-    <div class="bins" id="an-bins" style="opacity:0"></div>
-   </div>
-   <div class="layer" id="an-mx" style="opacity:0;pointer-events:none;overflow:auto">
-    <span class="vlab">coded excerpts per category, five interviews coded in full · select a cell</span>
-    <table class="mtx" id="mtx" style="margin-top:8px"></table><div id="mxn"></div>
-   </div>
-  </div></div>
-  <div class="steps">
-   <div class="step"><span class="lab">Step 1</span><h3>Excerpt</h3><p>Each passage that bore on the question was marked on the printed transcript.</p></div>
-   <div class="step"><span class="lab">Step 2</span><h3>In vivo and analytic codes</h3><p>The participant's own words were kept as an in vivo code, alongside our analytic code.</p></div>
-   <div class="step"><span class="lab">Step 3</span><h3>Category</h3><p>Codes were grouped into twelve categories; this one falls in C2. Group members coded separately and compared. Most categories overlapped; the distinct ones were discussed before they were kept.</p></div>
-   <div class="step"><span class="lab">Step 4</span><h3>Across participants</h3><p>The matrix shows where each category is concentrated. C3 (representing the institution) comes mostly from P1; C12 (visibility and judgement) mostly from P5. Select a cell for the category's definition.</p></div>
-  </div>
- </div>
-</section>
-
-<section class="chap" id="f1">
- <div class="chap-head"><span class="lab">Finding 1 of 4</span><h2>Institutional affiliation</h2><p>All participants linked the IIT Delhi name to wider reach. They differed in how they used it, what it meant to them, and how long they meant to rely on it.</p></div>
- <div class="story" data-ch="f1">
-  <div class="stage"><div class="frame" style="background:linear-gradient(#DCE8EF,#F3ECE0)">
-   <svg viewBox="0 0 600 600" aria-label="The institute's gate, view counts, and how participants describe the name">
-    <rect y="430" width="600" height="170" fill="#D8C9A8"/>
-    <rect x="140" y="190" width="40" height="240" fill="#A9472F"/><rect x="420" y="190" width="40" height="240" fill="#A9472F"/>
-    <rect x="120" y="160" width="360" height="50" fill="#8F3A26"/><text x="300" y="194" text-anchor="middle" font-family="IBM Plex Sans" font-weight="600" font-size="24" fill="#F7E2B5" letter-spacing="4">IIT DELHI</text>
-    <g class="fade" data-s="0,1">
-     <text x="60" y="482" font-family="IBM Plex Mono" font-size="12" fill="#5C574F">views, as one participant described them</text>
-     <rect x="60" y="494" width="480" height="16" rx="4" fill="#EFE6D6"/><rect x="60" y="494" width="10" height="16" rx="4" fill="#8C877E"/>
-     <text x="60" y="530" font-family="IBM Plex Sans" font-size="13" fill="#1E1D24">before IIT Delhi · about 200</text>
-     <rect x="60" y="544" width="480" height="16" rx="4" fill="#EFE6D6"/><rect x="60" y="544" width="480" height="16" rx="4" fill="#A9472F" id="f1-b2" style="transform-box:fill-box;transform-origin:left;transform:scaleX(0);transition:transform 1.4s"/>
-     <text x="60" y="580" font-family="IBM Plex Sans" font-size="13" fill="#1E1D24">as an IIT Delhi student · millions</text>
-    </g>
-    <g class="fade hide" data-s="2">
-     <g transform="translate(30 250)"><rect width="160" height="120" rx="12" fill="#FFFDF9" stroke="#DCD2C1"/><text x="14" y="24" font-family="IBM Plex Mono" font-size="12" fill="#8C877E">P1 · PhD · tag on</text><text x="14" y="54" font-family="Source Serif 4" font-size="16">“mention the</text><text x="14" y="74" font-family="Source Serif 4" font-size="16">institute… a much</text><text x="14" y="94" font-family="Source Serif 4" font-size="16">wider audience”</text></g>
-     <g transform="translate(410 250)"><rect width="160" height="120" rx="12" fill="#FFFDF9" stroke="#DCD2C1"/><text x="14" y="24" font-family="IBM Plex Mono" font-size="12" fill="#8C877E">P2 · B.Tech · tag off</text><text x="14" y="54" font-family="Source Serif 4" font-size="16">“a wider audience…</text><text x="14" y="74" font-family="Source Serif 4" font-size="16">I generally don't</text><text x="14" y="94" font-family="Source Serif 4" font-size="16">mention IIT Delhi”</text></g>
-    </g>
-    <g class="fade hide" data-s="3" font-family="IBM Plex Sans" font-size="15" text-anchor="middle">
-     <rect x="180" y="240" width="240" height="40" rx="20" fill="#FFFDF9" stroke="#A9472F"/><text x="300" y="266">a responsibility · P1</text>
-     <rect x="180" y="290" width="240" height="40" rx="20" fill="#FFFDF9" stroke="#A9472F"/><text x="300" y="316">a right · P2</text>
-     <rect x="180" y="340" width="240" height="40" rx="20" fill="#FFFDF9" stroke="#A9472F"/><text x="300" y="366">credibility · P3</text>
-    </g>
-    <g class="fade hide" data-s="4"><g id="walker" style="transition:transform 2s ease-out"><circle cx="300" cy="420" r="11" fill="#1E1D24"/><rect x="290" y="432" width="20" height="40" rx="9" fill="#1E1D24"/></g>
-     <path d="M300 480 C 380 500, 460 520, 570 560" stroke="#1E1D24" stroke-dasharray="4 6" fill="none" stroke-width="2"/>
-     <text x="560" y="590" text-anchor="end" font-family="IBM Plex Mono" font-size="12" fill="#5C574F">relying on it less over time</text></g>
-   </svg>
-  </div></div>
-  <div class="steps">
-   <div class="step"><h3>The name brings an audience</h3><p>One participant had posted videos before joining IIT Delhi; they rarely passed 200 views.</p><div class="q">“with IIT, this brand comes to your channel as well.”</div><span class="src">P3, M.Tech</span></div>
-   <div class="step"><h3>The scale of the difference</h3><p>After joining, his videos reached millions. His explanation: “99% wants to know what is it that that 1% is getting.” Another participant described IIT-tagged posts with a motivational line outperforming her most carefully made videos.</p></div>
-   <div class="step"><h3>The same name, opposite uses</h3><p>P1 adds IIT Delhi to reach more people. P2 leaves it out when he wants to reach beyond the campus. The name's value depends on which audience a creator is aiming at.</p></div>
-   <div class="step"><h3>What the name means to them</h3><p>For P1 it is a responsibility (“I feel responsible for how I represent the institute”). For P2 it is a right (“I have every right to use it”). For P3 it is credibility that separates enrolled students from outsiders who film at the gate.</p></div>
-   <div class="step"><h3>Relying on it less</h3><p>P1 is adding personal content so the channel outlasts her degree. P3 pointed to an alumnus who still returns to campus to film (“I don't want to be that person”) and plans eventually to make his channel private. P4 said her channel would be no different elsewhere, though she began IIT Delhi content because “many people aspire to study here.”</p></div>
-  </div>
- </div>
-</section>
-
-<section class="chap" id="f2">
- <div class="chap-head"><span class="lab">Finding 2 of 4</span><h2>Audiences</h2><p>Participants mostly imagined audiences outside the institute.</p></div>
- <div class="story" data-ch="f2">
-  <div class="stage"><div class="frame" style="background:#F7F2E9">
-   <svg viewBox="0 0 600 600" aria-label="Rings of audiences around the creator">
-    <circle cx="300" cy="300" r="250" fill="none" stroke="#DCD2C1" stroke-dasharray="3 6"/>
-    <circle cx="300" cy="300" r="170" fill="none" stroke="#DCD2C1" stroke-dasharray="3 6"/>
-    <circle cx="300" cy="300" r="95" fill="#E7DAC3"/>
-    <text x="300" y="226" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#8C877E">campus</text>
-    <circle cx="300" cy="300" r="32" fill="#1E1D24"/><text x="300" y="305" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="#fff">creator</text>
-    <g id="aud"></g>
-   </svg>
-  </div></div>
-  <div class="steps">
-   <div class="step" data-a="0"><h3>Aspirants</h3><p>The audience most participants named. P5 writes for “the middle bunch who need guidance” and answers their questions by email; one aspirant she helped now studies at an IIT.</p></div>
-   <div class="step" data-a="1"><h3>Parents</h3><p>P3's mother no longer asks whether he has eaten; she watches his videos. Other students' parents learn about campus events through him. P2 pictures “Indian parents” among his viewers.</p><div class="q">“she's like, ‘Yeah, he's okay.’”</div><span class="src">P3, M.Tech</span></div>
-   <div class="step" data-a="2"><h3>Alumni, and those who did not get in</h3><p>Graduates watch to revisit hostel life and placements; one video was shared in an alumni group. Students from other colleges and job seekers watch, in P3's words, to see “what we were missing”. (The word “longing” was the interviewer's first.)</p></div>
-   <div class="step" data-a="3"><h3>Campus peers and family</h3><p>Only P4 said most of her viewers are from IIT and her own age; she also reported the fewest expectations tied to IIT. Family is both audience and constraint: P1 posts carefully because relatives follow her account.</p></div>
-   <div class="step" data-a="-1"><h3>An imagined audience</h3><p>Marwick and boyd (2011) describe the imagined audience a creator writes for. Two participants said they make content for themselves, then explained in detail which videos attract views and why. Knowledge of viewers came from analytics, comments and messages.</p></div>
-  </div>
- </div>
-</section>
-
-<section class="chap" id="f3">
- <div class="chap-head"><span class="lab">Finding 3 of 4</span><h2>Aspiration</h2><p>Most participants watched IIT content as aspirants. Now they make it for aspirants.</p></div>
- <div class="story" data-ch="f3">
-  <div class="stage"><div class="frame" style="background:linear-gradient(#F7F2E9,#EFE3CE)">
-   <svg viewBox="0 0 600 600" aria-label="A cycle: watch, get in, notice a gap, create">
-    <circle cx="300" cy="300" r="180" fill="none" stroke="#DCD2C1" stroke-width="3"/>
-    <circle r="8" fill="#E3A23B" style="offset-path:path('M300 120 A180 180 0 1 1 299.9 120');animation:travel 8s linear infinite"/>
-    <g id="loopn"></g>
-    <g class="fade hide" data-s="4"><rect x="180" y="266" width="240" height="68" rx="10" fill="#1E1D24"/><text x="300" y="294" text-anchor="middle" font-family="IBM Plex Sans" font-size="13" fill="#F7E2B5">what the cycle tends to leave out</text><text x="300" y="317" text-anchor="middle" font-family="Source Serif 4" font-size="17" fill="#fff">academic pressure</text></g>
-   </svg>
-  </div></div>
-  <div class="steps">
-   <div class="step"><h3>Watching</h3><p>P2 watched creators during JEE preparation. P5 found a single IIT Delhi video at the time. P1 watched vlogs that presented IIT as the reward after exams.</p><div class="q">“once I got into an IIT, I would be able to enjoy student life.”</div><span class="src">P1, PhD</span></div>
-   <div class="step"><h3>Getting in</h3><p>For some, after many attempts. P3 describes seven to eight years, including two drop years. His message to viewers: “don't ever stop trying.”</p></div>
-   <div class="step"><h3>Noticing a gap</h3><p>P3 could find no account of how placements work. P5 found nothing on women's hostel life: “every other person is making around the boys' hostel.”</p></div>
-   <div class="step"><h3>Creating</h3><p>They make what they had wanted to see: motivational edits for admission season, campus tours, preparation strategy, placement week. The next aspirants watch.</p></div>
-   <div class="step"><h3>What the cycle carries forward</h3><p>P1 says the vlogs she watched showed festivals and nightlife, and she “did not fully understand the academic pressure involved”. Her own channel features food, festivals and facilities. One participant's channel name rejects this picture: getting into IIT “certainly doesn't make it any easier.” P4, a PhD entrant who never watched IIT content, is the negative case.</p></div>
-  </div>
- </div>
-</section>
-
-<section class="chap" id="f4">
- <div class="chap-head"><span class="lab">Finding 4 of 4</span><h2>Content selection</h2><p>The content participants said draws the most attention, criticism of the institute, is the content they most consistently withheld. Their reasons differed.</p></div>
- <div class="story" data-ch="f4">
-  <div class="stage"><div class="frame" style="background:#F7F2E9">
-   <svg viewBox="0 0 600 600" aria-label="Topics posted and topics withheld, by reason">
-    <text x="30" y="40" font-family="IBM Plex Mono" font-size="12" fill="#5C574F">posted</text>
-    <rect y="330" width="600" height="270" fill="#EFE3CE"/>
-    <line x1="0" y1="330" x2="600" y2="330" stroke="#1E1D24" stroke-width="1.5"/>
-    <text x="30" y="358" font-family="IBM Plex Mono" font-size="12" fill="#5C574F">withheld or removed</text>
-    <g id="reasonlab"><text x="570" y="358" text-anchor="end" font-family="IBM Plex Sans" font-size="13" font-weight="600" fill="#A9472F" id="rlt"></text></g>
-    <g id="clips"></g>
-   </svg>
-  </div></div>
-  <div class="steps">
-   <div class="step" data-r="none"><h3>What performs</h3><p>Participants named what draws views: festivals, food, placements, technology, anything unique to IIT Delhi. And above all, negative content about the institute.</p><div class="q">“You say anything bad about the institute, people will come.”</div><span class="src">P3, M.Tech</span></div>
-   <div class="step" data-r="image"><h3>Institutional image</h3><p>P1 and P3 both know criticism would get views; both avoid it. P1 supported a student protest but did not want viewers to blame the whole institute.</p><div class="q">“I don't want to tarnish the image of the institute.”</div><span class="src">P3, M.Tech</span></div>
-   <div class="step" data-r="discipline"><h3>Discipline</h3><p>P2 deleted reels showing curfew-breaking, removed a hostel video on a senior's advice, and holds back rule-breaking he finds funny for fear of the Disciplinary Committee.</p></div>
-   <div class="step" data-r="outside"><h3>External constraints</h3><p>P3 removed a video on poverty in areas next to campus after an outside organisation threatened legal action, and does not film placement tests: “I think it's not right to post.”</p></div>
-   <div class="step" data-r="visibility"><h3>Personal visibility</h3><p>P5 keeps male friends and her own JEE story off camera, and avoids Instagram so campus peers will not see her as “a girl who just makes videos and does not study”. P4 avoids protest and conflict so she is not misjudged.</p></div>
-  </div>
- </div>
- <div class="block">
-  <h3>On screen and off screen</h3>
-  <p style="color:var(--ink2);max-width:700px;margin-top:6px">Goffman (1959) separates the front stage of performance from the back stage. Every participant described their content as an expression of themselves, and every one described something they adjust.</p>
-  <button class="chip" id="fbt" style="margin:6px 0 12px">Reveal participants' accounts</button>
-  <div id="fbl"></div>
- </div>
-</section>
-
-<section class="chap" id="contradictions">
- <div class="chap-head"><span class="lab">Part 5</span><h2>Contradictions</h2><p>Some accounts did not line up, within an interview or across two. We read these as the distance between how creators describe their work and how they describe doing it. Select a card for our reading.</p></div>
- <div class="block" style="padding-top:0"><div class="chips" id="cf"></div><div class="cards" id="cg"></div></div>
-</section>
-
-<section class="chap" id="discussion">
- <div class="chap-head"><span class="lab">Part 6</span><h2>Discussion</h2><p>Read together, the findings describe content shaped by the creator's relationships with the institution, the audience and the platform.</p></div>
- <div class="story" data-ch="disc">
-  <div class="stage"><div class="frame" style="background:#FBF7F0">
-   <svg viewBox="0 0 600 600" aria-label="Model linking institution, creator, audience and platform">
-    <g id="edges" fill="none" stroke-linecap="round">
-     <path data-e="0" d="M300 152 L300 254"/><path data-e="1" d="M350 330 L445 428"/><path data-e="2" d="M250 330 L155 428"/><path data-e="3" d="M202 458 L398 458"/><path data-e="4" d="M520 428 Q585 210 387 118"/>
-    </g>
-    <g id="elabels" font-family="IBM Plex Sans" font-size="14">
-     <text data-e="0" x="312" y="208">affiliation · rules</text><text data-e="1" x="405" y="372">imagined audience</text><text data-e="2" x="58" y="372">reach · metrics</text><text data-e="3" x="300" y="520" text-anchor="middle">what performs shapes what is wanted</text><text data-e="4" x="478" y="220">image of IIT</text>
-    </g>
-    <g font-family="Source Serif 4" font-size="20" font-weight="600" text-anchor="middle">
-     <rect x="215" y="96" width="170" height="56" rx="10" fill="#A9472F"/><text x="300" y="131" fill="#fff">Institution</text>
-     <rect x="225" y="254" width="150" height="76" rx="38" fill="#1E1D24"/><text x="300" y="299" fill="#fff">Creator</text>
-     <rect x="400" y="430" width="150" height="56" rx="10" fill="#FFFDF9" stroke="#1E1D24" stroke-width="1.5"/><text x="475" y="465" fill="#1E1D24">Audience</text>
-     <rect x="50" y="430" width="150" height="56" rx="10" fill="#FFFDF9" stroke="#1E1D24" stroke-width="1.5"/><text x="125" y="465" fill="#1E1D24">Platform</text>
-    </g>
-   </svg>
-  </div></div>
-  <div class="steps">
-   <div class="step"><span class="lab">Institution and creator</span><p>The institution supplies the name that brings an audience, and the limits on what can be shown. Those limits worked mostly through anticipation, the Disciplinary Committee and seniors' advice, rather than written rules. Creators took the name on as a responsibility or a right, and most planned to depend on it less.</p></div>
-   <div class="step"><span class="lab">Creator and audience</span><p>Creators wrote for an imagined audience mostly outside the institute. Aspirants asked for guidance, and creators who had been aspirants supplied it, sometimes beyond the video, by email and message.</p></div>
-   <div class="step"><span class="lab">Creator and platform</span><p>Metrics taught creators what works. Two participants explained success as luck while describing detailed lessons drawn from their metrics.</p></div>
-   <div class="step"><span class="lab">Platform and audience</span><p>What performs shapes what viewers come to expect. Negative content performs especially well, which places creators between what the platform rewards and what the institution and their own visibility allow.</p></div>
-   <div class="step"><span class="lab">Audience and institution</span><p>Through these videos, aspirants and parents form a picture of IIT Delhi curated by omission. Their demand for that picture is what gives the name its value on the platform.</p></div>
-  </div>
- </div>
- <div class="block">
-  <div class="answer"><span class="lab">Answer to the research question</span>IIT Delhi student creators develop their content by drawing on the institute's name to reach audiences outside it, mainly aspirants and their families. They present it within limits set by the institution, by the costs of being visible, and by what they think viewers expect of an IIT student. What the platforms reward most, criticism of the institute, is what they most consistently hold back. Their attachment to the name is real but provisional.</div>
-  <h3 style="margin:34px 0 12px">Implications</h3>
-  <div class="g3">
-   <div class="tile"><b>Information for aspirants</b>Aspirants and parents learn about IIT life from student creators. Festivals, food, freedom and placements reach them; academic pressure, protests and rule-breaking mostly do not.</div>
-   <div class="tile"><b>Institutional guidance</b>No participant referred to a written policy on student content. Limits worked through anticipation. Clear guidance would reduce guesswork, including on filming other students without consent.</div>
-   <div class="tile"><b>Unequal costs of visibility</b>One woman participant described costs of being seen that no male participant mentioned. With one case this is a lead for further research, not a finding.</div>
-  </div>
- </div>
-</section>
-
-<section class="chap" id="reflexivity">
- <div class="block">
-  <div class="rl">
+<!-- ======================= DESIGN ======================= -->
+<section class="page" id="design" style="background:#F2EBDD">
+ <div class="ptitle"><span class="mono">The campus map</span><h2>Design</h2><p>An instrumental case study (Creswell &amp; Poth, 2018): IIT Delhi student creators as one bounded case, studied for what it shows about content production, affiliation and audiences more widely.</p></div>
+ <div class="pbody">
+  <div class="g2">
    <div>
-    <span class="lab">Part 7</span><h2 style="margin:6px 0 14px">Reflexivity</h2>
-    <p style="color:var(--ink2)">As IIT Delhi students studying IIT Delhi students, we were insiders and researchers at once.</p>
-    <details open><summary>Our first question assumed its answer</summary><p>Version 1 took for granted an “IIT Delhi identity”. The early transcripts did not support it, and we revised the question and recorded why.</p></details>
-    <details><summary>Insider familiarity</summary><p>Shared campus knowledge made rapport easy, but we may not have asked about things that seemed too obvious to explain, such as hostel rules.</p></details>
-    <details><summary>Interviewer wording</summary><p>In one interview the interviewer suggested “a sense of longing” before the participant used it. Such passages are flagged and not treated as the participant's own framing.</p></details>
-    <details><summary>A paired interview</summary><p>Two participants are friends and collaborators, and one spoke during the other's interview. Their accounts are not fully independent.</p></details>
-    <details><summary>The setting</summary><p>Interviews took place in an open campus space with fellow students. Answers on protests, rules and criticism may have been more guarded than elsewhere.</p></details>
-    <details><summary>Transcription</summary><p>Transcripts were made with a transcription tool and cleaned. One line turned out to be the tool's note rather than the participant's words and was excluded. Quotations are checked against the recordings.</p></details>
-    <details><summary>Our lens</summary><p>Having begun with a question about performance, we may have read some accounts as adjustments where participants described themselves as natural. Each such reading was discussed before it was kept. Leaving some contradictions uninterpreted was also a decision.</p></details>
+    <div class="mapbox">
+     <svg viewBox="0 0 520 380" aria-label="Map showing where interviews took place">
+      <rect width="520" height="380" fill="#E6DCC3"/>
+      <path d="M0 250 Q140 170 260 220 T520 160" stroke="#B9CCD6" stroke-width="28" fill="none"/>
+      <g fill="#C25B3F" opacity=".75"><rect x="40" y="40" width="110" height="70"/><rect x="190" y="30" width="150" height="80"/><rect x="380" y="50" width="100" height="90"/><rect x="60" y="290" width="120" height="60"/><rect x="380" y="270" width="110" height="80"/></g>
+      <ellipse cx="270" cy="300" rx="90" ry="44" fill="#9DB08C"/>
+      <text x="270" y="356" text-anchor="middle" font-family="Caveat" font-size="24" fill="#23222A">Mechanical Lawns</text>
+      <g id="pins"></g>
+     </svg>
+    </div>
+    <p style="margin-top:14px"><b>Seven creators</b>, chosen purposively: current IIT Delhi students who make content related to the institute on YouTube or Instagram (Creswell &amp; Poth, 2018; Mills et al., 2010), found through keyword searches on both platforms. They span B.Tech, M.Tech and PhD students. Interviews were semi-structured, 35–45 minutes, held in person, mostly on the Mechanical Lawns. Participants' public videos were read alongside the transcripts. By the seventh interview, responses were largely recurring.</p>
    </div>
-   <div id="limitations">
-    <span class="lab">Part 8</span><h2 style="margin:6px 0 14px">Limitations</h2>
-    <ul style="padding-left:20px;color:var(--ink2);font-size:15px;margin:0">
-     <li>Seven purposively selected creators; those who agreed may be the more confident or successful.</li>
-     <li>No viewers were interviewed, so accounts of audiences could not be checked.</li>
-     <li>Interviews capture descriptions of practice, not observed filming or editing.</li>
-     <li>Deleted or unpublished content could not be examined.</li>
-     <li>Search found only creators who name IIT Delhi publicly.</li>
-     <li>A small, public group at one institute is hard to anonymise fully.</li>
-    </ul>
+   <div>
+    <div class="clip"><div class="form">
+     <span class="mono">Consent form · tick each item to see how we handled it</span>
+     <div id="consent" style="margin-top:8px"></div>
+    </div></div>
    </div>
   </div>
-  <h2 style="margin:56px 0 0" id="process">Process</h2>
-  <div class="tl">
-   <div><span class="lab">October</span><b>Topic</b>Several campus topics considered; student creators chosen.</div>
-   <div class="k"><span class="lab">6 Nov</span><b>Version 1</b>Question on identity; case study design.</div>
-   <div><span class="lab">10–12 Nov</span><b>Guide and outreach</b>Eight-section guide; neutral invitation.</div>
-   <div><span class="lab">Mid-Nov</span><b>Interviews</b>Seven in person, with consent forms.</div>
-   <div class="k"><span class="lab">19–23 Nov</span><b>Coding</b>Presupposition found; twelve categories; versions 2 and 3.</div>
-   <div class="k"><span class="lab">Final</span><b>Final question</b>Broadened; six sub-questions reduced to three.</div>
-  </div>
+  <h3 style="margin-top:40px">Choosing an approach</h3>
+  <p style="color:var(--ink2);margin-top:6px">Creswell and Poth describe five approaches. Select each to see why it did or did not fit.</p>
+  <div class="jars" id="jars"></div>
+  <div class="cardx" id="appnote" style="margin-top:14px"></div>
+  <div class="nextnav"><a href="#question">← Research question</a><a href="#analysis">Next: Analysis →</a></div>
  </div>
 </section>
 
-<footer>
- <div><b style="color:var(--ink)">Avneel, Vanshija and Preeti</b><p style="margin-top:8px">Group project for SPL 7750 Qualitative Research Methods, School of Public Policy, IIT Delhi. We thank the seven creators who gave their time. Participants are identified by number only; channel names and identifying details are omitted.</p></div>
- <div class="refs">
-  <p>Agee, J. (2009). Developing qualitative research questions: A reflective process. <i>International Journal of Qualitative Studies in Education, 22</i>(4), 431–447.</p>
-  <p>Braun, V., &amp; Clarke, V. (2006). Using thematic analysis in psychology. <i>Qualitative Research in Psychology, 3</i>(2), 77–101.</p>
-  <p>Creswell, J. W., &amp; Poth, C. N. (2018). <i>Qualitative inquiry and research design</i> (4th ed.). SAGE.</p>
-  <p>Goffman, E. (1959). <i>The presentation of self in everyday life</i>. Doubleday.</p>
-  <p>Marwick, A. E., &amp; boyd, d. (2011). I tweet honestly, I tweet passionately. <i>New Media &amp; Society, 13</i>(1), 114–133.</p>
-  <p>Mills, A. J., Durepos, G., &amp; Wiebe, E. (Eds.). (2010). <i>Encyclopedia of case study research</i>. SAGE.</p>
-  <p>Saldaña, J. (2016). <i>The coding manual for qualitative researchers</i> (3rd ed.). SAGE.</p>
+<!-- ======================= ANALYSIS ======================= -->
+<section class="page" id="analysis" style="background:#EFE4D3">
+ <div class="ptitle"><span class="mono">The transcripts on the desk</span><h2>Analysis</h2><p>Transcripts were made with Otter.ai, checked against the recordings, anonymised, printed and colour-coded by hand, then moved to a shared coding sheet (Saldaña, 2016). Try it: select a highlighted line, then the category you would put it in.</p></div>
+ <div class="pbody">
+  <div class="desk">
+   <div class="sheet" id="sheet"></div>
+   <div class="binsx" id="binsx"></div>
+   <div id="sortmsg">Select a highlighted line on the transcript.</div>
+  </div>
+  <div class="tabs"><button class="tab on" data-t="m">Categories by participant</button><button class="tab" data-t="s">How the coding worked</button></div>
+  <div id="tab-m" class="scroll"><table class="mtx" id="mtx"></table><p class="mono" id="mxn" style="margin-top:8px">Coded excerpts per category for the five interviews coded in full. Select a cell for the definition.</p></div>
+  <div id="tab-s" style="display:none" class="cardx">
+   <p>Each excerpt received an in vivo code, in the participant's own words, and an analytic code. In second-cycle coding, related codes were grouped into twelve categories. Group members first developed categories separately; most overlapped, particularly around audiences, the institute's name and what is left out, while a few were distinct and were discussed before being kept, merged or renamed.</p>
+   <p style="margin:0">A separate log recorded contradictions within and across interviews, and between what participants said and what they had posted. The categories were finally grouped into four themes, which are the findings.</p>
+  </div>
+  <div class="nextnav"><a href="#design">← Design</a><a href="#reels">Next: Findings →</a></div>
  </div>
-</footer>
+</section>
+
+<!-- ======================= REELS ======================= -->
+<section class="page" id="reels" style="background:linear-gradient(#2E3A46,#5B4A54)">
+ <div class="stagewrap">
+  <div class="side" style="color:#E9E2D6">
+   <span class="mono" style="color:#C9C0B2">On the phone</span>
+   <h2 style="color:#fff;font-size:40px;margin:8px 0 12px">Findings</h2>
+   <p>Four findings, presented in the format our participants work in. Scroll the phone, or use the list. Open <b>Comments</b> for what participants said, and <b>Detail</b> for the evidence and the exceptions.</p>
+   <div class="updown"><button id="up" aria-label="Previous finding">↑</button><button id="down" aria-label="Next finding">↓</button></div>
+  </div>
+  <div class="phone"><div class="notch"></div><div class="feed" id="feed"></div></div>
+  <div class="side"><div class="dots" id="rdots"></div></div>
+ </div>
+</section>
+
+<!-- ======================= BOARD ======================= -->
+<section class="page" id="board" style="background:#E7DCCB">
+ <div class="ptitle"><span class="mono">The pinboard</span><h2>Contradictions</h2><p>Some accounts did not line up, within one interview or across two. We read these as the distance between how creators describe their work and how they describe doing it. Select a pair for our reading.</p></div>
+ <div class="pbody">
+  <div class="filters" id="cf"></div>
+  <div class="cork"><div class="pairs" id="pairs"></div></div>
+  <div class="nextnav"><a href="#reels">← Findings</a><a href="#window">Next: Discussion →</a></div>
+ </div>
+</section>
+
+<!-- ======================= WINDOW ======================= -->
+<section class="page" id="window" style="background:#DCE5EA">
+ <div class="ptitle"><span class="mono">Out of the window</span><h2>Discussion</h2><p>Read together, the findings describe content shaped by the creator's relationships with the institution, the audience and the platform. The model is drawn on the glass; select a line.</p></div>
+ <div class="pbody">
+  <div class="g2" style="align-items:start">
+   <div class="winframe">
+    <svg viewBox="0 0 600 520" aria-label="Model linking institution, creator, audience and platform">
+     <rect y="360" width="600" height="160" fill="#C9A47E" opacity=".6"/>
+     <g opacity=".45"><rect x="120" y="140" width="26" height="230" fill="#7A2F1F"/><rect x="454" y="140" width="26" height="230" fill="#7A2F1F"/><rect x="100" y="110" width="400" height="40" fill="#7A2F1F"/></g>
+     <g class="mk" id="mk">
+      <path data-e="0" d="M300 120 L300 220"/><path data-e="1" d="M350 290 L450 380"/><path data-e="2" d="M250 290 L150 380"/><path data-e="3" d="M190 420 L410 420"/><path data-e="4" d="M500 380 Q590 200 380 80"/>
+      <text data-e="0" x="314" y="178">affiliation, rules</text><text data-e="1" x="390" y="335">imagined audience</text><text data-e="2" x="40" y="320">reach, metrics</text><text data-e="3" x="300" y="465" text-anchor="middle">what performs shapes what is wanted</text><text data-e="4" x="480" y="200">image of IIT</text>
+      <g class="nd"><rect x="215" y="40" width="170" height="64" rx="12"/><text x="300" y="84" text-anchor="middle">Institution</text></g>
+      <g class="nd"><rect x="225" y="222" width="150" height="66" rx="33"/><text x="300" y="266" text-anchor="middle">Creator</text></g>
+      <g class="nd"><rect x="410" y="382" width="160" height="64" rx="12"/><text x="490" y="425" text-anchor="middle">Audience</text></g>
+      <g class="nd"><rect x="30" y="382" width="160" height="64" rx="12"/><text x="110" y="425" text-anchor="middle">Platform</text></g>
+     </g>
+    </svg>
+   </div>
+   <div class="cardx" id="edgenote"></div>
+  </div>
+  <div class="answer"><span class="mono">Answer to the research question</span>IIT Delhi student creators develop their content by drawing on the institute's name to reach audiences outside it, mainly aspirants and their families. They present it within limits set by the institution, by the costs of being visible, and by what they think viewers expect of an IIT student. What the platforms reward most, criticism of the institute, is what they most consistently hold back. Their attachment to the name is real but provisional.</div>
+  <h3 style="margin-top:34px">Implications</h3>
+  <div class="stickies">
+   <div class="sticky"><b>Information for aspirants</b>Aspirants and parents learn about IIT life from student creators. Festivals, food, freedom and placements reach them; academic pressure, protests and rule-breaking mostly do not.</div>
+   <div class="sticky"><b>Institutional guidance</b>No participant referred to a written policy on student content. Limits worked through anticipation. Clear guidance would reduce guesswork, including on filming other students without consent.</div>
+   <div class="sticky"><b>Unequal costs of visibility</b>One woman participant described costs of being seen that no male participant mentioned. With one case this is a lead for further research, not a finding.</div>
+  </div>
+  <div class="nextnav"><a href="#board">← Contradictions</a><a href="#mirror">Next: Reflexivity →</a></div>
+ </div>
+</section>
+
+<!-- ======================= MIRROR ======================= -->
+<section class="page" id="mirror" style="background:#E4E9EC">
+ <div class="ptitle"><span class="mono">The mirror</span><h2>Reflexivity and limitations</h2><p>As IIT Delhi students studying IIT Delhi students, we were insiders and researchers at once. Wipe each line of the mirror to read it.</p></div>
+ <div class="pbody">
+  <div class="mirrorwrap">
+   <div class="mirror" id="fogs"></div>
+   <div class="lims"><h3>Limitations</h3><ul style="padding-left:20px;margin:8px 0 0">
+    <li>Seven purposively selected creators; those who agreed may be the more confident or successful.</li>
+    <li>No viewers were interviewed, so accounts of audiences could not be checked.</li>
+    <li>Interviews capture descriptions of practice, not observed filming or editing.</li>
+    <li>Deleted or unpublished content could not be examined.</li>
+    <li>Search found only creators who name IIT Delhi publicly.</li>
+    <li>A small, public group at one institute is hard to anonymise fully.</li>
+   </ul></div>
+  </div>
+  <div class="nextnav"><a href="#window">← Discussion</a><a href="#log">Next: Process →</a></div>
+ </div>
+</section>
+
+<!-- ======================= CALENDAR ======================= -->
+<section class="page" id="log" style="background:#F1E7D8">
+ <div class="ptitle"><span class="mono">The calendar on the door</span><h2>Process</h2><p>In October the group weighed several campus topics, including the health of contract security guards, before choosing student creators. This is how November went. Select a marked day.</p></div>
+ <div class="pbody">
+  <div class="cal"><div class="calhd"><h3>November 2026</h3><span class="mono" style="color:#fff">marked days open</span></div><div class="calgrid" id="calgrid"></div></div>
+  <div class="cardx" id="calnote"></div>
+  <div class="nextnav"><a href="#mirror">← Reflexivity</a><a href="#credits">Next: Credits →</a></div>
+ </div>
+</section>
+
+<!-- ======================= CREDITS ======================= -->
+<section class="page" id="credits" style="background:#E9E1D2">
+ <div class="ptitle"><span class="mono">Through the door</span><h2>Credits</h2><p>Group project for SPL 7750 Qualitative Research Methods, School of Public Policy, IIT Delhi. We thank the seven creators who gave their time. Participants are identified by number only; channel names and identifying details are omitted.</p></div>
+ <div class="pbody">
+  <div class="crew" id="crew"></div>
+  <h3 style="margin:36px 0 12px">References</h3>
+  <div class="refs">
+   <p>Agee, J. (2009). Developing qualitative research questions: A reflective process. <i>International Journal of Qualitative Studies in Education, 22</i>(4), 431–447.</p>
+   <p>Creswell, J. W., &amp; Poth, C. N. (2018). <i>Qualitative inquiry and research design: Choosing among five approaches</i> (4th ed.). SAGE.</p>
+   <p>Goffman, E. (1959). <i>The presentation of self in everyday life</i>. Doubleday.</p>
+   <p>Marwick, A. E., &amp; boyd, d. (2011). I tweet honestly, I tweet passionately: Twitter users, context collapse, and the imagined audience. <i>New Media &amp; Society, 13</i>(1), 114–133.</p>
+   <p>Mills, A. J., Durepos, G., &amp; Wiebe, E. (Eds.). (2010). <i>Encyclopedia of case study research</i>. SAGE.</p>
+   <p>Saldaña, J. (2016). <i>The coding manual for qualitative researchers</i> (3rd ed.). SAGE.</p>
+  </div>
+  <div class="nextnav"><a href="#log">← Process</a><a href="#room">Back to the room</a></div>
+ </div>
+</section>
+
+<!-- ======================= RADIO PANEL ======================= -->
+<div id="radio" role="dialog" aria-label="Radio">
+ <div class="top"><b style="font-family:var(--display);font-size:18px">Radio</b><button class="x" id="rclose" aria-label="Close radio">×</button></div>
+ <div class="dial"><div class="needle" id="needle"></div></div>
+ <div class="tracks" id="tracks"></div>
+ <div class="cap" id="rcap">Choose a track. The radio reads the study aloud using your browser's voice.</div>
+ <div class="ctrl"><button id="rstop">Stop</button><button id="rmusic">Background tune: off</button></div>
+</div>
 
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const NS="http://www.w3.org/2000/svg";
-const S=(tag,attrs,parent,text)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e};
-function showSet(root,i){root.querySelectorAll("[data-s]").forEach(g=>g.classList.toggle("hide",!g.dataset.s.split(",").map(Number).includes(i)))}
+const esc=s=>String(s);
 
-/* design scene */
-const people=[[150,360],[215,322],[292,302],[372,316],[445,352],[250,425],[362,428]];
-const dz=$("#dz-people"),talk=$("#dz-talk"),ph=$("#dz-phones");
-people.forEach(([x,y],i)=>{const g=S("g",{transform:`translate(${x} ${y})`},dz);
- S("circle",{r:11,cy:-34,fill:"#1E1D24"},g);S("rect",{x:-11,y:-22,width:22,height:34,rx:10,fill:i%2?"#A9472F":"#2D5D86"},g);
- S("text",{x:0,y:30,"text-anchor":"middle","font-family":"IBM Plex Mono","font-size":11,fill:"#5C574F",class:"pid",style:"opacity:0;transition:opacity .5s"},g,"P"+(i+1));
- const b=S("g",{transform:`translate(${x+12} ${y-72})`},talk);S("rect",{width:36,height:20,rx:8,fill:"#FFFDF9",stroke:"#8C877E"},b);[10,18,26].forEach(cx=>S("circle",{cx,cy:10,r:2,fill:"#5C574F"},b));
- const p=S("g",{transform:`translate(${x-36} ${y-112})`},ph);S("rect",{width:24,height:40,rx:5,fill:"#1E1D24"},p);S("rect",{x:3,y:4,width:18,height:32,rx:3,fill:"#E3A23B"},p);S("line",{x1:12,y1:40,x2:34,y2:74,stroke:"#8C877E","stroke-dasharray":"2 4"},p)});
-const capTxt=["Seven creators","A bounded case","Interviews","Interviews and public videos","Consent and anonymity"];
+/* ================= ROUTER ================= */
+const PAGES=["room","question","design","analysis","reels","board","window","mirror","log","credits"];
+function route(){let h=(location.hash||"#room").slice(1);if(h==="radio"){openRadio();h="room";history.replaceState(null,"","#room")}if(!PAGES.includes(h))h="room";
+ $$(".page").forEach(p=>p.classList.toggle("on",p.id===h));$("#back").classList.toggle("show",h!=="room");window.scrollTo(0,0);if(h==="reels")setTimeout(()=>goReel(curReel),50)}
+addEventListener("hashchange",route);
 
-/* analysis */
-const CATS=[["C1","Chasing reach","#F2C98A","Views, virality, hooks, trends and posting frequency as influences on what is made."],["C2","IIT Delhi as a lever","#9FBFD8","The name used, emphasised or dropped: for reach, as a right, as credibility, as something to outgrow."],["C3","Representing the institution","#C9B2D6","Responsibility for the institute's image, tied to the effort of getting in."],["C4","Rules, risk and the unposted","#E8A797","Content deleted or never posted because of discipline, seniors' advice, protests or outside threats."],["C5","Who is watching","#F0D27C","Imagined and known audiences and how creators learn about them."],["C6","The self on screen","#A9D3CF","Toned down, made relatable, staged, or described as natural."],["C7","Borrowed templates","#D9C3A3","Creating from what was watched: aspirant viewing, copied formats, inherited images."],["C8","Informing vs relating","#B9C0E3","The criterion for what is worth posting: information, relatability, mood or craft."],["C9","People in the frame","#CFCFCF","Others in videos: asking, assuming consent, taking down."],["C10","What creating gives and takes","#E8B8CF","Time, attention, popularity and income."],["C11","Why they make content","#D7D0A8","A personal record, creative expression, helping aspirants, a future identity."],["C12","Visibility and judgement","#EFC2A3","Costs of being seen: concealment, family judgement, fear of being misread."]];
+/* ================= ROOM ================= */
+$$(".obj").forEach(o=>{const go=()=>{const t=o.dataset.go;if(t==="radio")openRadio();else location.hash=t};o.addEventListener("click",go);o.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
+const CREW=[["Avneel","Group member","The phone on the bed has the findings, made as reels."],["Vanshija","Group member","The laptop holds every version of our research question."],["Preeti","Group member","Turn on the radio if you would rather listen."]];
+$$(".char").forEach(c=>{const show=e=>{const k=+c.dataset.c,b=$("#bubble");b.innerHTML=`<b>${CREW[k][0]}</b>${CREW[k][2]}`;const r=c.getBoundingClientRect();b.style.left=Math.max(10,Math.min(innerWidth-270,r.left+r.width/2-125))+"px";b.style.top=Math.max(150,r.top-90)+"px";b.classList.add("on");clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove("on"),4200)};
+ c.addEventListener("click",show);c.addEventListener("keydown",e=>{if(e.key==="Enter")show()})});
+
+/* ================= QUESTION ================= */
+const VER=[
+ {n:"Version 1",d:"6 November",html:"How do student <del>vloggers</del> construct and perform an “IIT Delhi student” identity for online audiences?",c:[["bad","Leading: assumes an “IIT Delhi identity” exists and is performed."],["","Borderline packed: “construct and perform” are two processes."],["ok","Open, not yes/no, not too broad."]],why:"The first transcripts did not show an identity being performed. Creators used the name to reach people and spoke of moving away from it. Most also make Instagram reels, not vlogs."},
+ {n:"Version 2",d:"After the first transcripts",html:"<del>How do student vloggers construct and perform an “IIT Delhi student” identity</del> <ins>What role does the IIT Delhi name play in how student creators build and present their channels?</ins>",c:[["ok","Open: “what role” allows the answer “very little”, which one participant gave."],["","Borderline leading: the name is still placed at the centre."],["bad","Too narrow for our data on audiences, motives and omissions."]],why:"Much of what participants told us sat outside a question about the name alone."},
+ {n:"Version 3",d:"During coding",html:"<del>What role does the IIT Delhi name play</del> <ins>How do IIT Delhi student content creators produce and use representations of the Institution for online audiences?</ins>",c:[["bad","Leading again: presumes creators represent the institution."],["ok","Not yes/no, not packed."]],why:"Several participants described their channels as being about themselves, not the institute."},
+ {n:"Final",d:"Final report",html:"<ins>How do IIT Delhi student content creators develop and present their online content?</ins><ol class='sqlist'><li>What informs the selection of content that creators choose to produce and share?</li><li>How does affiliation with IIT Delhi feature in the creation and presentation of their content and channels?</li><li>How do creators understand and engage with their online audiences?</li></ol>",c:[["ok","Passes all four tests."],["ok","Affiliation moves to a sub-question, where it can be found to matter, or not."]],why:"Six sub-questions were reduced to three where two overlapped."}
+];
+function showVer(i){$$("#vh button").forEach((b,j)=>b.classList.toggle("on",i===j));const v=VER[i];
+ $("#docmain").innerHTML=`<span class="mono">${v.n} · ${v.d}</span><div class="rq" style="margin-top:10px">${v.html}</div><div class="cmts">${v.c.map(c=>`<div class="cmt ${c[0]}">${c[1]}</div>`).join("")}</div><p style="color:var(--ink2);margin:0">${v.why}</p>`}
+VER.forEach((v,i)=>{const b=document.createElement("button");b.innerHTML=`${v.n}<small>${v.d}</small>`;b.onclick=()=>showVer(i);$("#vh").appendChild(b)});showVer(3);
+
+/* ================= DESIGN ================= */
+const pins=[[230,290],[262,276],[300,300],[246,318],[320,286],[210,306],[286,322]];
+pins.forEach(([x,y],i)=>{$("#pins").insertAdjacentHTML("beforeend",`<g transform="translate(${x} ${y})"><circle r="11" fill="${i%2?'#C25B3F':'#2F5F8A'}" stroke="#fff" stroke-width="2"/><text y="4" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#fff">P${i+1}</text></g>`)});
+const CONS=[["Information sheet shared in advance","Participants knew the study's purpose, its voluntary nature, and their right to stop at any point."],["Consent to audio recording","Recordings were used only for transcription and kept within the group."],["Consent to quotation","Quotations are attributed by participant number, never by name or channel."],["Consent to use of public videos","Public is not the same as permission. Video content is paraphrased, and identifying view counts are omitted."],["Neutral invitation","The invitation described the study plainly, without terms like “identity” or “representation” that could shape answers."]];
+$("#consent").innerHTML=CONS.map(c=>`<div class="chk" tabindex="0"><div class="bx"></div><div><b>${c[0]}</b><div class="ex">${c[1]}</div></div></div>`).join("");
+$$(".chk").forEach(k=>{const t=()=>{k.classList.toggle("on");k.querySelector(".bx").textContent=k.classList.contains("on")?"✓":""};k.onclick=t;k.onkeydown=e=>{if(e.key==="Enter")t()}});
+const APP=[["Narrative","Close, but no","Participants' life stories shape their content, but our question concerns a shared practice across seven people, not the structure of individual lives."],["Phenomenology","No","Seeks the essence of a lived experience; our question asks how content is made and presented."],["Grounded theory","No","Builds theory from the data alone; we drew on existing concepts from the start, and seven interviews would not reach theoretical saturation."],["Ethnography","No","Requires sustained immersion in a culture-sharing group; we had interviews and public videos."],["Case study","Our choice","A bounded case (one institution, one period, one practice) that lets interviews and public videos be read together."]];
+$("#jars").innerHTML=APP.map((a,i)=>`<button class="jar ${i===4?'pick':''}" data-i="${i}">${a[0]}</button>`).join("");
+function showApp(i){$$(".jar").forEach((j,k)=>j.classList.toggle("on",i===k));$("#appnote").innerHTML=`<span class="mono">${APP[i][1]}</span><h3 style="margin:6px 0 6px">${APP[i][0]}</h3><p style="margin:0;color:var(--ink2)">${APP[i][2]}</p>`}
+$$(".jar").forEach(j=>j.onclick=()=>showApp(+j.dataset.i));showApp(4);
+
+/* ================= ANALYSIS ================= */
+const BINS=[["Affiliation","#5E8FBF","The IIT Delhi name used, emphasised or dropped."],["Audiences","#D6A23C","Who creators picture watching."],["Aspiration","#8E6FB5","Watching IIT content as aspirants, making it for aspirants."],["Selection","#C25B3F","What gets shown, cut or staged."]];
+const EXS=[
+ ["P3, M.Tech","with IIT, this brand comes to your channel as well.",0,"In vivo: “this brand comes to your channel”. Code: before-and-after proof of the brand effect."],
+ ["P2, B.Tech","I feel I have every right to use it.",0,"In vivo: “every right to use it”. Code: IIT Delhi tag as a matter of course or right."],
+ ["P3, M.Tech","she watches the video and she's like, “Yeah, he's okay.”",1,"Code: videos as reassurance for parents. Parents are one of the audiences outside the gate."],
+ ["P5, B.Tech","the middle bunch who need guidance",1,"Code: JEE aspirants as imagined viewers, described precisely."],
+ ["P1, PhD","once I got into an IIT, I would be able to enjoy student life.",2,"Code: IIT life as first seen through vlogs."],
+ ["P2, B.Tech","I deleted two or three reels",3,"Code: deleting evidence of rule-breaking. The reels showed curfew being broken."],
+ ["P3, M.Tech","it was actually me sleeping at 4 a.m.",3,"Code: staging a more disciplined day. Selection includes what is staged, not only what is cut."]
+];
+$("#sheet").innerHTML=`<span class="mono">interview excerpts · five transcripts</span>`+EXS.map((e,i)=>`<div><span class="mono" style="display:inline;margin-right:8px">${e[0]}</span><span class="ex" data-i="${i}" tabindex="0">“${e[1]}”</span></div>`).join("");
+$("#binsx").innerHTML=BINS.map((b,i)=>`<button class="binx" data-b="${i}" style="border-color:${b[1]}"><b>${b[0]}</b>${b[2]}</button>`).join("");
+let selEx=-1,score=0,done=new Set();
+$$(".sheet .ex").forEach(x=>{const pick=()=>{$$(".sheet .ex").forEach(y=>y.classList.remove("sel"));selEx=+x.dataset.i;x.classList.add("sel");$("#sortmsg").textContent="Now select the category you would file it under."};x.onclick=pick;x.onkeydown=e=>{if(e.key==="Enter")pick()}});
+$$(".binx").forEach(b=>b.onclick=()=>{if(selEx<0){$("#sortmsg").textContent="Select a highlighted line first.";return}const e=EXS[selEx],bi=+b.dataset.b,x=$(`.sheet .ex[data-i="${selEx}"]`);
+ const right=bi===e[2];if(!done.has(selEx)&&right)score++;done.add(selEx);x.classList.remove("sel");x.classList.add("done");x.style.setProperty("--c",BINS[e[2]][1]+"55");
+ b.classList.add("flash");setTimeout(()=>b.classList.remove("flash"),400);
+ $("#sortmsg").innerHTML=`${right?"<b>Same as ours.</b>":`<b>We filed it under ${BINS[e[2]][0]}.</b>`} ${e[3]} <span class="mono">· ${score} of ${done.size} matched</span>`;selEx=-1});
+const CATS=[["C1","Chasing reach","Views, virality, hooks, trends and posting frequency as influences on what is made."],["C2","IIT Delhi as a lever","The name used, emphasised or dropped: for reach, as a right, as credibility, as something to outgrow."],["C3","Representing the institution","Responsibility for the institute's image, tied to the effort of getting in."],["C4","Rules, risk and the unposted","Content deleted or never posted because of discipline, seniors' advice, protests or outside threats."],["C5","Who is watching","Imagined and known audiences and how creators learn about them."],["C6","The self on screen","Toned down, made relatable, staged, or described as natural."],["C7","Borrowed templates","Creating from what was watched: aspirant viewing, copied formats, inherited images of IIT life."],["C8","Informing vs relating","The criterion for what is worth posting: information, relatability, mood or craft."],["C9","People in the frame","Others in videos: asking, assuming consent, taking down."],["C10","What creating gives and takes","Time, attention, popularity and income."],["C11","Why they make content","A personal record, creative expression, helping aspirants, a future identity."],["C12","Visibility and judgement","Costs of being seen: concealment, family judgement, fear of being misread."]];
 const M=[[4,7,4,2,0],[7,6,6,3,4],[6,0,1,1,0],[3,5,2,1,0],[8,5,5,2,2],[5,7,3,2,0],[4,8,5,2,6],[5,4,3,3,3],[1,2,1,1,0],[7,3,0,2,1],[0,0,3,2,4],[0,0,0,2,6]];
 const PL=["P1 PhD","P2 B.Tech","P3 M.Tech","P4 PhD","P5 B.Tech"];
-$("#an-bins").innerHTML=CATS.map((c,i)=>`<div class="bin" style="background:${c[2]}" data-i="${i}"><b>${c[0]}</b><br>${c[1]}</div>`).join("");
-$("#mtx").innerHTML=`<tr><th></th>${PL.map(p=>`<th class="c">${p}</th>`).join("")}</tr>`+CATS.map((c,i)=>`<tr><th>${c[0]} ${c[1]}</th>${M[i].map((v,j)=>`<td><button data-i="${i}" data-j="${j}" aria-label="${c[1]}, ${PL[j]}: ${v}" style="background:rgba(169,71,47,${v?0.1+0.8*v/8:0.04});color:${v>4?'#fff':'#1E1D24'}">${v||""}</button></td>`).join("")}</tr>`).join("");
-$("#mtx").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=CATS[+b.dataset.i];$("#mxn").innerHTML=`<b>${c[0]} ${c[1]}.</b> ${c[3]} <span class="lab">${PL[+b.dataset.j]}: ${M[+b.dataset.i][+b.dataset.j]} excerpts</span>`});
-$("#mxn").textContent="Darker cells hold more coded excerpts.";
+$("#mtx").innerHTML=`<tr><th></th>${PL.map(p=>`<th class="c">${p}</th>`).join("")}</tr>`+CATS.map((c,i)=>`<tr><th>${c[0]} ${c[1]}</th>${M[i].map((v,j)=>`<td><button data-i="${i}" data-j="${j}" aria-label="${c[1]}, ${PL[j]}: ${v}" style="background:rgba(194,91,63,${v?0.12+0.8*v/8:0.04});color:${v>4?'#fff':'#23222A'}">${v||""}</button></td>`).join("")}</tr>`).join("");
+$("#mtx").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=CATS[+b.dataset.i];$("#mxn").innerHTML=`<b style="font-family:var(--sans);color:var(--ink)">${c[0]} ${c[1]}.</b> <span style="font-family:var(--sans);color:var(--ink2)">${c[2]}</span> · ${PL[+b.dataset.j]}: ${M[+b.dataset.i][+b.dataset.j]} excerpts`});
+$$("#analysis .tab").forEach(t=>t.onclick=()=>{$$("#analysis .tab").forEach(x=>x.classList.toggle("on",x===t));$("#tab-m").style.display=t.dataset.t==="m"?"":"none";$("#tab-s").style.display=t.dataset.t==="s"?"":"none"});
 
-/* audiences */
-const AUD=[["Aspirants",[[300,62],[385,82],[215,82],[458,132]]],["Parents",[[540,300],[522,382],[545,218]]],["Alumni · missed out",[[88,250],[70,332],[104,420],[162,500]]],["Peers · family",[[262,270],[340,332],[440,500],[300,548]]]];
-AUD.forEach((a,i)=>{const g=S("g",{"data-a":i,style:"transition:opacity .5s"},$("#aud"));a[1].forEach(([x,y])=>S("circle",{cx:x,cy:y,r:14,fill:"#2D5D86"},g));
- const [lx,ly]=a[1][0];S("text",{x:lx,y:ly-22,"text-anchor":"middle","font-family":"IBM Plex Sans","font-size":14,"font-weight":600,fill:"#1E1D24"},g,a[0])});
-function audStep(k){$$("#aud > g").forEach(g=>{const on=k<0||+g.dataset.a===k;g.style.opacity=on?1:.15;g.querySelectorAll("circle").forEach(c=>c.setAttribute("fill",k>=0&&on?"#A9472F":"#2D5D86"))})}
+/* ================= REELS ================= */
+const REELS=[
+ {h:"Finding 1 of 4",t:"Institutional affiliation",p:"All participants linked the IIT Delhi name to wider reach. They differed in how they used it, what it meant to them, and how long they meant to rely on it.",
+  bg:`<rect width="400" height="800" fill="#C25B3F"/><rect y="520" width="400" height="280" fill="#E2A93B"/><rect x="80" y="230" width="34" height="300" fill="#7A2F1F"/><rect x="286" y="230" width="34" height="300" fill="#7A2F1F"/><rect x="60" y="196" width="280" height="46" fill="#5E2316"/><text x="200" y="227" text-anchor="middle" font-family="Work Sans" font-weight="600" font-size="20" fill="#FCE3B4" letter-spacing="4">IIT DELHI</text><g font-family="IBM Plex Mono" font-size="13" fill="#fff"><text x="40" y="100">before · ~200 views</text><rect x="40" y="110" width="8" height="12" fill="#fff"/><text x="40" y="150">after · millions</text><rect x="40" y="160" width="0" height="12" fill="#FFE08A"><animate attributeName="width" from="0" to="320" dur="2.2s" fill="freeze" begin="indefinite" class="go"/></rect></g>`,
+  cm:[["P3","M.Tech","“with IIT, this brand comes to your channel as well.”"],["P1","PhD","“If you include IIT Delhi in the video or mention the institute, the video can reach a much wider audience.”"],["P2","B.Tech","“When I want to reach a wider audience beyond the IIT Delhi campus... I generally don't mention IIT Delhi.”"],["P2","B.Tech","“I feel I have every right to use it.”"],["P1","PhD","“I feel responsible for how I represent the institute.”"]],
+  dt:"<p>One participant's videos rarely passed 200 views before he joined IIT Delhi and reached millions afterwards. The name was held as a <b>responsibility</b> (P1), a <b>right</b> (P2) and a source of <b>credibility</b> that separates enrolled students from outsiders who film at the gate (P3).</p><p>Most planned to rely on it less. P1 is adding personal content so the channel outlasts her degree; P3 plans eventually to make his channel private. <b>Exception:</b> P4 said her channel would be no different elsewhere, though she began IIT Delhi content because “many people aspire to study here.”</p>"},
+ {h:"Finding 2 of 4",t:"Audiences",p:"Participants mostly imagined audiences outside the institute: aspirants, parents, alumni, and those who did not get in.",
+  bg:`<rect width="400" height="800" fill="#2F5F8A"/><g fill="none" stroke="#fff" stroke-opacity=".35" stroke-dasharray="4 8"><circle cx="200" cy="330" r="80"/><circle cx="200" cy="330" r="150"/><circle cx="200" cy="330" r="220"/></g><circle cx="200" cy="330" r="34" fill="#23222A"/><text x="200" y="335" text-anchor="middle" font-family="Work Sans" font-size="12" fill="#fff">creator</text><g font-family="Work Sans" font-size="13" font-weight="600" fill="#fff" text-anchor="middle"><circle cx="200" cy="180" r="12" fill="#E2A93B"/><text x="200" y="164">aspirants</text><circle cx="340" cy="300" r="12" fill="#E2A93B"/><text x="340" y="284">parents</text><circle cx="70" cy="420" r="12" fill="#E2A93B"/><text x="70" y="404">alumni</text><circle cx="300" cy="500" r="12" fill="#E2A93B"/><text x="300" y="484">missed out</text><circle cx="160" cy="380" r="9" fill="#fff"/><text x="160" y="410">peers</text></g>`,
+  cm:[["P5","B.Tech","writes for “the middle bunch who need guidance” and answers aspirants by email"],["P3","M.Tech","on his mother: “she watches the video and she's like, ‘Yeah, he's okay.’”"],["P2","B.Tech","pictures “IIT students and Indian parents” as his audience"],["P3","M.Tech","on viewers who did not get in: “this is what we were missing” (the word “longing” was the interviewer's first)"],["P4","PhD","“Most of my audience consists of people from IIT, particularly those belonging to my own age group.”"]],
+  dt:"<p>Marwick and boyd (2011) call this the <b>imagined audience</b>. Knowledge of viewers came from analytics, comments and direct messages; one participant with a small following recognised commenters' profiles.</p><p>Two participants said they make content for themselves, then explained in detail which videos attract views and why. Family is both audience and constraint: P1 posts carefully because relatives follow her account. <b>Exception:</b> only P4 named campus peers as her main viewers.</p>"},
+ {h:"Finding 3 of 4",t:"Aspiration",p:"Most participants watched IIT content while preparing for entrance exams. Now they make content addressed to aspirants.",
+  bg:`<rect width="400" height="800" fill="#7A5C9E"/><circle cx="200" cy="320" r="130" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><circle r="9" fill="#FFE08A"><animateMotion dur="6s" repeatCount="indefinite" path="M200 190 A130 130 0 1 1 199.9 190"/></circle><g font-family="Fraunces" font-size="18" fill="#fff" text-anchor="middle"><text x="200" y="176">watch</text><text x="348" y="326">get in</text><text x="200" y="476">notice a gap</text><text x="52" y="326">create</text></g>`,
+  cm:[["P1","PhD","“once I got into an IIT, I would be able to enjoy student life.”"],["P1","PhD","“I did not fully understand the academic pressure involved.”"],["P5","B.Tech","“every other person is making around the boys' hostel”"],["P3","M.Tech","“don't ever stop trying.”"]],
+  dt:"<p>P2 watched IIT creators during JEE preparation; P5 found a single IIT Delhi video at the time; P3 could find no account of how placements work. They now make what they had wanted to see: motivational edits, campus tours, preparation strategy, placement week.</p><p>The cycle carries a gap forward: the vlogs P1 watched showed festivals, not pressure, and her own channel features food, festivals and facilities. One participant's channel name rejects the picture outright. <b>Exception:</b> P4, a PhD entrant, never watched IIT content.</p>"},
+ {h:"Finding 4 of 4",t:"Content selection",p:"What participants said draws the most attention, criticism of the institute, is what they most consistently withheld. Their reasons differed.",
+  bg:`<rect width="400" height="800" fill="#23222A"/><g font-family="Work Sans" font-size="13" fill="#23222A"><g><rect x="30" y="90" width="160" height="38" rx="8" fill="#E2A93B"/><text x="44" y="114">festival food</text></g><g><rect x="210" y="90" width="160" height="38" rx="8" fill="#E2A93B"/><text x="224" y="114">placements</text></g><g><rect x="30" y="140" width="160" height="38" rx="8" fill="#E2A93B"/><text x="44" y="164">campus tours</text></g></g><text x="30" y="250" font-family="IBM Plex Mono" font-size="12" fill="#C9C0B2">drafts · not posted</text><g font-family="Work Sans" font-size="13" fill="#fff"><g opacity=".9"><rect x="30" y="266" width="160" height="38" rx="8" fill="none" stroke="#C25B3F" stroke-width="2" stroke-dasharray="5 4"/><text x="44" y="290">protest</text></g><g><rect x="210" y="266" width="160" height="38" rx="8" fill="none" stroke="#C25B3F" stroke-width="2" stroke-dasharray="5 4"/><text x="224" y="290">curfew-breaking</text></g><g><rect x="30" y="316" width="160" height="38" rx="8" fill="none" stroke="#C25B3F" stroke-width="2" stroke-dasharray="5 4"/><text x="44" y="340">criticism of IIT</text></g><g><rect x="210" y="316" width="160" height="38" rx="8" fill="none" stroke="#C25B3F" stroke-width="2" stroke-dasharray="5 4"/><text x="224" y="340">own JEE story</text></g><g><rect x="30" y="366" width="160" height="38" rx="8" fill="none" stroke="#C25B3F" stroke-width="2" stroke-dasharray="5 4"/><text x="44" y="390">male friends</text></g><g><rect x="210" y="366" width="160" height="38" rx="8" fill="none" stroke="#C25B3F" stroke-width="2" stroke-dasharray="5 4"/><text x="224" y="390">placement tests</text></g></g>`,
+  cm:[["P3","M.Tech","“You say anything bad about the institute, people will come.”"],["P3","M.Tech","“I don't want to tarnish the image of the institute.”"],["P2","B.Tech","deleted reels showing curfew-breaking; removed a hostel video on a senior's advice"],["P5","B.Tech","avoided Instagram so peers would not see her as “a girl who just makes videos and does not study”"],["P4","PhD","“I do not want people to misunderstand my perspective or judge me negatively.”"],["P3","M.Tech","“it was actually me sleeping at 4 a.m.”"]],
+  dt:"<p>Reasons for withholding fell into four groups: <b>institutional image</b> (P1, P3), <b>discipline</b> (P2), <b>external constraints</b> such as an outside legal threat and placement confidentiality (P3), and <b>personal visibility</b> (P4, P5).</p><p>Selection also covers what is staged. Every participant described their content as an expression of themselves, and every one described something they adjust (Goffman, 1959): P1 tones herself down, P2 plays a less studious student, P3 presented a more disciplined routine than his own.</p>"}
+];
+const feed=$("#feed");
+feed.innerHTML=REELS.map((r,i)=>`<article class="reel" data-i="${i}"><svg class="bg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${r.bg}</svg><div class="shade"></div>
+ <div class="cap"><div class="h">${r.h}</div><h3>${r.t}</h3><p>${r.p}</p></div>
+ <div class="rail"><button data-d="c">Com&shy;ments</button><button data-d="d">Detail</button><button data-d="l" aria-label="Listen on the radio">Listen</button></div>
+ <div class="drawer" data-k="c"><div class="hd"><b>What participants said</b><button aria-label="Close">×</button></div>${r.cm.map(c=>`<div class="cm"><div class="av">${c[0]}</div><div><div class="nm">${c[0]} · ${c[1]}</div>${c[2]}</div></div>`).join("")}</div>
+ <div class="drawer" data-k="d"><div class="hd"><b>Detail</b><button aria-label="Close">×</button></div><div style="font-size:14.5px">${r.dt}</div></div></article>`).join("");
+$("#rdots").innerHTML=REELS.map((r,i)=>`<button data-i="${i}">${i+1}. ${r.t}</button>`).join("");
+let curReel=0;
+function goReel(i){curReel=Math.max(0,Math.min(REELS.length-1,i));const el=feed.children[curReel];feed.scrollTo({top:el.offsetTop,behavior:"smooth"});}
+$$("#rdots button").forEach(b=>b.onclick=()=>goReel(+b.dataset.i));$("#up").onclick=()=>goReel(curReel-1);$("#down").onclick=()=>goReel(curReel+1);
+feed.addEventListener("scroll",()=>{const i=Math.round(feed.scrollTop/feed.clientHeight);if(i!==curReel){curReel=i}$$("#rdots button").forEach((b,j)=>b.classList.toggle("on",j===i));const a=feed.children[i]?.querySelector(".go");if(a&&!a._done){a._done=1;a.beginElement()}},{passive:true});
+$$(".reel").forEach(r=>{r.querySelectorAll(".rail button").forEach(b=>b.onclick=()=>{const d=b.dataset.d;if(d==="l"){openRadio();play(+r.dataset.i+1);return}r.querySelectorAll(".drawer").forEach(x=>x.classList.toggle("on",x.dataset.k===d&&!x.classList.contains("on")))});r.querySelectorAll(".drawer .hd button").forEach(b=>b.onclick=()=>b.closest(".drawer").classList.remove("on"))});
+addEventListener("keydown",e=>{if(!$("#reels").classList.contains("on"))return;if(e.key==="ArrowDown"){e.preventDefault();goReel(curReel+1)}if(e.key==="ArrowUp"){e.preventDefault();goReel(curReel-1)}});
+$$("#rdots button")[0].classList.add("on");
 
-/* loop */
-[["Watch",300,120],["Get in",480,300],["Notice a gap",300,480],["Create",120,300]].forEach(p=>{const g=S("g",{},$("#loopn"));S("circle",{cx:p[1],cy:p[2],r:48,fill:"#FFFDF9",stroke:"#1E1D24","stroke-width":1.5,style:"transition:fill .4s"},g);S("text",{x:p[1],y:p[2]+6,"text-anchor":"middle","font-family":"Source Serif 4","font-size":16,"font-weight":600,fill:"#1E1D24"},g,p[0])});
-function loopStep(k){$$("#loopn > g circle").forEach((c,i)=>c.setAttribute("fill",i===k?"#E3A23B":"#FFFDF9"));showSet($("[data-ch=f3]"),k)}
+/* ================= BOARD ================= */
+const CT=[["within","P2","Feels no pressure to keep an image; his message is “do what you like.”","Deleted curfew reels, removed a video on a senior's advice, holds back for fear of the Disciplinary Committee.","constraint felt as free choice"],
+["within","P2","Views are luck; there is no strategy.","Uses IIT hashtags selectively and omits IIT Delhi to reach wider.","strategy in the language of chance"],
+["within","P1","Shows IIT Delhi beyond the usual highlights and festivals.","Festival food is what she posts most and what performs best.","the platform pulls content back to highlights"],
+["within","P1","“I want to show the reality.”","“…but I also need to be careful about how I present it.”","honesty bounded by loyalty"],
+["within","P3","A personal diary, “not for them, but for me.”","Posted daily for a year; explains in detail what draws views.","ignoring the audience and knowing it well"],
+["within","P3","IIT Delhi is “a part of my character.”","Not the main subject of the channel; plans to make it private.","embraced personally, limited as content"],
+["within","P5","Does not want to become popular.","Was not satisfied until 1,000 subscribers; knows her own story would grow the channel.","reach, but at a distance from campus"],
+["within","P4","Her channel would be no different elsewhere.","Began IIT Delhi content because many aspire to study there.","even the sceptic is shaped by the institution"],
+["across","P1 and P2","P1: mentioning IIT Delhi widens reach.","P2: omitting it widens reach.","the name's effect depends on the audience"],
+["across","P1 and P2","P1: the name is a responsibility, earned.","P2: the name is a right that comes with enrolment.","duty or entitlement"],
+["across","P2 and P3","P2 presents himself as less studious than he is.","P3 presented a more disciplined routine than his own.","adjustment runs both ways"],
+["across","P1, P2, P4","All withheld protest content.","For image, for discipline, for fear of judgement.","one omission, three causes"]];
+function drawPairs(g){$$("#cf .tab").forEach(t=>t.classList.toggle("on",t.dataset.g===g));$("#pairs").innerHTML=CT.filter(c=>g==="all"||c[0]===g).map(c=>`<div class="pair" tabindex="0"><div class="string"></div><div class="note"><span class="k">${c[1]} · says</span>${c[2]}</div><div class="note"><span class="k">but also</span>${c[3]}</div><div class="reading">${c[4]}</div></div>`).join("");
+ $$(".pair").forEach(p=>{p.onclick=()=>p.classList.toggle("open");p.onkeydown=e=>{if(e.key==="Enter")p.classList.toggle("open")}})}
+[["all","All"],["within","Within an interview"],["across","Across interviews"]].forEach(([k,v])=>{const b=document.createElement("button");b.className="tab";b.dataset.g=k;b.textContent=v;b.onclick=()=>drawPairs(k);$("#cf").appendChild(b)});drawPairs("all");
 
-/* clips */
-const CL=[["Festival food","keep"],["Placements","keep"],["Campus tours","keep"],["Tech events","keep"],["Hostel life","keep"],["Motivation","keep"],["Protest","image"],["Criticism of IIT","image"],["Curfew-breaking","discipline"],["Hostel food video","discipline"],["Rule-breaking","discipline"],["Area near campus","outside"],["Placement tests","outside"],["Male friends","visibility"],["Own JEE story","visibility"],["Conflict","visibility"]];
-const RC={image:"#A9472F",discipline:"#2D5D86",outside:"#7A5C9E",visibility:"#C7694F",keep:"#E3A23B"};
-const RN={none:"",image:"institutional image",discipline:"discipline",outside:"external constraints",visibility:"personal visibility"};
-const clipEls=CL.map(c=>{const g=S("g",{style:"transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .5s"},$("#clips"));
- S("rect",{width:126,height:36,rx:8,fill:"#FFFDF9",stroke:RC[c[1]],"stroke-width":2},g);S("rect",{width:8,height:36,rx:3,fill:RC[c[1]]},g);S("text",{x:16,y:23,"font-family":"IBM Plex Sans","font-size":12.5,fill:"#1E1D24"},g,c[0]);return g});
-const order=["image","discipline","outside","visibility"];
-function clipStep(r){const fallen=r==="none"?[]:order.slice(0,order.indexOf(r)+1);let top=0,bot=0;$("#rlt").textContent=RN[r];
- CL.forEach((c,i)=>{const down=fallen.includes(c[1]);let x,y;if(down){x=22+(bot%4)*142;y=376+Math.floor(bot/4)*48;bot++}else{x=22+(top%4)*142;y=60+Math.floor(top/4)*48;top++}
-  clipEls[i].style.transform=`translate(${x}px,${y}px)`;clipEls[i].style.opacity=down&&c[1]!==r?.4:1})}
+/* ================= WINDOW ================= */
+const ED=[["Institution and creator","The institution supplies the name that brings an audience, and the limits on what can be shown. Those limits worked mostly through anticipation, the Disciplinary Committee and seniors' advice, rather than written rules. Creators took the name on as a responsibility or a right, and most planned to depend on it less."],["Creator and audience","Creators wrote for an imagined audience mostly outside the institute. Aspirants asked for guidance, and creators who had been aspirants supplied it, sometimes beyond the video, by email and message."],["Creator and platform","Metrics taught creators what works: festivals, food, placements, anything unique to IIT Delhi. Two participants explained success as luck while describing detailed lessons drawn from their metrics."],["Platform and audience","What performs shapes what viewers come to expect. Negative content performs especially well, which places creators between what the platform rewards and what the institution and their own visibility allow."],["Audience and institution","Through these videos, aspirants and parents form a picture of IIT Delhi curated by omission. Their demand for that picture is what gives the name its value on the platform."]];
+function showEdge(k){$$("#mk [data-e]").forEach(x=>x.classList.toggle("on",+x.dataset.e===k));$("#edgenote").innerHTML=`<span class="mono">${k+1} of 5</span><h3 style="margin:6px 0 8px">${ED[k][0]}</h3><p style="margin:0;color:var(--ink2)">${ED[k][1]}</p>`}
+$$("#mk [data-e]").forEach(x=>x.addEventListener("click",()=>showEdge(+x.dataset.e)));showEdge(0);
 
-/* front/back */
-const FB=[["P1 PhD","Calm, composed, informative.","“In real life, I am much more talkative and expressive.” Rates the match 6 out of 10."],["P2 B.Tech","A first-year who is behind on studies.","“…suggesting that I am not very good at studies, even though I may have already completed the syllabus.”"],["P3 M.Tech","Wakes at 4 a.m. during placement season.","“It was actually me sleeping at 4 a.m.”"],["P4 PhD","Spontaneous and unplanned.","“Before uploading a video, I have to think carefully about what I am sharing.”"],["P5 B.Tech","Cinematic, warm, relatable.","Most people on campus do not know she makes videos; being noticed “has had a negative impact on my life always.”"]];
-$("#fbl").innerHTML=`<div class="fbrow" style="border:0"><div class="lab">participant</div><div class="lab">front stage</div><div class="lab">back stage</div></div>`+FB.map(f=>`<div class="fbrow hidden"><div class="lab">${f[0]}</div><div>${f[1]}</div><div class="back">${f[2]}</div></div>`).join("");
-$("#fbt").onclick=function(){const h=!!document.querySelector(".fbrow.hidden");$$(".fbrow").forEach(r=>r.classList.toggle("hidden",!h));this.textContent=h?"Hide participants' accounts":"Reveal participants' accounts";this.classList.toggle("on",h)};
+/* ================= MIRROR ================= */
+const RF=[["Our first question assumed its answer","Version 1 took for granted an “IIT Delhi identity”. The early transcripts did not support it, and we revised the question and recorded why."],["Insider familiarity","Shared campus knowledge made rapport easy, but we may not have asked about things that seemed too obvious to explain, such as hostel rules."],["Interviewer wording","In one interview the interviewer suggested “a sense of longing” before the participant used it. Such passages are flagged and not treated as the participant's own framing."],["A paired interview","Two participants are friends and collaborators, and one spoke during the other's interview. Their accounts are not fully independent."],["The setting","Interviews took place in an open campus space with fellow students. Answers on protests, rules and criticism may have been more guarded than elsewhere."],["Transcription","Transcripts were checked against the recordings. One line turned out to be a tool's note rather than the participant's words and was excluded."],["Our lens","Having begun with a question about performance, we may have read some accounts as adjustments where participants described themselves as natural. Each such reading was discussed before it was kept."]];
+$("#fogs").innerHTML=RF.map(r=>`<button class="fog"><b>${r[0]}</b><span>${r[1]}</span></button>`).join("");
+$$(".fog").forEach(f=>{f.onclick=()=>f.classList.add("clear");f.onmouseenter=()=>f.classList.add("clear")});
 
-/* contradictions */
-const CT=[["within","P2","Feels no pressure to keep an image; “do what you like.”","Deleted curfew reels, removed a video on a senior's advice, holds back for fear of the Disciplinary Committee.","Constraint experienced as free choice."],
-["within","P2","Views are luck; no strategy.","Uses IIT hashtags selectively and omits IIT Delhi to reach wider.","Strategy described in the language of chance."],
-["within","P1","Shows IIT Delhi beyond the usual highlights and festivals.","Festival food is what she posts most and what performs best.","Platform reward pulls content back to highlights."],
-["within","P1","“I want to show the reality.”","“…but I also need to be careful about how I present it.”","Honesty bounded by loyalty."],
-["within","P3","A personal diary, “not for them, but for me.”","Posted daily for a year; explains in detail what draws views.","Indifference to the audience and close knowledge of it coexist."],
-["within","P3","IIT Delhi is “a part of my character.”","Not the main subject of the channel; plans to make it private.","Embraced personally, limited as content."],
-["within","P5","Does not want to become popular.","Was not satisfied until 1,000 subscribers; knows her own story would grow the channel.","Reach wanted at a distance from campus."],
-["within","P4","Channel would be no different elsewhere.","Began IIT Delhi content because many aspire to study there.","Even the sceptic describes the institution shaping her choices."],
-["across","P1 · P2","Mentioning IIT Delhi widens reach.","Omitting it widens reach.","The name's effect depends on the audience targeted."],
-["across","P1 · P2","The name is a responsibility, earned.","The name is a right that comes with enrolment.","Duty or entitlement."],
-["across","P2 · P3","Presents himself as less studious than he is.","Presented a more disciplined routine than his own.","Adjustment runs both ways around an imagined IIT student."],
-["across","P1 · P2 · P4","All withheld protest content.","For image, for discipline, for fear of judgement.","The same omission, three causes."]];
-function drawC(g){$$("#cf .chip").forEach(c=>c.classList.toggle("on",c.dataset.g===g));$("#cg").innerHTML=CT.filter(c=>g==="all"||c[0]===g).map(c=>`<div class="ct" tabindex="0"><div class="a"><span class="k">${c[1]} · says</span>${c[2]}</div><div class="b"><span class="k">but also</span>${c[3]}</div><div class="m">${c[4]}</div></div>`).join("");
- $$("#cg .ct").forEach(d=>{d.onclick=()=>d.classList.toggle("open");d.onkeydown=e=>{if(e.key==="Enter")d.classList.toggle("open")}})}
-[["all","All"],["within","Within an interview"],["across","Across interviews"]].forEach(([k,v])=>{const b=document.createElement("button");b.className="chip";b.dataset.g=k;b.textContent=v;b.onclick=()=>drawC(k);$("#cf").appendChild(b)});drawC("all");
+/* ================= CALENDAR ================= */
+const EV={6:["Version 1 of the question","A question on identity performance, with a case study design and Goffman as a lens."],10:["Interview guide","A semi-structured guide in eight sections, moving from open to specific, with a neutral study title."],12:["Outreach","Invitations by DM and email asking for a 30-minute conversation."],19:["The presupposition is spotted","A group member pointed out that the question assumed an identity. The first two transcripts showed the name used for reach instead. Coding began."],20:["More transcripts coded","Three further transcripts coded; twelve categories and a contradictions log."],23:["Versions 2 and 3","The question narrowed to the IIT Delhi name, then to representations of the institution, and was then broadened again."],25:["Final question and report","How do IIT Delhi student content creators develop and present their online content? Six sub-questions reduced to three."]};
+const band=[13,14,15,16,17,18];
+let g=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<div class="dow">${d}</div>`).join("");
+for(let i=0;i<6;i++)g+=`<div></div>`;
+for(let d=1;d<=30;d++){const ev=EV[d];g+=`<div class="${ev?'ev':band.includes(d)?'band':''}" data-d="${d}">${d}${ev?`<span class="t">${ev[0]}</span>`:band.includes(d)&&d===13?`<span class="mono" style="display:block;margin-top:4px">interviews this week</span>`:""}</div>`}
+$("#calgrid").innerHTML=g;
+function showDay(d){$$(".calgrid .ev").forEach(x=>x.classList.toggle("on",+x.dataset.d===d));const e=EV[d];$("#calnote").innerHTML=`<span class="mono">${d} November</span><h3 style="margin:6px 0 6px">${e[0]}</h3><p style="margin:0;color:var(--ink2)">${e[1]}</p>`}
+$$(".calgrid .ev").forEach(x=>x.onclick=()=>showDay(+x.dataset.d));showDay(6);
 
-/* model */
-function discStep(k){$$("#edges path").forEach(p=>{const on=+p.dataset.e===k;p.setAttribute("stroke",on?"#A9472F":"#CFC5B4");p.setAttribute("stroke-width",on?5:3)});$$("#elabels text").forEach(t=>{const on=+t.dataset.e===k;t.setAttribute("fill",on?"#A9472F":"#8C877E");t.setAttribute("font-weight",on?600:400)})}
+/* ================= CREW ================= */
+const figs=[`<svg viewBox="0 0 140 160"><path d="M30 160 q-4 -70 40 -74 q44 4 40 74z" fill="#2F5F8A"/><circle cx="70" cy="58" r="30" fill="#A8734E"/><path d="M40 54 q2 -36 31 -36 q31 0 29 36 q-8 -16 -29 -16 q-21 0 -31 16z" fill="#23222A"/><rect x="51" y="52" width="15" height="10" rx="4" fill="none" stroke="#23222A" stroke-width="2"/><rect x="74" y="52" width="15" height="10" rx="4" fill="none" stroke="#23222A" stroke-width="2"/><line x1="66" y1="56" x2="74" y2="56" stroke="#23222A" stroke-width="2"/><path d="M62 74 q8 5 16 0" stroke="#23222A" stroke-width="2" fill="none"/></svg>`,
+`<svg viewBox="0 0 140 160"><path d="M30 160 q-4 -70 40 -74 q44 4 40 74z" fill="#C25B3F"/><circle cx="70" cy="58" r="29" fill="#B9825B"/><path d="M41 60 q-2 -40 31 -40 q32 0 28 40 q-4 -18 -28 -22 q-24 4 -31 22z" fill="#23222A"/><path d="M96 62 q12 40 2 76 q-10 -8 -8 -60z" fill="#23222A"/><circle cx="60" cy="62" r="2.6" fill="#23222A"/><circle cx="80" cy="62" r="2.6" fill="#23222A"/><path d="M63 74 q7 5 14 0" stroke="#23222A" stroke-width="2" fill="none"/></svg>`,
+`<svg viewBox="0 0 140 160"><path d="M30 160 q-4 -70 40 -74 q44 4 40 74z" fill="#7A5C9E"/><circle cx="70" cy="60" r="28" fill="#C28F69"/><path d="M41 64 q-4 -40 30 -40 q32 0 28 40 q-6 -20 -28 -24 q-22 4 -30 24z" fill="#2C2228"/><circle cx="70" cy="22" r="12" fill="#2C2228"/><circle cx="60" cy="64" r="2.6" fill="#23222A"/><circle cx="80" cy="64" r="2.6" fill="#23222A"/><path d="M63 76 q7 5 14 0" stroke="#23222A" stroke-width="2" fill="none"/></svg>`];
+$("#crew").innerHTML=CREW.map((c,i)=>`<div class="cardx">${figs[i]}<h3 style="margin-top:8px">${c[0]}</h3><span class="mono">MPP · School of Public Policy</span></div>`).join("");
 
-/* step engine */
-const H={
- rq:i=>$$("[data-ch=rq] .ver").forEach(v=>{const n=+v.dataset.v;v.classList.toggle("off",n>i);v.classList.toggle("old",n<i)}),
- design:i=>{showSet($("[data-ch=design]"),i);$("#dz-cap").textContent=capTxt[i];$$("#dz-people .pid").forEach(t=>t.style.opacity=i===4?1:0)},
- an:i=>{$("#an-tx").classList.toggle("go",i>=0);$("#an-margin").style.opacity=i>=1?1:0;$("#an-bins").style.opacity=i>=2?1:0;
-  $$("#an-bins .bin").forEach(b=>b.classList.toggle("hit",i>=2&&b.dataset.i==="1"));
-  $("#an-paper").style.opacity=i>=3?0:1;$("#an-mx").style.opacity=i>=3?1:0;$("#an-mx").style.pointerEvents=i>=3?"auto":"none"},
- f1:i=>{showSet($("[data-ch=f1]"),i);$("#f1-b2").style.transform=`scaleX(${i>=1?1:0})`;$("#walker").style.transform=i===4?"translate(200px,70px)":"none"},
- f2:(i,st)=>audStep(+st.dataset.a),
- f3:i=>loopStep(i),
- f4:(i,st)=>clipStep(st.dataset.r),
- disc:i=>discStep(i)
-};
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const st=e.target,story=st.closest(".story"),steps=[...story.querySelectorAll(".step")],i=steps.indexOf(st);
- steps.forEach(s=>s.classList.toggle("on",s===st));H[story.dataset.ch](i,st)}),{rootMargin:"-45% 0px -45% 0px"});
-$$(".story").forEach(s=>{const first=s.querySelector(".step");first.classList.add("on");H[s.dataset.ch](0,first);s.querySelectorAll(".step").forEach(st=>io.observe(st))});
+/* ================= RADIO ================= */
+const TR=[["The study in brief","This is a qualitative case study of student content creators at IIT Delhi, by Avneel, Vanshija and Preeti. We interviewed seven students who make videos about the institute for YouTube and Instagram, and we read their public videos alongside what they told us. Our question was how these creators develop and present their content. Our first version of the question assumed that they perform an IIT Delhi identity. The early interviews did not bear that out, so we changed it. We found four things, which the next four tracks describe."],
+["Affiliation","Everyone we spoke to linked the IIT Delhi name to a bigger audience. One creator said his videos rarely passed two hundred views before he joined, and reached millions after. But they used the name differently. One adds it to reach more people. Another leaves it out when he wants to reach beyond the campus. For one it is a responsibility, for another a right. And most of them plan to rely on it less as time goes on."],
+["Audiences","Most creators pictured viewers outside the institute. Aspirants preparing for entrance exams, who often write to them for advice. Parents, who watch to see their children, or someone else's, are doing well. Alumni, who watch to remember. And people who did not get in. Only one creator said her viewers were mostly people from IIT."],
+["Aspiration","Most of our participants watched IIT videos while they were preparing for their own exams. Now they make videos for the next aspirants, often the content they had wanted and could not find. The cycle carries a gap with it. The videos they watched showed festivals and freedom more than academic pressure, and much of what they post now does the same."],
+["Selection","Creators told us that negative content about the institute gets the most attention. It is also what they most often leave out. Some protect the institute's image. One deletes videos that could get him in trouble with the disciplinary committee. One keeps parts of her life off camera because being seen has cost her before. And some adjust themselves on screen, looking more disciplined, or less, than they really are."]];
+$("#tracks").innerHTML=TR.map((t,i)=>`<button class="tr" data-i="${i}"><span>${i+1}. ${t[0]}</span><span>▶</span></button>`).join("");
+function openRadio(){$("#radio").classList.add("on")}
+$("#rclose").onclick=()=>{$("#radio").classList.remove("on");stopAll()};
+const synth=window.speechSynthesis;
+function play(i){stopSpeech();$$(".tr").forEach((b,j)=>b.classList.toggle("on",i===j));$("#needle").style.left=(10+i*20)+"%";$("#rcap").textContent=TR[i][1];
+ if(!synth){$("#rcap").textContent="Your browser cannot read aloud. "+TR[i][1];return}
+ const u=new SpeechSynthesisUtterance(TR[i][1]);u.rate=.97;const vs=synth.getVoices();const v=vs.find(v=>/en-IN/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;u.onend=()=>$$(".tr").forEach(b=>b.classList.remove("on"));synth.speak(u)}
+function stopSpeech(){if(synth)synth.cancel()}
+$$(".tr").forEach(b=>b.onclick=()=>play(+b.dataset.i));$("#rstop").onclick=()=>{stopSpeech();$$(".tr").forEach(b=>b.classList.remove("on"))};
+let actx=null,music=null;
+function startMusic(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const master=actx.createGain();master.gain.value=.05;master.connect(actx.destination);
+ const chords=[[220,277.18,329.63],[196,246.94,293.66],[174.61,220,261.63],[196,246.94,329.63]];let k=0;const nodes=[];
+ const tick=()=>{const t=actx.currentTime;chords[k%4].forEach(f=>{const o=actx.createOscillator(),g=actx.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.6,t+.6);g.gain.linearRampToValueAtTime(0,t+3.8);o.connect(g);g.connect(master);o.start(t);o.stop(t+4)});k++};
+ tick();const id=setInterval(tick,4000);music={id,master}}catch(e){$("#rmusic").textContent="Tune unavailable"}}
+function stopMusic(){if(music){clearInterval(music.id);music.master.disconnect();music=null}}
+function stopAll(){stopSpeech();stopMusic();$("#rmusic").textContent="Background tune: off"}
+$("#rmusic").onclick=function(){if(music){stopMusic();this.textContent="Background tune: off"}else{startMusic();this.textContent="Background tune: on"}};
 
-/* nav */
-const links=$$("#nav a"),secs=links.map(a=>document.querySelector(a.getAttribute("href")));
-function onS(){const mx=document.documentElement.scrollHeight-innerHeight;$("#prog").style.width=(mx>0?scrollY/mx*100:0)+"%";let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)cur=i});links.forEach((a,i)=>a.classList.toggle("cur",i===cur))}
-addEventListener("scroll",onS,{passive:true});onS();
+route();
 }
 </script>
 </body>
