@@ -16,7 +16,7 @@ PICTURE: an animated room, a TV that plays the study as short episodes, reels on
 COLOUR and TYPE: dusty blue walls, mustard, terracotta, warm wood, fairy-light gold; Fraunces + Work Sans + Caveat
 LAYOUT: a door screen to enter (with or without sound), the room as hub, each part on its own page with a way back
 */
-:root{--wall:#B9CCD6;--floor:#C99A6B;--wood:#8B5E3C;--mustard:#E2A93B;--terra:#C25B3F;--ink:#23222A;--ink2:#4F4C55;--mute:#8A8580;--paper:#FFFCF5;--cream:#F6EFE2;--line:#E1D6C3;--blue:#2F5F8A;--plum:#7A5C9E;
+:root{--wall:#EBA23E;--floor:#A85A2C;--wood:#5E2E14;--mustard:#F2A33A;--terra:#C2185B;--ink:#2A1530;--ink2:#4A3550;--mute:#7A6670;--paper:#FFF8EC;--cream:#FFF4E0;--line:#EBD3B5;--blue:#2E3A87;--plum:#5B2A86;--teal:#0F7C7A;--lime:#C6E03A;--pink:#FF5C8A;
 --display:"Fraunces",Georgia,serif;--sans:"Work Sans",system-ui,sans-serif;--hand:"Caveat",cursive;--mono:"IBM Plex Mono",monospace}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
@@ -101,7 +101,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes ph{from{transform:translateX(0)}to{transform:translateX(150px)}}
 .tap{animation:tap 1.4s ease-in-out infinite;transform-box:fill-box}
 @keyframes tap{50%{transform:translate(6px,-2px)}}
-.tick{animation:spin 60s steps(60) infinite;transform-box:view-box;transform-origin:965px 150px}
+.tick{animation:spin 60s steps(60) infinite;transform-box:view-box;transform-origin:985px 150px}
 .glow{animation:glow 3s ease-in-out infinite}
 @keyframes glow{50%{opacity:.55}}
 .tvloop{animation:tvl 12s steps(1) infinite}
@@ -114,7 +114,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bubble.on{display:block;animation:pin .3s}
 .roomlist{position:absolute;right:14px;bottom:12px;z-index:5;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:72%}
 .roomlist a{font-size:12.5px;background:rgba(255,252,245,.92);border:1px solid var(--ink);border-radius:999px;padding:4px 10px;text-decoration:none;color:var(--ink)}
-@media(max-width:760px){#room{height:auto;min-height:100vh;padding-top:178px;background:#B9CCD6}#room svg.scene{position:relative;height:auto;aspect-ratio:16/9}.roomlist{position:relative;right:auto;bottom:auto;max-width:none;justify-content:flex-start;padding:16px 12px 30px}.roomlist a{font-size:14px;padding:8px 12px}.titlecard{left:10px;right:10px;top:62px;max-width:none;padding:10px 12px}.tag{font-size:30px}}
+@media(max-width:760px){#room{height:auto;min-height:100vh;padding-top:178px;background:#EBA23E}#room svg.scene{position:relative;height:auto;aspect-ratio:16/9}.roomlist{position:relative;right:auto;bottom:auto;max-width:none;justify-content:flex-start;padding:16px 12px 30px}.roomlist a{font-size:14px;padding:8px 12px}.titlecard{left:10px;right:10px;top:62px;max-width:none;padding:10px 12px}.tag{font-size:30px}}
 
 /* ---------- TV page ---------- */
 #tv{background:radial-gradient(ellipse at 50% 0%,#4A3A44,#211D24 70%);color:#F6EFE2}
@@ -332,6 +332,98 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes jump{50%{transform:translateY(-18px)}}
 .refs p{padding-left:22px;text-indent:-22px;margin:0 0 6px;font-size:14px;color:var(--ink2)}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* ---------- round 5: maximalist palette, depth ---------- */
+#room{background:#7A3F1E;perspective:1600px}
+#room svg.scene{transition:transform .35s ease-out;transform-style:preserve-3d;will-change:transform}
+.tagbg{fill:#FFF8EC;stroke:#2A1530;stroke-width:2.5}
+.obj:hover,.obj:focus-visible{filter:drop-shadow(0 0 14px #FFE45C) drop-shadow(0 0 4px #FF5C8A) brightness(1.08)}
+.mote{animation:mote 9s linear infinite}
+@keyframes mote{0%{transform:translate(0,0);opacity:0}20%{opacity:.8}100%{transform:translate(-40px,-120px);opacity:0}}
+.pony{animation:pony 2.4s ease-in-out infinite}
+@keyframes pony{50%{transform:rotate(6deg)}}
+.titlecard{background:#FFF8EC;border:3px solid var(--ink);box-shadow:6px 6px 0 #C2185B,12px 12px 0 var(--ink);transform:rotate(-1.2deg);border-radius:18px}
+.titlecard:before{content:"";position:absolute;top:-14px;left:40px;width:90px;height:26px;background:repeating-linear-gradient(45deg,#FF5C8A 0 8px,#FFC857 8px 16px);opacity:.9;transform:rotate(-4deg)}
+.titlecard h1{background:linear-gradient(transparent 62%,#FFE45C 62%);display:inline}
+.titlecard .hint{color:#C2185B}
+#door{background:radial-gradient(circle at 20% 20%,rgba(194,24,91,.55),transparent 50%),radial-gradient(circle at 80% 80%,rgba(46,58,135,.6),transparent 55%),rgba(42,21,48,.45)}
+#door .card{box-shadow:8px 8px 0 #C2185B,16px 16px 0 var(--ink);transform:rotate(-.8deg)}
+#door .row button{background:#FFC857}
+.back,.snd{box-shadow:3px 3px 0 #C2185B}
+.cardx{box-shadow:5px 5px 0 var(--terra),9px 9px 0 var(--ink)}
+.ptitle h2{display:inline;background:linear-gradient(transparent 60%,rgba(255,228,92,.85) 60%);padding:0 4px}
+.ptitle .mono{color:var(--ink);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.page:not(#room):not(#tv):not(#reels){background-image:radial-gradient(circle at 12% 18%,rgba(255,255,255,.22) 0 70px,transparent 71px),radial-gradient(circle at 88% 12%,rgba(42,21,48,.08) 0 110px,transparent 111px),radial-gradient(circle,rgba(42,21,48,.09) 1.6px,transparent 2px)!important;background-size:auto,auto,22px 22px!important}
+#question{background-color:#FFC857!important}
+#design{background-color:#FF9466!important}
+#analysis{background-color:#7FD8CB!important}
+#window{background-color:#FFB0A0!important}
+#mirror{background-color:#B9A5F0!important}
+#log{background-color:#C6E03A!important}
+#credits{background-color:#FF9EC4!important}
+#tv{background:radial-gradient(ellipse at 50% 0%,#7A2F8A,#2E1A4A 70%)}
+#reels{background:linear-gradient(150deg,#C2185B,#5B2A86 55%,#2E3A87)}
+.tvset{background:linear-gradient(#C2185B,#8A1046);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),inset 0 0 0 6px #5B0A2E}
+.docbar{background:#FFE7B0}
+.clip{background:#2E3A87}
+.desk{background-color:#5E2E14}
+.mapbox svg{border:3px solid var(--ink);border-radius:12px;box-shadow:6px 6px 0 var(--ink)}
+.cal{box-shadow:6px 6px 0 #2E3A87,12px 12px 0 var(--ink)}
+.calhd{background:#2E3A87}
+.calgrid .ev{background:#FFE45C}.calgrid .ev:hover{background:#FFC857}
+.answer{background:#2E3A87;box-shadow:6px 6px 0 #C2185B,12px 12px 0 #FFC857}
+.sticky{background:#FFE45C}.sticky:nth-child(2){background:#7FE0D4}.sticky:nth-child(3){background:#FF8FB1}
+.lims{background:#FFE45C}
+.mirror{border-color:#C9A14A;box-shadow:0 0 0 6px #FFC857,0 0 0 12px #C2185B,0 30px 50px -20px rgba(0,0,0,.5)}
+
+/* ---------- thank-you gift ---------- */
+.gift{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center;margin-top:30px;background:#FFF8EC;border:3px solid var(--ink);border-radius:18px;padding:20px 24px;box-shadow:6px 6px 0 #5B2A86,12px 12px 0 var(--ink);cursor:pointer}
+@media(max-width:700px){.gift{grid-template-columns:1fr}}
+.gift svg{width:200px;height:190px;overflow:visible}
+.gift .lid{transition:transform .7s cubic-bezier(.3,1.5,.5,1);transform-box:fill-box;transform-origin:center bottom}
+.gift.open .lid{transform:translate(-60px,-70px) rotate(-28deg)}
+.gift .diary{transition:transform .8s .2s cubic-bezier(.3,1.5,.5,1);transform:translateY(40px) scale(.6);opacity:0;transform-box:fill-box;transform-origin:center}
+.gift.open .diary{transform:translateY(-62px) rotate(-6deg);opacity:1}
+.gift .shut{animation:wob 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+.gift.open .shut{animation:none}
+@keyframes wob{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-4deg)}90%{transform:rotate(4deg)}95%{transform:rotate(-2deg)}}
+.gift .gtxt .later{display:none}.gift.open .gtxt .later{display:block;animation:pin .5s}
+.gift.open .gtxt .before{display:none}
+.confetti{position:fixed;width:10px;height:14px;z-index:90;pointer-events:none;border-radius:2px}
+
+/* ---------- pinboard, round 5 ---------- */
+#board{background-color:#E6457A!important}
+#board .ptitle h2{color:var(--ink)}
+.cork{background-color:#C98A4E;border:none;border-radius:6px;padding:46px 34px 54px;box-shadow:0 0 0 16px #5E2E14,0 0 0 22px #3B1A0A,0 40px 60px -20px rgba(0,0,0,.6),inset 0 0 60px rgba(60,25,5,.45);margin:22px}
+.cork:before,.cork:after{content:"";position:absolute;pointer-events:none}
+.cork:before{inset:0;background:radial-gradient(rgba(70,30,5,.25) 1px,transparent 1.6px) 0 0/7px 7px,radial-gradient(rgba(255,230,190,.25) 1px,transparent 1.6px) 3px 4px/9px 9px}
+.cork:after{width:150px;height:110px;right:24px;bottom:-30px;background:#FFF8EC;border:8px solid #FFF8EC;border-bottom-width:30px;box-shadow:2px 10px 14px -4px rgba(0,0,0,.45);transform:rotate(7deg);background-image:linear-gradient(160deg,#FFC857,#C2185B 60%,#5B2A86)}
+.boardhd{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.filters .tab{background:#FFF8EC;box-shadow:3px 3px 0 var(--ink)}
+.filters .tab.on{background:#FFE45C;color:var(--ink)}
+.count{font-family:var(--hand);font-size:30px;color:#FFF8EC;transform:rotate(-3deg)}
+.pairs{gap:54px 40px;position:relative}
+.pair{grid-template-columns:1fr 1fr;gap:26px;padding-top:6px}
+.pair .note{--c:#FFE45C;background:linear-gradient(170deg,rgba(255,255,255,.35),transparent 40%),var(--c);padding:22px 16px 28px;font-size:15px;line-height:1.38;min-height:150px;border-radius:2px 2px 26px 2px;box-shadow:0 1px 0 rgba(0,0,0,.08),3px 14px 18px -10px rgba(40,10,0,.6);transform:rotate(var(--r,-2deg));transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .35s}
+.pair .note:after{content:"";position:absolute;right:0;bottom:0;width:26px;height:26px;background:linear-gradient(135deg,rgba(0,0,0,.18),rgba(255,255,255,.55) 50%,transparent 51%);border-radius:0 0 26px 0}
+.pair .note+.note{--c:#FF8FB1}
+.pair .note:before{display:none}
+.pair .tape{position:absolute;top:-12px;left:50%;width:78px;height:24px;transform:translateX(-50%) rotate(var(--tr,-5deg));background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 6px,rgba(255,255,255,.25) 6px 12px),var(--tc,#7FE0D4);opacity:.88;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.pair .pinh{position:absolute;top:-9px;left:50%;width:20px;height:20px;border-radius:50%;transform:translateX(-50%);background:radial-gradient(circle at 35% 30%,#fff 0 2px,var(--pc,#E0302E) 3px);box-shadow:2px 4px 3px rgba(0,0,0,.4);z-index:3}
+.pair:hover .note,.pair:focus-visible .note{transform:rotate(calc(var(--r,-2deg) * -1)) translateY(-6px) scale(1.03);box-shadow:3px 22px 24px -10px rgba(40,10,0,.6)}
+.note .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:rgba(42,21,48,.7);margin-bottom:6px}
+.note .w{font-family:var(--hand);font-size:24px;line-height:1;display:block;margin-bottom:6px;color:var(--ink)}
+.pair svg.yarn{position:absolute;left:18%;right:18%;top:-4px;width:64%;height:60px;overflow:visible;z-index:4;pointer-events:none}
+.pair svg.yarn path{stroke:#D7191C;stroke-width:3;fill:none;stroke-dasharray:400;stroke-dashoffset:400;animation:yarn 1s .3s forwards;filter:drop-shadow(0 2px 1px rgba(0,0,0,.35))}
+@keyframes yarn{to{stroke-dashoffset:0}}
+.pair .reading{grid-column:1/-1;display:none;justify-self:center;background:#FFF8EC;color:var(--ink);border:2px solid var(--ink);border-radius:6px 26px 26px 6px;padding:8px 22px 8px 34px;font-size:24px;position:relative;transform-origin:50% -30px;transform:rotate(0) scaleY(0);opacity:0;transition:transform .55s cubic-bezier(.3,1.6,.5,1),opacity .3s;margin-top:-8px;box-shadow:4px 4px 0 #2E3A87}
+.pair .reading:before{content:"";position:absolute;left:12px;top:50%;width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);transform:translateY(-50%);background:#E6457A}
+.pair.open .reading{display:block;transform:rotate(-2deg) scaleY(1);opacity:1;animation:swing 1.6s .4s ease-in-out}
+@keyframes swing{0%{transform:rotate(-2deg)}30%{transform:rotate(3deg)}60%{transform:rotate(-1.5deg)}100%{transform:rotate(-2deg)}}
+.pair .hintr{grid-column:1/-1;justify-self:center;font-family:var(--hand);font-size:21px;color:#FFF8EC;background:rgba(42,21,48,.55);padding:0 12px;border-radius:999px;margin-top:-12px;align-self:start}
+.ptitle p{color:var(--ink)!important}
+.pair.open .hintr{display:none}
+.boarddeco{position:absolute;pointer-events:none;z-index:1}
 </style>
 </head>
 <body>
@@ -360,212 +452,202 @@ button{font:inherit;color:inherit;cursor:pointer}
  <div class="bubble" id="bubble"></div>
  <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="An animated hostel room. Each object opens a part of the study.">
   <defs>
-   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FA7C6"/><stop offset=".6" stop-color="#F0C9A0"/><stop offset="1" stop-color="#E9A27B"/></linearGradient>
-   <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCD38A"/><stop offset="1" stop-color="#C25B3F"/></linearGradient>
-   <radialGradient id="lampg" cx=".5" cy=".1" r=".9"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".6"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient>
-   <radialGradient id="ring" cx=".5" cy=".5" r=".5"><stop offset=".6" stop-color="#FFF6DA" stop-opacity="0"/><stop offset=".8" stop-color="#FFF6DA" stop-opacity=".9"/><stop offset="1" stop-color="#FFF6DA" stop-opacity="0"/></radialGradient>
-   <pattern id="cork" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#C9955F"/><circle cx="3" cy="3" r="1" fill="#B07F4C"/><circle cx="8" cy="7" r="1" fill="#D9A974"/></pattern>
-   <filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#3B2A1E" flood-opacity=".32"/></filter>
-   <filter id="blur6"><feGaussianBlur stdDeviation="5"/></filter>
-   <linearGradient id="wallg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A9BFCB"/><stop offset=".7" stop-color="#C3D5DE"/><stop offset="1" stop-color="#D3E1E8"/></linearGradient>
-   <linearGradient id="floorg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B98B5E"/><stop offset="1" stop-color="#D4A676"/></linearGradient>
-   <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9C2" stop-opacity=".38"/><stop offset="1" stop-color="#FFE9C2" stop-opacity="0"/></linearGradient>
-   <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1B1410" stop-opacity=".38"/></radialGradient>
-   <pattern id="wallp" width="38" height="38" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.2" fill="#fff" opacity=".18"/><circle cx="23" cy="23" r="1.2" fill="#fff" opacity=".12"/></pattern>
-   <clipPath id="winclip"><rect x="1106" y="86" width="368" height="328"/></clipPath>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E3A8C"/><stop offset=".45" stop-color="#C2185B"/><stop offset=".8" stop-color="#F28C38"/><stop offset="1" stop-color="#FFC857"/></linearGradient>
+   <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC857"/><stop offset=".5" stop-color="#F0566F"/><stop offset="1" stop-color="#5B2A86"/></linearGradient>
+   <linearGradient id="wallg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D9822B"/><stop offset=".55" stop-color="#EBA23E"/><stop offset="1" stop-color="#F6BE5C"/></linearGradient>
+   <linearGradient id="sidel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E4A1C"/><stop offset="1" stop-color="#B8651F"/></linearGradient>
+   <linearGradient id="sider" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#A65A1F"/><stop offset="1" stop-color="#D08A33"/></linearGradient>
+   <linearGradient id="floorg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A3F1E"/><stop offset="1" stop-color="#A85A2C"/></linearGradient>
+   <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A0" stop-opacity=".5"/><stop offset="1" stop-color="#FFD9A0" stop-opacity="0"/></linearGradient>
+   <radialGradient id="lampg" cx=".5" cy=".1" r=".9"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".75"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient>
+   <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#2A0F12" stop-opacity=".45"/></radialGradient>
+   <pattern id="wallp" width="80" height="96" patternUnits="userSpaceOnUse"><path d="M40 0 Q66 24 40 48 Q14 72 40 96 M40 0 Q14 24 40 48 Q66 72 40 96" stroke="#B5530F" stroke-width="3" fill="none" opacity=".45"/><path d="M0 0 Q26 24 0 48 Q-26 72 0 96 M80 0 Q54 24 80 48 Q106 72 80 96" stroke="#B5530F" stroke-width="3" fill="none" opacity=".45"/><g transform="translate(40 48)"><circle r="7" fill="#C2185B" opacity=".55"/><circle r="3" fill="#FFE45C" opacity=".8"/></g><g transform="translate(0 0)" fill="#2E3A87" opacity=".35"><circle r="5"/></g><g transform="translate(80 0)" fill="#2E3A87" opacity=".35"><circle r="5"/></g><g transform="translate(0 96)" fill="#2E3A87" opacity=".35"><circle r="5"/></g><g transform="translate(80 96)" fill="#2E3A87" opacity=".35"><circle r="5"/></g></pattern>
+   <pattern id="rugp" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#2E3A87"/><path d="M30 6 L54 30 L30 54 L6 30Z" fill="#C2185B"/><path d="M30 18 L42 30 L30 42 L18 30Z" fill="#F2A33A"/><circle cx="30" cy="30" r="4" fill="#FFF4E0"/><circle cx="0" cy="0" r="5" fill="#0F7C7A"/><circle cx="60" cy="60" r="5" fill="#0F7C7A"/><circle cx="60" cy="0" r="5" fill="#0F7C7A"/><circle cx="0" cy="60" r="5" fill="#0F7C7A"/></pattern>
+   <pattern id="quilt" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#C2185B"/><path d="M0 20 Q10 10 20 20 T40 20" stroke="#F2A33A" stroke-width="4" fill="none"/><circle cx="10" cy="32" r="3" fill="#FFF4E0"/><circle cx="30" cy="8" r="3" fill="#FFF4E0"/></pattern>
+   <pattern id="plaid" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#B0283B"/><rect width="16" height="5" y="5" fill="#7A1A2A" opacity=".7"/><rect width="5" height="16" x="5" fill="#7A1A2A" opacity=".7"/><rect width="16" height="1" y="13" fill="#F2A33A" opacity=".8"/></pattern>
+   <pattern id="cork" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#C98A4E"/><circle cx="3" cy="3" r="1" fill="#A86E37"/><circle cx="8" cy="7" r="1" fill="#DDA466"/></pattern>
+   <filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#2A0F12" flood-opacity=".38"/></filter>
+   <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
+   <filter id="glowf"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+   <clipPath id="winclip"><rect x="1126" y="96" width="308" height="308"/></clipPath>
    <clipPath id="tvclip"><rect x="548" y="392" width="244" height="138" rx="6"/></clipPath>
    <clipPath id="lapclip"><rect x="1150" y="480" width="170" height="98"/></clipPath>
   </defs>
-  <!-- wall, floor -->
-  <rect width="1600" height="900" fill="url(#wallg)"/><rect width="1600" height="640" fill="url(#wallp)"/>
-  <rect width="1600" height="40" fill="#97AFBC"/>
-  <rect y="640" width="1600" height="260" fill="url(#floorg)"/>
-  <g stroke="#A8784D" stroke-width="2" opacity=".7"><line x1="800" y1="644" x2="-600" y2="900"/><line x1="800" y1="644" x2="-100" y2="900"/><line x1="800" y1="644" x2="350" y2="900"/><line x1="800" y1="644" x2="800" y2="900"/><line x1="800" y1="644" x2="1250" y2="900"/><line x1="800" y1="644" x2="1700" y2="900"/><line x1="800" y1="644" x2="2200" y2="900"/></g>
-  <g stroke="#A8784D" stroke-width="1.5" opacity=".5"><line x1="0" y1="680" x2="1600" y2="680"/><line x1="0" y1="740" x2="1600" y2="740"/><line x1="0" y1="820" x2="1600" y2="820"/></g>
-  <polygon points="1106,414 1474,414 1600,900 1000,900" fill="url(#beam)" class="glow"/>
-  <rect y="632" width="1600" height="12" fill="#8B5E3C"/>
+
+  <!-- room box: back wall, side walls, ceiling, floor -->
+  <rect width="1600" height="900" fill="url(#wallg)"/>
+  <rect x="120" y="30" width="1360" height="610" fill="url(#wallp)"/>
+  <polygon points="0,0 120,30 120,640 0,760" fill="url(#sidel)"/>
+  <polygon points="1600,0 1480,30 1480,640 1600,760" fill="url(#sider)"/>
+  <polygon points="0,0 1600,0 1480,30 120,30" fill="#7A3F1E"/>
+  <polygon points="0,760 120,640 1480,640 1600,760 1600,900 0,900" fill="url(#floorg)"/>
+  <g stroke="#5E2E14" stroke-width="2" opacity=".55"><line x1="800" y1="640" x2="-500" y2="900"/><line x1="800" y1="640" x2="0" y2="900"/><line x1="800" y1="640" x2="420" y2="900"/><line x1="800" y1="640" x2="800" y2="900"/><line x1="800" y1="640" x2="1180" y2="900"/><line x1="800" y1="640" x2="1600" y2="900"/><line x1="800" y1="640" x2="2100" y2="900"/></g>
+  <rect x="120" y="632" width="1360" height="10" fill="#5E2E14"/>
+  <!-- left-wall poster in perspective -->
+  <polygon points="22,150 96,170 96,330 22,330" fill="#2E3A87"/><polygon points="30,168 88,182 88,318 30,320" fill="#FFF4E0" opacity=".12"/>
+  <text x="60" y="260" text-anchor="middle" font-family="Caveat" font-size="26" fill="#FFC857" transform="rotate(-90 60 260)">dil se, dilli</text>
+  <!-- rug -->
+  <polygon points="430,690 1170,690 1330,880 270,880" fill="url(#rugp)" opacity=".95"/>
+  <polygon points="430,690 1170,690 1330,880 270,880" fill="none" stroke="#F2A33A" stroke-width="8" stroke-dasharray="2 10"/>
+
   <!-- fairy lights -->
-  <path d="M0 52 Q200 92 400 56 T800 58 T1200 56 T1600 60" stroke="#5A4A44" stroke-width="2" fill="none"/>
-  <g id="lights"></g>
+  <path d="M120 44 Q320 92 520 54 T920 56 T1320 54 T1480 60" stroke="#4A2A1A" stroke-width="2" fill="none"/>
+  <g id="lights" filter="url(#glowf)"></g>
   <!-- ceiling fan -->
-  <rect x="796" y="0" width="8" height="46" fill="#5A4A44"/>
-  <g transform="translate(800 56) scale(1 .22)"><g class="spin"><rect x="-150" y="-12" width="300" height="24" rx="12" fill="#E9E2D6" stroke="#5A4A44" stroke-width="3"/><rect x="-12" y="-150" width="24" height="300" rx="12" fill="#E9E2D6" stroke="#5A4A44" stroke-width="3"/></g></g>
-  <ellipse cx="800" cy="56" rx="22" ry="12" fill="#5A4A44"/>
+  <rect x="796" y="0" width="8" height="46" fill="#3B2A22"/>
+  <g transform="translate(800 56) scale(1 .22)"><g class="spin"><rect x="-150" y="-12" width="300" height="24" rx="12" fill="#FFF4E0" stroke="#3B2A22" stroke-width="3"/><rect x="-12" y="-150" width="24" height="300" rx="12" fill="#FFF4E0" stroke="#3B2A22" stroke-width="3"/></g></g>
+  <ellipse cx="800" cy="56" rx="22" ry="12" fill="#3B2A22"/>
+  <!-- hanging plant -->
+  <g class="sway" transform="translate(1040 0)"><line x1="0" y1="0" x2="0" y2="110" stroke="#3B2A22" stroke-width="2"/><path d="M-26 110 h52 l-8 34 h-36z" fill="#C2185B"/><g fill="#1E8A5A"><path d="M-6 112 q-30 20 -26 60 q10 -30 26 -60z"/><path d="M6 112 q34 18 30 64 q-12 -34 -30 -64z"/><path d="M0 112 q-4 40 6 74 q4 -40 -6 -74z"/></g></g>
 
-  <!-- window -->
+  <!-- window: discussion -->
   <g class="obj" data-go="window" tabindex="0" role="link" aria-label="Window: Discussion">
-   <rect x="1090" y="70" width="400" height="360" fill="#F2EDE4"/>
+   <rect x="1110" y="80" width="340" height="340" fill="#FFF4E0"/>
    <g clip-path="url(#winclip)">
-    <rect x="1106" y="86" width="368" height="328" fill="url(#sky)"/>
-    <circle cx="1400" cy="168" r="34" fill="#FFF1C6" class="glow"/>
-    <g class="drift" transform="translate(1120 0)"><ellipse cx="0" cy="130" rx="50" ry="16" fill="#fff" opacity=".85"/><ellipse cx="30" cy="120" rx="30" ry="14" fill="#fff" opacity=".85"/></g>
-    <g class="drift2" transform="translate(1180 0)"><ellipse cx="0" cy="190" rx="40" ry="12" fill="#fff" opacity=".7"/></g>
-    <g class="bird" transform="translate(1110 150)"><path class="flap" d="M0 0 q8 -8 16 0 q8 -8 16 0" stroke="#3B3843" stroke-width="2.5" fill="none"/></g>
-    <g class="bird" style="animation-delay:-6s" transform="translate(1110 180)"><path class="flap" d="M0 0 q6 -6 12 0 q6 -6 12 0" stroke="#3B3843" stroke-width="2" fill="none"/></g>
-    <rect x="1106" y="300" width="368" height="114" fill="#B6604A" opacity=".55"/>
-    <rect x="1190" y="250" width="18" height="110" fill="#8F3A26"/><rect x="1370" y="250" width="18" height="110" fill="#8F3A26"/><rect x="1180" y="232" width="218" height="26" fill="#7A2F1F"/>
-    <text x="1289" y="251" text-anchor="middle" font-family="Work Sans" font-size="15" font-weight="600" fill="#F7E2B5" letter-spacing="3">IIT DELHI</text>
-    <rect x="1106" y="360" width="368" height="54" fill="#D7C39E"/>
+    <rect x="1126" y="96" width="308" height="308" fill="url(#sky)"/>
+    <circle cx="1370" cy="250" r="34" fill="#FFE7A8" class="glow"/>
+    <g fill="#FFF4E0" class="twinkle"><circle cx="1160" cy="130" r="1.6"/><circle cx="1250" cy="112" r="1.4"/><circle cx="1330" cy="140" r="1.6"/><circle cx="1400" cy="118" r="1.2"/></g>
+    <g class="drift" transform="translate(1140 0)"><ellipse cx="0" cy="190" rx="50" ry="12" fill="#FFB4A2" opacity=".75"/></g>
+    <g class="bird" transform="translate(1130 210)"><path class="flap" d="M0 0 q8 -8 16 0 q8 -8 16 0" stroke="#2A1530" stroke-width="2.5" fill="none"/></g>
+    <rect x="1126" y="320" width="308" height="84" fill="#7A2F3A" opacity=".55"/>
+    <rect x="1190" y="262" width="16" height="100" fill="#5E2316"/><rect x="1354" y="262" width="16" height="100" fill="#5E2316"/><rect x="1180" y="246" width="200" height="24" fill="#4A1A10"/>
+    <text x="1280" y="264" text-anchor="middle" font-family="Work Sans" font-size="14" font-weight="600" fill="#FFC857" letter-spacing="3">IIT DELHI</text>
+    <rect x="1126" y="362" width="308" height="42" fill="#3E2A3A"/>
+    <g fill="#FFC857" class="twinkle"><rect x="1140" y="330" width="6" height="8"/><rect x="1410" y="336" width="6" height="8"/></g>
    </g>
-   <rect x="1076" y="424" width="428" height="18" rx="4" fill="#E4DCCD"/>
+   <line x1="1280" y1="96" x2="1280" y2="240" stroke="#FFF4E0" stroke-width="8"/>
+   <rect x="1096" y="414" width="368" height="18" rx="4" fill="#F2E3C8"/>
+   <g transform="translate(1410 386)"><path d="M-14 28 h28 l-4 -22 h-20z" fill="#0F7C7A"/><path d="M0 6 q-16 -18 -6 -36 q4 18 6 36z M0 6 q14 -22 22 -28 q-6 20 -22 28z M0 6 q2 -26 -2 -40 q10 14 2 40z" fill="#1E8A5A"/></g>
   </g>
-  <path class="sway" d="M1070 60 h70 v372 q-40 -10 -70 0z" fill="#C25B3F" opacity=".92"/>
-  <path class="sway sway2" d="M1440 60 h70 v372 q-30 -10 -70 0z" fill="#C25B3F" opacity=".92"/>
-  <rect x="1060" y="52" width="460" height="10" rx="5" fill="#5A4A44"/>
-  <g class="tagg" pointer-events="none"><rect class="tagbg" x="1228" y="372" width="124" height="34" rx="17"/><text class="tag" x="1290" y="395" text-anchor="middle">Discussion</text></g>
+  <path class="sway" d="M1086 66 h66 v360 q-36 -10 -66 0z" fill="#0F7C7A"/><path class="sway" d="M1086 66 h66 v360 q-36 -10 -66 0z" fill="url(#rugp)" opacity=".25"/>
+  <path class="sway sway2" d="M1408 66 h66 v360 q-30 -10 -66 0z" fill="#0F7C7A"/><path class="sway sway2" d="M1408 66 h66 v360 q-30 -10 -66 0z" fill="url(#rugp)" opacity=".25"/>
+  <rect x="1076" y="58" width="410" height="10" rx="5" fill="#3B2A22"/>
+  <polygon points="1126,404 1434,404 1520,900 980,900" fill="url(#beam)" class="glow"/>
+  <g id="motes"></g>
+  <g class="tagg" pointer-events="none"><rect class="tagbg" x="1218" y="372" width="124" height="34" rx="17"/><text class="tag" x="1280" y="395" text-anchor="middle">Discussion</text></g>
 
-  <!-- map poster -->
-  <g class="obj" data-go="design" tabindex="0" role="link" aria-label="Campus map: Design" transform="translate(0 140)">
-   <rect x="90" y="110" width="230" height="250" fill="#FFFCF5" stroke="#23222A" stroke-width="3"/>
-   <rect x="106" y="126" width="198" height="190" fill="#E6DCC3"/>
-   <path d="M120 250 Q170 200 210 230 T300 190" stroke="#B9CCD6" stroke-width="12" fill="none"/>
-   <rect x="130" y="150" width="50" height="34" fill="#C25B3F" opacity=".8"/><rect x="200" y="140" width="70" height="40" fill="#C25B3F" opacity=".8"/><rect x="150" y="270" width="60" height="30" fill="#C25B3F" opacity=".8"/>
-   <ellipse cx="240" cy="270" rx="44" ry="24" fill="#9DB08C"/>
-   <g class="bob"><path d="M240 236 c-12 0 -20 9 -20 19 c0 14 20 30 20 30 s20 -16 20 -30 c0 -10 -8 -19 -20 -19z" fill="#E2A93B" stroke="#23222A" stroke-width="2"/><circle cx="240" cy="255" r="6" fill="#23222A"/></g>
-   <text x="205" y="342" text-anchor="middle" font-family="Caveat" font-size="24" fill="#23222A">campus map</text>
+  <!-- map poster: design -->
+  <g class="obj" data-go="design" tabindex="0" role="link" aria-label="Campus map: Design">
+   <rect x="150" y="240" width="210" height="230" fill="#FFF4E0" stroke="#2A1530" stroke-width="3"/>
+   <rect x="164" y="254" width="182" height="172" fill="#F6E3C0"/>
+   <path d="M170 370 Q220 320 260 350 T340 310" stroke="#2E3A87" stroke-width="10" fill="none" opacity=".5"/>
+   <rect x="180" y="270" width="48" height="30" fill="#B0283B"/><rect x="244" y="264" width="64" height="36" fill="#C2185B"/><rect x="196" y="388" width="56" height="26" fill="#5B2A86"/>
+   <rect x="262" y="330" width="44" height="22" rx="10" fill="#0F7C7A"/>
+   <g class="bob"><path d="M284 300 c-11 0 -18 8 -18 17 c0 13 18 27 18 27 s18 -14 18 -27 c0 -9 -7 -17 -18 -17z" fill="#FFC857" stroke="#2A1530" stroke-width="2"/><circle cx="284" cy="317" r="5" fill="#2A1530"/></g>
+   <text x="255" y="454" text-anchor="middle" font-family="Caveat" font-size="24" fill="#2A1530">campus map</text>
   </g>
-  <g class="tagg" pointer-events="none"><rect class="tagbg" x="150" y="507" width="110" height="34" rx="17"/><text class="tag" x="205" y="530" text-anchor="middle">Design</text></g>
+  <g class="tagg" pointer-events="none"><rect class="tagbg" x="200" y="482" width="110" height="34" rx="17"/><text class="tag" x="255" y="505" text-anchor="middle">Design</text></g>
 
   <!-- mirror -->
-  <g class="obj" data-go="mirror" tabindex="0" role="link" aria-label="Mirror: Reflexivity" transform="translate(0 100)">
-   <ellipse cx="400" cy="250" rx="58" ry="92" fill="#C8A46A"/>
-   <ellipse cx="400" cy="250" rx="46" ry="80" fill="#DCE7EC"/>
-   <path d="M378 200 q10 -20 26 -26" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" class="glow"/>
+  <g class="obj" data-go="mirror" tabindex="0" role="link" aria-label="Mirror: Reflexivity">
+   <ellipse cx="440" cy="320" rx="60" ry="94" fill="#C9A14A"/>
+   <g fill="#FFC857"><circle cx="440" cy="222" r="8"/><circle cx="440" cy="418" r="8"/><circle cx="378" cy="320" r="7"/><circle cx="502" cy="320" r="7"/></g>
+   <ellipse cx="440" cy="320" rx="47" ry="81" fill="#CFE3EA"/>
+   <path d="M416 270 q10 -20 26 -26" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" class="glow"/>
   </g>
-  <g class="tagg" pointer-events="none"><rect class="tagbg" x="336" y="448" width="128" height="34" rx="17"/><text class="tag" x="400" y="471" text-anchor="middle">Reflexivity</text></g>
+  <g class="tagg" pointer-events="none"><rect class="tagbg" x="376" y="430" width="128" height="34" rx="17"/><text class="tag" x="440" y="453" text-anchor="middle">Reflexivity</text></g>
 
   <!-- pinboard -->
   <g class="obj" data-go="board" tabindex="0" role="link" aria-label="Pinboard: Contradictions">
-   <rect x="500" y="90" width="340" height="230" fill="#7A4F30"/>
-   <rect x="512" y="102" width="316" height="206" fill="url(#cork)"/>
-   <rect x="530" y="122" width="70" height="60" fill="#FFF6B8" transform="rotate(-4 565 152)"/><rect x="640" y="118" width="70" height="60" fill="#FFD9C9" transform="rotate(3 675 148)"/>
-   <rect x="740" y="130" width="70" height="60" fill="#FFF6B8" transform="rotate(-2 775 160)"/><rect x="560" y="222" width="70" height="60" fill="#D9ECFF" transform="rotate(4 595 252)"/>
-   <rect x="690" y="226" width="70" height="60" fill="#FFF6B8" transform="rotate(-3 725 256)"/>
-   <path d="M565 130 L675 126 L775 138 M595 230 L725 234 L675 126" stroke="#B3261E" stroke-width="2.5" fill="none"/>
-   <g fill="#C25B3F"><circle cx="565" cy="128" r="5"/><circle cx="675" cy="124" r="5"/><circle cx="775" cy="136" r="5"/><circle cx="595" cy="228" r="5"/><circle cx="725" cy="232" r="5"/></g>
+   <rect x="540" y="84" width="320" height="230" rx="6" fill="#5E2E14"/>
+   <rect x="552" y="96" width="296" height="206" fill="url(#cork)"/>
+   <rect x="566" y="112" width="66" height="58" fill="#FFE45C" transform="rotate(-5 599 141)"/><rect x="664" y="108" width="66" height="58" fill="#FF8FB1" transform="rotate(4 697 137)"/>
+   <rect x="760" y="120" width="66" height="58" fill="#7FE0D4" transform="rotate(-3 793 149)"/><rect x="590" y="214" width="70" height="70" fill="#FFF4E0" transform="rotate(5 625 249)"/><rect x="598" y="222" width="54" height="44" fill="#5B2A86" transform="rotate(5 625 249)"/>
+   <rect x="716" y="220" width="66" height="58" fill="#FFB347" transform="rotate(-4 749 249)"/>
+   <rect x="640" y="104" width="40" height="10" fill="#7FE0D4" opacity=".8" transform="rotate(-8 660 109)"/>
+   <path d="M599 120 Q650 150 697 116 Q745 150 793 128 M625 222 Q690 260 749 228 Q720 170 697 116" stroke="#E0302E" stroke-width="2.5" fill="none"/>
+   <g fill="#2E3A87"><circle cx="599" cy="118" r="5"/><circle cx="697" cy="114" r="5" fill="#C2185B"/><circle cx="793" cy="126" r="5"/><circle cx="625" cy="220" r="5" fill="#F2A33A"/><circle cx="749" cy="226" r="5" fill="#0F7C7A"/></g>
   </g>
-  <g class="tagg" pointer-events="none"><rect class="tagbg" x="596" y="330" width="148" height="34" rx="17"/><text class="tag" x="670" y="353" text-anchor="middle">Contradictions</text></g>
+  <g class="tagg" pointer-events="none"><rect class="tagbg" x="626" y="324" width="148" height="34" rx="17"/><text class="tag" x="700" y="347" text-anchor="middle">Contradictions</text></g>
 
-  <!-- TV on a bracket, playing vlogs -->
+  <!-- TV: watch the study -->
   <g class="obj" data-go="tv" tabindex="0" role="link" aria-label="TV: Watch the study">
-   <rect x="660" y="540" width="20" height="30" fill="#5A4A44"/>
-   <rect x="536" y="380" width="268" height="162" rx="12" fill="#23222A"/>
+   <rect x="660" y="540" width="20" height="30" fill="#3B2A22"/>
+   <rect x="536" y="380" width="268" height="162" rx="12" fill="#1A1220"/>
    <g clip-path="url(#tvclip)" id="tvscreen">
-    <g class="tvs" data-k="0"><rect x="548" y="392" width="244" height="138" fill="#E2A93B"/><rect x="548" y="470" width="244" height="60" fill="#C25B3F"/><rect x="600" y="440" width="12" height="60" fill="#7A2F1F"/><rect x="726" y="440" width="12" height="60" fill="#7A2F1F"/><rect x="592" y="428" width="154" height="16" fill="#5E2316"/><text x="562" y="410" font-family="IBM Plex Mono" font-size="11" fill="#23222A">day in my life</text></g>
-    <g class="tvs" data-k="1" style="display:none"><rect x="548" y="392" width="244" height="138" fill="#2F5F8A"/><circle cx="670" cy="470" r="22" fill="#FFF1C6"/><path d="M640 470 q30 -40 60 0" stroke="#fff" stroke-width="3" fill="none"/><ellipse cx="670" cy="500" rx="60" ry="10" fill="#E2A93B"/><text x="562" y="410" font-family="IBM Plex Mono" font-size="11" fill="#fff">fest food</text></g>
-    <g class="tvs" data-k="2" style="display:none"><rect x="548" y="392" width="244" height="138" fill="#7A5C9E"/><rect x="590" y="430" width="160" height="70" rx="6" fill="#FFFCF5"/><rect x="600" y="442" width="90" height="8" fill="#23222A"/><rect x="600" y="458" width="130" height="6" fill="#8A8580"/><rect x="600" y="472" width="110" height="6" fill="#8A8580"/><text x="562" y="410" font-family="IBM Plex Mono" font-size="11" fill="#fff">placement week</text></g>
-    <rect x="548" y="522" width="244" height="8" fill="rgba(0,0,0,.4)"/><rect x="548" y="522" width="0" height="8" fill="#FFE08A" id="tvbar"/>
-    <g class="blink"><circle cx="776" cy="406" r="5" fill="#E0442E"/></g>
+    <g class="tvs" data-k="0"><rect x="548" y="392" width="244" height="138" fill="#F2A33A"/><rect x="548" y="470" width="244" height="60" fill="#B0283B"/><rect x="600" y="440" width="12" height="60" fill="#5E2316"/><rect x="726" y="440" width="12" height="60" fill="#5E2316"/><rect x="592" y="428" width="154" height="16" fill="#4A1A10"/><text x="562" y="410" font-family="IBM Plex Mono" font-size="11" fill="#2A1530">day in my life</text></g>
+    <g class="tvs" data-k="1" style="display:none"><rect x="548" y="392" width="244" height="138" fill="#2E3A87"/><circle cx="670" cy="470" r="22" fill="#FFC857"/><ellipse cx="670" cy="500" rx="60" ry="10" fill="#C2185B"/><text x="562" y="410" font-family="IBM Plex Mono" font-size="11" fill="#fff">fest food</text></g>
+    <g class="tvs" data-k="2" style="display:none"><rect x="548" y="392" width="244" height="138" fill="#5B2A86"/><rect x="590" y="430" width="160" height="70" rx="6" fill="#FFF4E0"/><rect x="600" y="442" width="90" height="8" fill="#2A1530"/><rect x="600" y="458" width="130" height="6" fill="#8A8580"/><rect x="600" y="472" width="110" height="6" fill="#8A8580"/><text x="562" y="410" font-family="IBM Plex Mono" font-size="11" fill="#fff">placement week</text></g>
+    <rect x="548" y="522" width="244" height="8" fill="rgba(0,0,0,.4)"/><rect x="548" y="522" width="0" height="8" fill="#FFE45C" id="tvbar"/>
+    <g class="blink"><circle cx="776" cy="406" r="5" fill="#FF3B3B"/></g>
    </g>
-   <rect x="536" y="380" width="268" height="162" rx="12" fill="none" stroke="#3B3843" stroke-width="4"/>
+   <rect x="536" y="380" width="268" height="162" rx="12" fill="none" stroke="#3B2A22" stroke-width="4"/>
   </g>
   <g class="tagg" pointer-events="none"><rect class="tagbg" x="584" y="580" width="172" height="34" rx="17"/><text class="tag" x="670" y="603" text-anchor="middle">Watch the study</text></g>
 
   <!-- door, clock, calendar -->
   <g class="obj" data-go="credits" tabindex="0" role="link" aria-label="Door: Credits">
-   <rect x="880" y="220" width="170" height="420" fill="#8B5E3C"/>
-   <rect x="896" y="236" width="138" height="404" fill="#9C6B45"/>
-   <circle cx="1020" cy="470" r="8" fill="#E2A93B"/>
+   <rect x="900" y="220" width="170" height="420" fill="#2E3A87"/>
+   <rect x="916" y="236" width="138" height="190" fill="#3B4FA0"/><rect x="916" y="440" width="138" height="200" fill="#3B4FA0"/>
+   <circle cx="1040" cy="460" r="8" fill="#FFC857"/>
   </g>
-  <g class="tagg" pointer-events="none"><rect class="tagbg" x="912" y="560" width="106" height="34" rx="17"/><text class="tag" x="965" y="583" text-anchor="middle">Credits</text></g>
-  <circle cx="965" cy="150" r="34" fill="#FFFCF5" stroke="#23222A" stroke-width="4"/>
-  <g stroke="#23222A" stroke-width="3" stroke-linecap="round"><line x1="965" y1="150" x2="965" y2="128"/><line x1="965" y1="150" x2="980" y2="156"/></g>
-  <line class="tick" x1="965" y1="150" x2="965" y2="122" stroke="#C25B3F" stroke-width="1.5"/>
+  <g class="tagg" pointer-events="none"><rect class="tagbg" x="932" y="560" width="106" height="34" rx="17"/><text class="tag" x="985" y="583" text-anchor="middle">Credits</text></g>
+  <circle cx="985" cy="150" r="34" fill="#FFF4E0" stroke="#B0283B" stroke-width="5"/>
+  <g stroke="#2A1530" stroke-width="3" stroke-linecap="round"><line x1="985" y1="150" x2="985" y2="128"/><line x1="985" y1="150" x2="1000" y2="156"/></g>
+  <line class="tick" x1="985" y1="150" x2="985" y2="122" stroke="#C2185B" stroke-width="1.5"/>
   <g class="obj" data-go="log" tabindex="0" role="link" aria-label="Calendar: Process">
-   <rect x="910" y="266" width="110" height="130" fill="#FFFCF5" stroke="#23222A" stroke-width="2"/>
-   <rect x="910" y="266" width="110" height="28" fill="#C25B3F"/>
-   <text x="965" y="286" text-anchor="middle" font-family="Work Sans" font-size="14" font-weight="600" fill="#fff">NOV</text>
+   <rect x="930" y="266" width="110" height="130" fill="#FFF4E0" stroke="#2A1530" stroke-width="2"/>
+   <rect x="930" y="266" width="110" height="28" fill="#C2185B"/>
+   <text x="985" y="286" text-anchor="middle" font-family="Work Sans" font-size="14" font-weight="600" fill="#fff">NOV</text>
    <g id="calmini"></g>
   </g>
-  <g class="tagg" pointer-events="none"><rect class="tagbg" x="915" y="406" width="100" height="34" rx="17"/><text class="tag" x="965" y="429" text-anchor="middle">Process</text></g>
+  <g class="tagg" pointer-events="none"><rect class="tagbg" x="935" y="406" width="100" height="34" rx="17"/><text class="tag" x="985" y="429" text-anchor="middle">Process</text></g>
 
   <!-- bed -->
-  <rect x="40" y="520" width="40" height="230" fill="#8B5E3C"/>
-  <rect x="60" y="600" width="520" height="110" rx="10" fill="#8B5E3C"/>
-  <rect x="70" y="560" width="500" height="80" rx="18" fill="#F6EFE2"/>
-  <path d="M200 560 h370 a18 18 0 0 1 18 18 v74 h-388z" fill="#E2A93B"/>
-  <g stroke="#C9902A" stroke-width="3"><line x1="250" y1="560" x2="250" y2="652"/><line x1="320" y1="560" x2="320" y2="652"/><line x1="390" y1="560" x2="390" y2="652"/><line x1="460" y1="560" x2="460" y2="652"/><line x1="530" y1="560" x2="530" y2="652"/></g>
-  <rect x="86" y="546" width="110" height="48" rx="20" fill="#FFFCF5"/>
+  <rect x="130" y="520" width="34" height="230" fill="#5E2E14"/>
+  <rect x="140" y="600" width="420" height="110" rx="10" fill="#5E2E14"/>
+  <rect x="150" y="560" width="400" height="80" rx="18" fill="#FFF4E0"/>
+  <path d="M270 560 h270 a18 18 0 0 1 18 18 v74 h-288z" fill="url(#quilt)"/>
+  <rect x="166" y="540" width="100" height="48" rx="20" fill="#0F7C7A"/><rect x="210" y="548" width="70" height="40" rx="16" fill="#F2A33A" transform="rotate(8 245 568)"/>
 
-
-  <!-- Avneel on bed, vlogging: phone = Findings -->
-  <g class="char" data-c="0" tabindex="0" role="button" aria-label="Avneel, recording a vlog">
-   <g class="bob">
-    <path d="M430 650 q-6 -86 40 -90 q46 4 40 90z" fill="#2F5F8A"/>
-    <path d="M440 650 h60 l20 90 h-28 l-12 -60 l-12 60 h-28z" fill="#3B3843"/>
-    <circle cx="470" cy="534" r="29" fill="#F0D6BA"/>
-    <path d="M440 534 q-4 -44 31 -44 q34 0 30 44 l-5 -14 q-6 6 -10 -2 q-6 6 -10 -2 q-6 6 -10 -2 q-6 6 -10 -2 q-6 8 -12 0z" fill="#1E1C22"/>
-    <path d="M455 537 q5 -3 10 0" stroke="#23222A" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M476 537 q5 -3 10 0" stroke="#23222A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-    <ellipse class="talk" cx="470" cy="550" rx="6" ry="2.4" fill="#5A2E22"/>
-    <path d="M440 590 q-40 -10 -60 -40" stroke="#2F5F8A" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="380" cy="548" r="8" fill="#F0D6BA"/>
-   </g>
-  </g>
+  <!-- Avneel on bed, vlogging -->
+  <g class="char" data-c="0" tabindex="0" role="button" aria-label="Avneel, recording a vlog" id="ch0"></g>
   <g class="obj" data-go="reels" tabindex="0" role="link" aria-label="Phone: Findings">
-   <g class="bob"><rect x="352" y="500" width="40" height="70" rx="7" fill="#141318" transform="rotate(-12 372 535)"/><rect x="356" y="506" width="32" height="58" rx="4" fill="url(#scr)" transform="rotate(-12 372 535)"/><g class="blink"><circle cx="368" cy="514" r="3.5" fill="#E0442E"/></g></g>
+   <g class="bob"><rect x="352" y="492" width="40" height="70" rx="7" fill="#141318" transform="rotate(-12 372 527)"/><rect x="356" y="498" width="32" height="58" rx="4" fill="url(#scr)" transform="rotate(-12 372 527)"/><g class="blink"><circle cx="368" cy="506" r="3.5" fill="#FF3B3B"/></g></g>
   </g>
-  <g class="tagg" pointer-events="none"><rect class="tagbg" x="230" y="612" width="120" height="34" rx="17"/><text class="tag" x="290" y="635" text-anchor="middle">Findings</text></g>
+  <g class="tagg" pointer-events="none"><rect class="tagbg" x="300" y="612" width="120" height="34" rx="17"/><text class="tag" x="360" y="635" text-anchor="middle">Findings</text></g>
 
-  <!-- desk, lamp, mug -->
-  <rect x="1080" y="600" width="440" height="18" fill="#8B5E3C"/>
-  <rect x="1096" y="618" width="16" height="240" fill="#7A4F30"/><rect x="1490" y="618" width="16" height="240" fill="#7A4F30"/>
-  <ellipse cx="1470" cy="560" rx="120" ry="90" fill="url(#lampg)" class="glow"/>
-  <path d="M1440 600 v-70 l40 -40" stroke="#23222A" stroke-width="6" fill="none"/><path d="M1462 470 l46 10 l-12 40 z" fill="#E2A93B" stroke="#23222A" stroke-width="3"/>
-  <rect x="1094" y="566" width="30" height="34" rx="4" fill="#FFFCF5" stroke="#23222A" stroke-width="2"/>
-  <path class="steam" d="M1104 560 q-6 -10 0 -20" stroke="#fff" stroke-width="3" fill="none"/><path class="steam s2" d="M1114 560 q6 -10 0 -20" stroke="#fff" stroke-width="3" fill="none"/>
-
-  <!-- laptop: editing timeline -->
+  <!-- desk -->
+  <rect x="1090" y="600" width="410" height="18" fill="#5E2E14"/>
+  <rect x="1104" y="618" width="16" height="240" fill="#4A2410"/><rect x="1470" y="618" width="16" height="240" fill="#4A2410"/>
+  <ellipse cx="1450" cy="560" rx="130" ry="96" fill="url(#lampg)" class="glow"/>
+  <path d="M1430 600 v-70 l40 -40" stroke="#2A1530" stroke-width="6" fill="none"/><path d="M1452 470 l46 10 l-12 40 z" fill="#C2185B" stroke="#2A1530" stroke-width="3"/>
+  <rect x="1098" y="566" width="30" height="34" rx="4" fill="#0F7C7A" stroke="#2A1530" stroke-width="2"/><path d="M1128 574 q12 0 12 10 q0 10 -12 10" stroke="#2A1530" stroke-width="3" fill="none"/>
+  <path class="steam" d="M1108 560 q-6 -10 0 -20" stroke="#fff" stroke-width="3" fill="none"/><path class="steam s2" d="M1118 560 q6 -10 0 -20" stroke="#fff" stroke-width="3" fill="none"/>
+  <g transform="translate(1490 600)"><path d="M-16 0 h32 l-5 -26 h-22z" fill="#F2A33A"/><g fill="#1E8A5A"><path d="M0 -26 q-24 -20 -10 -46 q4 26 10 46z"/><path d="M0 -26 q22 -28 30 -34 q-6 26 -30 34z"/></g></g>
   <g class="obj" data-go="question" tabindex="0" role="link" aria-label="Laptop: Research question">
-   <path d="M1120 600 l20 -12 h190 l20 12z" fill="#55525C"/>
-   <rect x="1140" y="470" width="190" height="118" rx="8" fill="#23222A"/>
+   <path d="M1120 600 l20 -12 h190 l20 12z" fill="#4A4652"/>
+   <rect x="1140" y="470" width="190" height="118" rx="8" fill="#1A1220"/>
    <g clip-path="url(#lapclip)">
-    <rect x="1150" y="480" width="170" height="98" fill="#2B2A33"/>
+    <rect x="1150" y="480" width="170" height="98" fill="#241B2E"/>
     <rect x="1158" y="486" width="76" height="44" fill="url(#scr)"/>
-    <rect x="1240" y="486" width="72" height="8" fill="#55525C"/><rect x="1240" y="500" width="50" height="6" fill="#55525C"/>
-    <g><rect x="1154" y="540" width="40" height="10" fill="#E2A93B"/><rect x="1196" y="540" width="56" height="10" fill="#C25B3F"/><rect x="1254" y="540" width="60" height="10" fill="#7A5C9E"/></g>
-    <g fill="#5E8FBF"><rect x="1154" y="556" width="3" height="8"/><rect x="1160" y="553" width="3" height="14"/><rect x="1166" y="557" width="3" height="6"/><rect x="1172" y="552" width="3" height="16"/><rect x="1178" y="555" width="3" height="10"/><rect x="1184" y="557" width="3" height="6"/><rect x="1190" y="553" width="3" height="14"/><rect x="1196" y="556" width="3" height="8"/><rect x="1202" y="552" width="3" height="16"/><rect x="1208" y="556" width="3" height="8"/><rect x="1214" y="554" width="3" height="12"/><rect x="1220" y="557" width="3" height="6"/><rect x="1226" y="553" width="3" height="14"/><rect x="1232" y="555" width="3" height="10"/><rect x="1238" y="552" width="3" height="16"/><rect x="1244" y="556" width="3" height="8"/><rect x="1250" y="554" width="3" height="12"/><rect x="1256" y="557" width="3" height="6"/><rect x="1262" y="553" width="3" height="14"/><rect x="1268" y="556" width="3" height="8"/><rect x="1274" y="552" width="3" height="16"/><rect x="1280" y="555" width="3" height="10"/><rect x="1286" y="557" width="3" height="6"/><rect x="1292" y="553" width="3" height="14"/><rect x="1298" y="556" width="3" height="8"/><rect x="1304" y="554" width="3" height="12"/></g>
-    <rect class="playhead" x="1156" y="534" width="2" height="38" fill="#FFE08A"/>
+    <rect x="1240" y="486" width="72" height="8" fill="#4A4652"/><rect x="1240" y="500" width="50" height="6" fill="#4A4652"/>
+    <rect x="1154" y="540" width="40" height="10" fill="#F2A33A"/><rect x="1196" y="540" width="56" height="10" fill="#C2185B"/><rect x="1254" y="540" width="60" height="10" fill="#5B2A86"/>
+    <g fill="#7FE0D4" id="wave"></g>
+    <rect class="playhead" x="1156" y="534" width="2" height="38" fill="#FFE45C"/>
    </g>
   </g>
   <g class="tagg" pointer-events="none"><rect class="tagbg" x="1145" y="430" width="180" height="34" rx="17"/><text class="tag" x="1235" y="453" text-anchor="middle">Research question</text></g>
   <g class="obj" data-go="analysis" tabindex="0" role="link" aria-label="Transcripts: Analysis">
-   <rect x="1356" y="586" width="110" height="16" fill="#FFFCF5" stroke="#C9BFAE" transform="rotate(-4 1410 594)"/>
-   <rect x="1350" y="578" width="110" height="14" fill="#FFFCF5" stroke="#C9BFAE" transform="rotate(3 1405 585)"/>
-   <rect x="1360" y="570" width="100" height="12" fill="#FFF1C9" stroke="#C9BFAE"/>
-   <rect x="1430" y="560" width="40" height="8" rx="3" fill="#E2A93B" transform="rotate(-20 1450 564)"/>
+   <rect x="1356" y="586" width="100" height="16" fill="#FFF4E0" stroke="#C9BFAE" transform="rotate(-4 1406 594)"/>
+   <rect x="1350" y="578" width="100" height="14" fill="#FFF4E0" stroke="#C9BFAE" transform="rotate(3 1400 585)"/>
+   <rect x="1360" y="570" width="90" height="12" fill="#FFE45C" stroke="#C9BFAE"/>
+   <rect x="1420" y="560" width="40" height="8" rx="3" fill="#FF8FB1" transform="rotate(-20 1440 564)"/>
   </g>
   <g class="tagg" pointer-events="none"><rect class="tagbg" x="1344" y="628" width="112" height="34" rx="17"/><text class="tag" x="1400" y="651" text-anchor="middle">Analysis</text></g>
+  <!-- desk chair -->
+  <rect x="1250" y="690" width="90" height="12" rx="5" fill="#2A1530"/><rect x="1290" y="700" width="10" height="120" fill="#2A1530"/><rect x="1258" y="820" width="74" height="8" rx="4" fill="#2A1530"/>
+  <g class="char" data-c="1" tabindex="0" role="button" aria-label="Vanshija, editing a video" id="ch1"></g>
 
-  <!-- Vanshija at desk, editing -->
-  <g class="char" data-c="1" tabindex="0" role="button" aria-label="Vanshija, editing a video">
-   <rect x="1250" y="690" width="90" height="12" fill="#55525C"/><rect x="1290" y="700" width="10" height="120" fill="#55525C"/><rect x="1260" y="820" width="70" height="8" rx="4" fill="#55525C"/>
-   <path d="M1258 690 q-6 -80 37 -84 q43 4 37 84z" fill="#C25B3F"/>
-   <path d="M1268 690 l-10 110 h22 l12 -110z M1322 690 l10 110 h-22 l-12 -110z" fill="#2F5F8A"/>
-   <g class="tap"><path d="M1270 640 q-40 -10 -60 -40" stroke="#C25B3F" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="1208" cy="598" r="8" fill="#E6BE9A"/></g>
-   <g class="bob">
-   <path d="M1264 572 q-8 40 -4 70 q4 18 -4 34 q16 4 22 -8 q8 14 22 2 q14 12 24 -4 q10 10 20 -2 q-8 -18 -4 -36 q4 -30 -6 -58z" fill="#2A1E1B"/>
-   <circle cx="1295" cy="580" r="28" fill="#E6BE9A"/>
-   <path d="M1266 578 q-2 -40 30 -40 q32 0 28 40 q-2 -10 -8 -14 q-6 6 -12 0 q-6 6 -12 0 q-6 6 -12 0 q-8 4 -14 14z" fill="#2A1E1B"/>
-   <path d="M1268 590 q-8 24 -2 50 M1322 590 q8 24 2 50" stroke="#2A1E1B" stroke-width="8" fill="none" stroke-linecap="round"/>
-   <circle cx="1285" cy="586" r="2.6" fill="#23222A"/><circle cx="1305" cy="586" r="2.6" fill="#23222A"/><path d="M1288 597 q7 5 14 0" stroke="#23222A" stroke-width="2" fill="none"/>
-   <path d="M1266 562 q29 -34 58 0" stroke="#3B3843" stroke-width="5" fill="none"/><rect x="1260" y="570" width="10" height="18" rx="4" fill="#3B3843"/><rect x="1320" y="570" width="10" height="18" rx="4" fill="#3B3843"/></g>
-  </g>
+  <!-- beanbag, tripod, Preeti -->
+  <ellipse cx="760" cy="822" rx="104" ry="52" fill="#F2A33A"/><ellipse cx="760" cy="806" rx="88" ry="36" fill="#FFC857"/>
+  <g transform="translate(905 770)"><line x1="-14" y1="70" x2="0" y2="0" stroke="#2A1530" stroke-width="3"/><line x1="14" y1="70" x2="0" y2="0" stroke="#2A1530" stroke-width="3"/><rect x="-14" y="-40" width="28" height="48" rx="5" fill="#141318"/><rect x="-10" y="-36" width="20" height="40" rx="3" fill="url(#scr)"/><g class="blink"><circle cx="-6" cy="-30" r="3" fill="#FF3B3B"/></g></g>
+  <g class="char" data-c="2" tabindex="0" role="button" aria-label="Preeti, eating on camera" id="ch2"></g>
 
-  <!-- Preeti on beanbag, eating on camera -->
-  <g transform="translate(900 770)"><line x1="-14" y1="70" x2="0" y2="0" stroke="#5A4A44" stroke-width="3"/><line x1="14" y1="70" x2="0" y2="0" stroke="#5A4A44" stroke-width="3"/><rect x="-14" y="-40" width="28" height="48" rx="5" fill="#141318"/><rect x="-10" y="-36" width="20" height="40" rx="3" fill="url(#scr)"/><g class="blink"><circle cx="-6" cy="-30" r="3" fill="#E0442E"/></g></g>
-  <g class="char" data-c="2" tabindex="0" role="button" aria-label="Preeti, eating on camera">
-   <ellipse cx="760" cy="820" rx="100" ry="50" fill="#E2A93B"/><ellipse cx="760" cy="806" rx="86" ry="36" fill="#EDBB55"/>
-   <path d="M722 800 q-4 -76 38 -80 q42 4 38 80z" fill="#7A5C9E"/>
-   <path d="M730 800 q30 30 80 10 l40 30 l-10 14 l-50 -26 q-40 10 -70 -10z" fill="#3B3843"/>
-   <ellipse cx="786" cy="770" rx="26" ry="12" fill="#FFFCF5" stroke="#23222A" stroke-width="2"/><path d="M764 768 q22 8 44 0" stroke="#E2A93B" stroke-width="4" fill="none"/>
-   <path class="steam" d="M778 756 q-6 -10 0 -20" stroke="#fff" stroke-width="3" fill="none"/><path class="steam s2" d="M790 756 q6 -10 0 -20" stroke="#fff" stroke-width="3" fill="none"/><path class="steam s3" d="M784 756 q-4 -12 2 -22" stroke="#fff" stroke-width="3" fill="none"/>
-   <g class="eat"><path d="M790 770 q-10 -30 -24 -54" stroke="#7A5C9E" stroke-width="13" stroke-linecap="round" fill="none"/><line x1="768" y1="720" x2="782" y2="690" stroke="#8B5E3C" stroke-width="3"/><line x1="772" y1="722" x2="788" y2="692" stroke="#8B5E3C" stroke-width="3"/></g>
-   <g class="bob"><circle cx="760" cy="690" r="28" fill="#C28F69"/>
-   <path d="M784 672 q30 4 30 36 q0 26 -16 44 q6 -30 -8 -50z" fill="#2C2228"/><rect x="782" y="668" width="9" height="10" rx="3" fill="#C25B3F"/><path d="M731 694 q-4 -40 30 -40 q32 0 28 40 q-6 -20 -28 -24 q-22 4 -30 24z" fill="#2C2228"/>
-   <circle cx="750" cy="694" r="2.6" fill="#23222A"/><circle cx="770" cy="694" r="2.6" fill="#23222A"/><ellipse class="talk" cx="760" cy="707" rx="5" ry="2.2" fill="#5A2E22"/></g>
-  </g>
+  <!-- foreground -->
   <g id="fg" filter="url(#blur6)" pointer-events="none">
-   <path d="M-10 900 v-120 q0 -40 40 -46 h120 q40 6 40 46 v120z" fill="#3B5E7E"/><rect x="40" y="790" width="80" height="40" rx="8" fill="#2F4D68"/>
-   <ellipse cx="1560" cy="905" rx="120" ry="60" fill="#5A3B28"/>
+   <g transform="translate(40 900)"><path d="M-30 0 v-40 h120 v40z" fill="#B0283B"/><g fill="#1E8A5A"><path d="M30 -40 q-60 -60 -40 -170 q30 90 40 170z"/><path d="M30 -40 q50 -90 120 -110 q-40 60 -120 110z"/><path d="M30 -40 q0 -110 40 -180 q0 90 -40 180z"/></g></g>
+   <path d="M1480 900 v-90 q0 -30 40 -34 h80 v124z" fill="#2E3A87"/><rect x="1510" y="810" width="60" height="30" rx="8" fill="#C2185B"/>
   </g>
   <rect width="1600" height="900" fill="url(#vig)" pointer-events="none"/>
  </svg>
@@ -608,17 +690,18 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="mapbox">
      <svg viewBox="0 0 560 420" aria-label="Schematic map of IIT Delhi showing places that appear in participants' content">
       <defs><filter id="msh"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-opacity=".25"/></filter></defs>
-      <rect width="560" height="420" fill="#EFE7D4"/>
-      <path d="M40 30 H520 V390 H40 Z" fill="#E4DABF" stroke="#BDAF8E" stroke-width="3" stroke-dasharray="8 6"/>
+      <rect width="560" height="420" fill="#FFF0D0"/>
+      <path d="M40 30 H520 V390 H40 Z" fill="#C6E8B0" stroke="#5E8A3A" stroke-width="3" stroke-dasharray="8 6"/>
       <g fill="none" stroke="#FFFCF5" stroke-width="10" stroke-linecap="round"><path d="M40 120 H520"/><path d="M200 30 V390"/><path d="M200 250 H520"/></g>
       <g font-family="Work Sans" font-size="12.5" fill="#23222A" text-anchor="middle" filter="url(#msh)">
-       <rect x="70" y="56" width="104" height="44" rx="6" fill="#C25B3F"/><text x="122" y="83" fill="#fff">Main Gate</text>
-       <rect x="226" y="54" width="130" height="50" rx="6" fill="#A9472F"/><text x="291" y="84" fill="#fff">Main Building</text>
-       <rect x="380" y="58" width="116" height="44" rx="6" fill="#B95238"/><text x="438" y="85" fill="#fff">Central Library</text>
-       <rect x="226" y="140" width="130" height="44" rx="6" fill="#C9785E"/><text x="291" y="167" fill="#fff">Lecture Hall Complex</text>
-       <rect x="380" y="140" width="116" height="44" rx="6" fill="#D9A05A"/><text x="438" y="167">SAC · OAT</text>
-       <rect x="226" y="276" width="270" height="44" rx="6" fill="#7E6A9C"/><text x="361" y="303" fill="#fff">Boys' hostels</text>
-       <rect x="226" y="332" width="150" height="40" rx="6" fill="#9A7FB8"/><text x="301" y="357" fill="#fff">Girls' hostels</text>
+       <rect x="70" y="56" width="104" height="44" rx="6" fill="#C2185B"/><text x="122" y="83" fill="#fff">Main Gate</text>
+       <rect x="226" y="54" width="130" height="50" rx="6" fill="#B0283B"/><text x="291" y="84" fill="#fff">Main Building</text>
+       <rect x="380" y="58" width="116" height="44" rx="6" fill="#2E3A87"/><text x="438" y="85" fill="#fff">Central Library</text>
+       <g id="ccdchip" style="cursor:pointer"><rect x="290" y="108" width="62" height="22" rx="11" fill="#5B2A86" stroke="#2A1530" stroke-width="2"/><path d="M300 113 h10 v8 a5 5 0 0 1 -10 0z" fill="#FFF8EC"/><path d="M310 115 q4 0 4 3 q0 3 -4 3" stroke="#FFF8EC" stroke-width="1.6" fill="none"/><text x="332" y="124" fill="#FFF8EC" font-weight="600">CCD</text></g>
+       <rect x="226" y="140" width="130" height="44" rx="6" fill="#0F7C7A"/><text x="291" y="167" fill="#fff">Lecture Hall Complex</text>
+       <rect x="380" y="140" width="116" height="44" rx="6" fill="#F2A33A"/><text x="438" y="167">SAC · OAT</text>
+       <rect x="226" y="276" width="270" height="44" rx="6" fill="#5B2A86"/><text x="361" y="303" fill="#fff">Boys' hostels</text>
+       <rect x="226" y="332" width="150" height="40" rx="6" fill="#E6457A"/><text x="301" y="357" fill="#fff">Girls' hostels</text>
        <rect x="64" y="300" width="112" height="44" rx="6" fill="#E8DFCB" stroke="#8A8580" stroke-dasharray="4 3"/><text x="120" y="327" fill="#4F4C55">Jia Sarai</text>
       </g>
       <text x="120" y="290" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8A8580">outside campus</text>
@@ -626,12 +709,26 @@ button{font:inherit;color:inherit;cursor:pointer}
       <g id="pins"></g>
      </svg>
     </div>
-    <p class="mono" id="pinnote" style="margin-top:10px;min-height:34px;font-size:13px;color:var(--ink2)">Pins mark places that come up in participants' videos. Select one.</p><p style="margin-top:10px"><b>Seven creators</b>, chosen purposively: current IIT Delhi students who make content related to the institute on YouTube or Instagram (Creswell &amp; Poth, 2018; Mills et al., 2010), found through keyword searches on both platforms. They span B.Tech, M.Tech and PhD students. Interviews were semi-structured, 35–45 minutes, held in person on campus. Public videos were read alongside the transcripts. By the seventh interview, responses were largely recurring.</p>
+    <p class="mono" id="pinnote" style="margin-top:10px;min-height:34px;font-size:13px;color:var(--ink2)">Pins mark places that come up in participants' videos; the purple tag is where we met them. Select one.</p><p style="margin-top:10px"><b>Seven creators</b>, chosen purposively: current IIT Delhi students who make content related to the institute on YouTube or Instagram (Creswell &amp; Poth, 2018; Mills et al., 2010), found through keyword searches on both platforms. They span B.Tech, M.Tech and PhD students. Interviews were semi-structured and lasted 35–45 minutes. Each was held at CCD (Café Coffee Day) on campus, over coffee we hosted, and closed with “Is there anything we didn't ask, but should have?” and time for questions off the record. Public videos were read alongside the transcripts. By the seventh interview, responses were largely recurring.</p>
    </div>
    <div><div class="clip"><div class="form">
     <span class="mono">Consent form · tick each item to see how it was handled</span>
     <div id="consent" style="margin-top:8px"></div>
    </div></div></div>
+  </div>
+  <div class="gift" id="gift" tabindex="0" role="button" aria-label="Open the thank-you gift">
+   <svg viewBox="0 0 200 190" aria-hidden="true">
+    <ellipse cx="100" cy="182" rx="80" ry="8" fill="rgba(42,21,48,.25)"/>
+    <g class="diary"><rect x="58" y="70" width="84" height="104" rx="8" fill="#C2185B" stroke="#2A1530" stroke-width="3"/><rect x="58" y="70" width="16" height="104" rx="4" fill="#8A1046"/><rect x="134" y="114" width="14" height="18" rx="4" fill="#FFC857" stroke="#2A1530" stroke-width="2"/><circle cx="106" cy="110" r="16" fill="#FFC857"/><path d="M98 108 q8 -12 16 0 q-8 14 -16 0z" fill="#FF8FB1"/><text x="106" y="150" text-anchor="middle" font-family="Caveat" font-size="18" fill="#FFF8EC">thank you</text></g>
+    <g class="shut"><rect x="34" y="96" width="132" height="82" rx="6" fill="#2E3A87" stroke="#2A1530" stroke-width="3"/><rect x="92" y="96" width="16" height="82" fill="#FFC857"/><g fill="#FF8FB1"><circle cx="54" cy="120" r="5"/><circle cx="146" cy="160" r="5"/><circle cx="140" cy="116" r="4"/><circle cx="62" cy="160" r="4"/></g></g>
+    <g class="lid"><rect x="26" y="76" width="148" height="26" rx="6" fill="#3B4FA0" stroke="#2A1530" stroke-width="3"/><rect x="92" y="76" width="16" height="26" fill="#FFC857"/><path d="M100 76 c-30 -36 -52 -6 -26 0z M100 76 c30 -36 52 -6 26 0z" fill="#FFC857" stroke="#2A1530" stroke-width="3"/></g>
+   </svg>
+   <div class="gtxt">
+    <span class="mono">A thank-you, unannounced</span>
+    <h3 style="margin:6px 0 8px">The gift</h3>
+    <p class="before" style="margin:0">Participants were not told in advance that there would be a gift. Tap the box to open it.</p>
+    <div class="later"><p>We did not mention a thank-you in the invitation or the information sheet, so that it could not work as an inducement or a pressure to say yes.</p><p style="margin:0">At the end of each interview at CCD, once the recorder was off, we gave every participant a small diary as thanks for their time.</p></div>
+   </div>
   </div>
   <h3 style="margin-top:44px">Choosing an approach</h3>
   <p style="color:var(--ink2);margin-top:6px">Creswell and Poth describe five approaches. Select each to see why it did or did not fit.</p>
@@ -676,10 +773,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <!-- ======================= BOARD ======================= -->
 <section class="page" id="board">
- <div class="ptitle"><span class="mono">The pinboard</span><h2>Contradictions</h2><p>Some accounts did not line up, within one interview or across two. We read these as the distance between how creators describe their work and how they describe doing it. Select a pair for our reading.</p></div>
+ <div class="ptitle"><span class="mono">The pinboard</span><h2>Contradictions</h2><p>Some accounts did not line up, within one interview or across two. We read these as the distance between how creators describe their work and how they describe doing it. Each pair of notes is held together with string. Tap a pair for our reading. A few further contradictions are left out of the report because the evidence for them was thin.</p></div>
  <div class="pbody">
-  <div class="filters" id="cf"></div>
-  <div class="cork"><div class="pairs" id="pairs"></div></div>
+  <div class="boardhd"><div class="filters" id="cf"></div><span class="count" id="ccount"></span></div>
+  <div class="cork" style="position:relative"><div class="pairs" id="pairs"></div></div>
   <div class="nextnav"><a href="#reels">← Findings</a><a href="#window">Next: Discussion →</a></div>
  </div>
 </section>
@@ -829,10 +926,76 @@ addEventListener("hashchange",route);
 const ENTER={};
 
 /* ================= ROOM ================= */
-// fairy lights
-{const g=$("#lights");const cols=["#FFE08A","#FFB4A2","#FFF1C6","#A6D4FF"];for(let i=0;i<34;i++){const x=20+i*47,y=52+Math.sin(i*.7)*18+18;const c=document.createElementNS(NS,"circle");c.setAttribute("cx",x);c.setAttribute("cy",y);c.setAttribute("r",6);c.setAttribute("fill",cols[i%4]);c.setAttribute("class","twinkle");c.style.animationDelay=(-i*.37)+"s";g.appendChild(c)}}
+/* ================= CHARACTERS ================= */
+const LOOK={
+ A:{skin:"#F3D9BF",shade:"#E2BF9F",hair:"#17141C",hl:"#3A3442"},
+ V:{skin:"#EEC9A6",shade:"#DDB088",hair:"#2B1712",hl:"#6B3B28"},
+ P:{skin:"#ECC5A1",shade:"#DBAE86",hair:"#1D1416",hl:"#4A3036"}
+};
+function head(w,cx,cy,talk,noBack){const L=LOOK[w];let back="",front="",extra="";
+ if(w==="V"){
+  back=`<path d="M${cx-31} ${cy-6} C${cx-44} ${cy+30} ${cx-26} ${cy+52} ${cx-42} ${cy+84} C${cx-34} ${cy+104} ${cx-16} ${cy+96} ${cx-8} ${cy+110} C${cx+4} ${cy+98} ${cx+22} ${cy+106} ${cx+34} ${cy+94} C${cx+48} ${cy+72} ${cx+30} ${cy+46} ${cx+40} ${cy+18} C${cx+42} ${cy-14} ${cx+34} ${cy-38} ${cx} ${cy-40} C${cx-30} ${cy-40} ${cx-36} ${cy-24} ${cx-31} ${cy-6}Z" fill="${L.hair}"/>
+   <g stroke="${L.hl}" stroke-width="2.2" fill="none" opacity=".8"><path d="M${cx-30} ${cy+20} q-8 24 2 44 q8 18 -2 34"/><path d="M${cx+30} ${cy+22} q10 22 0 42 q-8 18 4 32"/></g>`;
+  front=`<path d="M${cx-29} ${cy-4} C${cx-32} ${cy-38} ${cx+32} ${cy-44} ${cx+29} ${cy-4} C${cx+24} ${cy-10} ${cx+20} ${cy-4} ${cx+15} ${cy-12} C${cx+10} ${cy-4} ${cx+4} ${cy-12} ${cx} ${cy-6} C${cx-5} ${cy-13} ${cx-10} ${cy-4} ${cx-15} ${cy-11} C${cx-19} ${cy-4} ${cx-24} ${cy-9} ${cx-29} ${cy-4}Z" fill="${L.hair}"/>
+   <path d="M${cx-27} ${cy-2} q-10 28 -4 52 q6 20 -4 36" stroke="${L.hair}" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M${cx+27} ${cy-2} q10 28 4 52 q-6 20 4 36" stroke="${L.hair}" stroke-width="10" fill="none" stroke-linecap="round"/>
+   <path d="M${cx-12} ${cy-30} q10 -6 22 -2" stroke="${L.hl}" stroke-width="2.5" fill="none" opacity=".7"/>`;
+  extra=`<circle cx="${cx-27}" cy="${cy+12}" r="4" fill="none" stroke="#FFC857" stroke-width="2.5"/><circle cx="${cx+27}" cy="${cy+12}" r="4" fill="none" stroke="#FFC857" stroke-width="2.5"/>`;
+ }else if(w==="P"){
+  back=`<g class="pony" style="transform-origin:${cx+20}px ${cy-24}px"><path d="M${cx+18} ${cy-28} C${cx+50} ${cy-28} ${cx+54} ${cy+10} ${cx+44} ${cy+40} C${cx+38} ${cy+58} ${cx+28} ${cy+66} ${cx+24} ${cy+78} C${cx+20} ${cy+50} ${cx+34} ${cy+20} ${cx+16} ${cy-10}Z" fill="${L.hair}"/><path d="M${cx+34} ${cy-8} q8 20 0 46" stroke="${L.hl}" stroke-width="2" fill="none"/></g>`;
+  front=`<path d="M${cx-29} ${cy} C${cx-32} ${cy-38} ${cx+30} ${cy-44} ${cx+29} ${cy-2} C${cx+22} ${cy-22} ${cx+4} ${cy-28} ${cx-8} ${cy-24} C${cx-18} ${cy-20} ${cx-26} ${cy-12} ${cx-29} ${cy}Z" fill="${L.hair}"/><path d="M${cx-6} ${cy-26} q10 -4 20 2" stroke="${L.hl}" stroke-width="2.2" fill="none"/><rect x="${cx+16}" y="${cy-32}" width="11" height="12" rx="4" fill="#C2185B" transform="rotate(20 ${cx+21} ${cy-26})"/>`;
+  extra=`<circle cx="${cx-27}" cy="${cy+10}" r="2.6" fill="#FFC857"/><circle cx="${cx+27}" cy="${cy+10}" r="2.6" fill="#FFC857"/>`;
+ }else{
+  front=`<path d="M${cx-30} ${cy+2} C${cx-36} ${cy-42} ${cx+32} ${cy-50} ${cx+30} ${cy-2} C${cx+26} ${cy-16} ${cx+14} ${cy-12} ${cx+8} ${cy-20} C${cx+2} ${cy-10} ${cx-8} ${cy-16} ${cx-12} ${cy-10} C${cx-18} ${cy-18} ${cx-24} ${cy-8} ${cx-30} ${cy+2}Z" fill="${L.hair}"/><path d="M${cx-14} ${cy-34} q12 -8 26 -2" stroke="${L.hl}" stroke-width="2.5" fill="none"/>`;
+ }
+ const fem=w!=="A";
+ const eye=(x)=>w==="A"?`<path d="M${x-5} ${cy+3} q5 -4 10 0" stroke="#1A1220" stroke-width="2.6" fill="none" stroke-linecap="round"/><ellipse cx="${x}" cy="${cy+4}" rx="3.2" ry="2.6" fill="#1A1220"/><circle cx="${x+1}" cy="${cy+3}" r=".9" fill="#fff"/>`
+  :`<ellipse cx="${x}" cy="${cy+4}" rx="3.6" ry="4.6" fill="#1A1220"/><circle cx="${x+1.2}" cy="${cy+2.4}" r="1.3" fill="#fff"/><path d="M${x-5} ${cy} q5 -5 10 -1 l3 -3" stroke="#1A1220" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+ if(noBack==="only")return back;if(noBack)back="";
+ return `${back}<rect x="${cx-8}" y="${cy+20}" width="16" height="18" fill="${L.shade}"/>
+  <ellipse cx="${cx-28}" cy="${cy+6}" rx="5" ry="7" fill="${L.shade}"/><ellipse cx="${cx+28}" cy="${cy+6}" rx="5" ry="7" fill="${L.shade}"/>
+  <ellipse cx="${cx}" cy="${cy+2}" rx="27" ry="30" fill="${L.skin}"/>
+  ${extra}
+  <path d="M${cx-17} ${cy-7} q6 -4 12 -1" stroke="${L.hair}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M${cx+5} ${cy-8} q6 -3 12 1" stroke="${L.hair}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  ${eye(cx-10)}${eye(cx+10)}
+  <ellipse cx="${cx-16}" cy="${cy+14}" rx="5" ry="3" fill="#FF7A8A" opacity="${fem?.45:.25}"/><ellipse cx="${cx+16}" cy="${cy+14}" rx="5" ry="3" fill="#FF7A8A" opacity="${fem?.45:.25}"/>
+  <path d="M${cx-1} ${cy+8} q2 4 -1 6" stroke="${L.shade}" stroke-width="2" fill="none" stroke-linecap="round"/>
+  ${talk?`<ellipse class="talk" cx="${cx}" cy="${cy+20}" rx="5" ry="2.4" fill="#8A2E3A"/>`:`<path d="M${cx-6} ${cy+18} q6 6 12 0" stroke="#8A2E3A" stroke-width="2.4" fill="none" stroke-linecap="round"/>`}
+  ${fem?`<path d="M${cx-6} ${cy+18} q6 3 12 0" stroke="#C2185B" stroke-width="1.2" fill="none" opacity=".6"/>`:""}
+  ${front}`;}
+const CH={
+ 0:()=>`<g class="bob">
+   <path d="M432 760 l8 -96 h62 l10 96 h-24 l-10 -70 l-12 70z" fill="#2E3A87"/><path d="M428 760 h30 v10 h-34z M480 760 h34 v10 h-34z" fill="#FFF4E0"/>
+   <path d="M424 668 q-8 -96 46 -100 q54 4 46 100z" fill="#FFF4E0"/><circle cx="470" cy="620" r="13" fill="#F2A33A"/><path d="M462 620 l8 -8 l8 8 l-8 8z" fill="#C2185B"/>
+   <path d="M424 668 q-8 -96 40 -100 l-6 100z" fill="url(#plaid)"/><path d="M516 668 q8 -96 -40 -100 l6 100z" fill="url(#plaid)"/>
+   <path d="M440 590 q-40 -10 -62 -44" stroke="url(#plaid)" stroke-width="18" stroke-linecap="round" fill="none"/><circle cx="378" cy="544" r="9" fill="${LOOK.A.skin}"/>
+   <path d="M508 600 q16 30 6 60" stroke="url(#plaid)" stroke-width="18" stroke-linecap="round" fill="none"/>
+   ${head("A",470,530,true)}</g>`,
+ 1:()=>`${head("V",1295,566,false,"only")}
+   <path d="M1258 690 h74 l6 44 h-86z" fill="#FFF4E0"/><path d="M1252 734 h36 l-4 76 h-26z M1302 734 h36 l-6 76 h-26z" fill="#FFF4E0"/><path d="M1252 730 h86" stroke="#EAD9BE" stroke-width="3"/><path d="M1254 810 h32 v10 h-34z M1304 810 h32 v10 h-34z" fill="#C2185B"/>
+   <path d="M1252 694 q-8 -92 43 -96 q51 4 43 96z" fill="#C2185B"/><path d="M1280 600 l15 30 l15 -30" stroke="#FFC857" stroke-width="2" fill="none"/><circle cx="1295" cy="632" r="3" fill="#FFC857"/>
+   <path d="M1252 694 q-8 -92 36 -96 l-8 96z" fill="#3B4FA0"/><path d="M1338 694 q8 -92 -36 -96 l8 96z" fill="#3B4FA0"/><path d="M1276 600 l10 30 M1314 600 l-10 30" stroke="#2A3880" stroke-width="3"/>
+   <g class="tap"><path d="M1264 640 q-40 -10 -62 -40" stroke="#3B4FA0" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="1202" cy="598" r="8" fill="${LOOK.V.skin}"/></g>
+   <g class="bob">${head("V",1295,566,false,true)}<path d="M1264 548 q31 -36 62 0" stroke="#2A1530" stroke-width="5" fill="none"/><rect x="1258" y="556" width="11" height="20" rx="5" fill="#2A1530"/><rect x="1321" y="556" width="11" height="20" rx="5" fill="#2A1530"/></g>`,
+ 2:()=>`<path d="M728 802 q32 32 84 12 l42 30 l-10 14 l-52 -26 q-42 10 -74 -12z" fill="#2A1530"/>
+   <path d="M720 804 q-6 -84 40 -88 q46 4 40 88z" fill="#0F7C7A"/><path d="M748 718 q12 16 24 0" stroke="#F2A33A" stroke-width="4" fill="none"/><rect x="720" y="792" width="80" height="10" fill="#F2A33A"/>
+   <path d="M736 730 l-2 70 M784 730 l2 70" stroke="#0B5E5C" stroke-width="2"/>
+   <ellipse cx="788" cy="772" rx="28" ry="12" fill="#FFF4E0" stroke="#2A1530" stroke-width="2"/><path d="M764 770 q24 8 48 0" stroke="#F2A33A" stroke-width="4" fill="none"/>
+   <path class="steam" d="M780 756 q-6 -10 0 -20" stroke="#fff" stroke-width="3" fill="none"/><path class="steam s2" d="M792 756 q6 -10 0 -20" stroke="#fff" stroke-width="3" fill="none"/><path class="steam s3" d="M786 756 q-4 -12 2 -22" stroke="#fff" stroke-width="3" fill="none"/>
+   <g class="eat"><path d="M792 772 q-10 -32 -26 -56" stroke="#0F7C7A" stroke-width="15" stroke-linecap="round" fill="none"/><circle cx="766" cy="716" r="7" fill="${LOOK.P.skin}"/><line x1="766" y1="716" x2="782" y2="686" stroke="#5E2E14" stroke-width="3"/><line x1="770" y1="718" x2="788" y2="690" stroke="#5E2E14" stroke-width="3"/></g>
+   <g class="bob">${head("P",760,676,true)}</g>`
+};
+[0,1,2].forEach(i=>{const g=document.getElementById("ch"+i);if(g)g.innerHTML=CH[i]()});
+function bust(w,color,inner,accent){return `<svg viewBox="0 0 150 180">${head(w,75,62,false,"only")}
+ <path d="M28 180 q-4 -76 47 -80 q51 4 47 80z" fill="${color}"/><path d="M62 100 l13 26 l13 -26" fill="${inner}"/><circle cx="75" cy="140" r="${w==="A"?10:0}" fill="${accent}"/>
+ <path class="wave" d="M116 140 q22 -22 20 -60" stroke="${color}" stroke-width="15" stroke-linecap="round" fill="none"/><circle cx="136" cy="78" r="9" fill="${LOOK[w].skin}"/>
+ ${head(w,75,62,false,true)}</svg>`}
+const figs=[bust("A","#B0283B","#FFF4E0","#F2A33A"),bust("V","#3B4FA0","#C2185B","#FFC857"),bust("P","#0F7C7A","#F2A33A","#FFC857")];
+/* lights, motes, waveform */
+{const g=document.getElementById("lights");const cols=["#FFE45C","#FF8FB1","#7FE0D4","#FFB347","#FFF4E0"];let s="";for(let i=0;i<30;i++){const x=140+i*46,y=44+Math.sin(i*.7)*16+20;s+=`<circle cx="${x}" cy="${y}" r="6" fill="${cols[i%5]}" class="twinkle" style="animation-delay:${-i*.37}s"/>`}g.innerHTML=s}
+{const g=document.getElementById("motes");let s="";for(let i=0;i<22;i++){const x=1060+Math.random()*420,y=520+Math.random()*340;s+=`<circle cx="${x}" cy="${y}" r="${1+Math.random()*1.6}" fill="#FFF4E0" opacity=".7" class="mote" style="animation-delay:${-Math.random()*9}s;animation-duration:${7+Math.random()*6}s"/>`}g.innerHTML=s}
+{const g=document.getElementById("wave");let s="";for(let i=0;i<27;i++){const h=4+Math.abs(Math.sin(i*1.7))*12;s+=`<rect x="${1154+i*6}" y="${562-h/2}" width="3" height="${h}"/>`}g.innerHTML=s}
 // mini calendar
-{const g=$("#calmini");let s="";for(let r=0;r<4;r++)for(let c=0;c<6;c++){const hi=(r===1&&c===2)?"#E2A93B":(r===2&&c===3)||(r===3&&c===1)?"#C25B3F":"#E1D6C3";s+=`<rect x="${918+c*16}" y="${302+r*18}" width="12" height="12" fill="${hi}"/>`}g.innerHTML=s}
+{const g=$("#calmini");let s="";for(let r=0;r<4;r++)for(let c=0;c<6;c++){const hi=(r===1&&c===2)?"#F2A33A":(r===2&&c===3)||(r===3&&c===1)?"#C2185B":"#F2D9B8";s+=`<rect x="${938+c*16}" y="${302+r*20}" width="12" height="12" fill="${hi}"/>`}g.innerHTML=s}
 // TV loop in the room
 {let k=0,w=0;setInterval(()=>{w+=2;if(w>244){w=0;k=(k+1)%3;$$("#tvscreen .tvs").forEach(t=>t.style.display=+t.dataset.k===k?"":"none")}$("#tvbar").setAttribute("width",w)},60)}
 $$(".obj").forEach(o=>{const go=()=>location.hash=o.dataset.go;o.addEventListener("click",go);o.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});o.addEventListener("mouseenter",()=>SND.hover())});
@@ -842,6 +1005,7 @@ $$(".char").forEach(c=>{const show=()=>{const k=+c.dataset.c,b=$("#bubble");b.in
 
 /* ================= TV EPISODES ================= */
 const SC={
+ cafe:()=>`<rect width="800" height="500" fill="#5B2A86"/><rect y="340" width="800" height="160" fill="#2E1A4A"/><rect x="80" y="60" width="300" height="70" rx="10" fill="#B0283B"/><text x="230" y="106" text-anchor="middle" font-family="Fraunces" font-size="34" fill="#FFF4E0">CCD</text><rect x="160" y="300" width="480" height="24" rx="8" fill="#F2A33A"/><g><rect x="250" y="236" width="56" height="64" rx="8" fill="#FFF4E0"/><path d="M306 252 q22 0 22 18 q0 18 -22 18" stroke="#FFF4E0" stroke-width="8" fill="none"/><rect x="480" y="236" width="56" height="64" rx="8" fill="#FFF4E0"/><path d="M536 252 q22 0 22 18 q0 18 -22 18" stroke="#FFF4E0" stroke-width="8" fill="none"/></g><path class="steam" d="M270 226 q-10 -20 0 -40" stroke="#fff" stroke-width="5" fill="none"/><path class="steam s2" d="M500 226 q10 -20 0 -40" stroke="#fff" stroke-width="5" fill="none"/><g transform="rotate(-8 400 270)"><rect x="370" y="236" width="70" height="64" rx="6" fill="#C2185B" stroke="#2A1530" stroke-width="3"/><rect x="370" y="236" width="12" height="64" fill="#8A1046"/><rect x="398" y="236" width="10" height="64" fill="#FFC857"/></g>`,
  title:(t)=>`<rect width="800" height="500" fill="#C25B3F"/><circle cx="640" cy="120" r="70" fill="#E2A93B" class="pulse"/><text x="60" y="250" font-family="Fraunces" font-size="54" font-weight="700" fill="#fff" class="fadein">${t}</text><text x="60" y="300" font-family="IBM Plex Mono" font-size="18" fill="#FCE3B4">SPL 7750 · IIT Delhi</text>`,
  people:()=>`<rect width="800" height="500" fill="#E9F0F4"/><ellipse cx="400" cy="340" rx="330" ry="120" fill="#D8C9A8"/>`+[[150,320],[240,290],[330,280],[420,285],[510,300],[280,370],[460,375]].map(([x,y],i)=>`<g class="pop" style="animation-delay:${i*.15}s"><circle cx="${x}" cy="${y-40}" r="14" fill="#23222A"/><rect x="${x-14}" y="${y-26}" width="28" height="42" rx="12" fill="${i%2?'#C25B3F':'#2F5F8A'}"/></g>`).join("")+`<text x="400" y="80" text-anchor="middle" font-family="Fraunces" font-size="40" fill="#23222A">seven creators</text>`,
  question:()=>`<rect width="800" height="500" fill="#FFFCF5"/><text x="60" y="160" font-family="Fraunces" font-size="30" fill="#A39D93">perform an “IIT Delhi identity”?</text><line x1="60" y1="150" x2="520" y2="150" stroke="#B4433B" stroke-width="4" class="grow"/><text x="60" y="260" font-family="Fraunces" font-size="30" fill="#1E5E39" class="fadein" style="animation-delay:1.4s;animation-fill-mode:both">develop and present their content?</text>`,
@@ -855,7 +1019,7 @@ const SC={
  stage:()=>`<rect width="800" height="500" fill="#3B2F2A"/><rect x="100" y="80" width="600" height="300" fill="#E9D9B5"/><path d="M100 80 h300 v300 q-150 -40 -300 0z" fill="#C25B3F" style="animation:curt 2.4s ease forwards;transform-origin:100px 80px"/><path d="M700 80 h-300 v300 q150 -40 300 0z" fill="#C25B3F" style="animation:curt2 2.4s ease forwards;transform-origin:700px 80px"/><text x="400" y="240" text-anchor="middle" font-family="Fraunces" font-size="34" fill="#23222A">front stage, back stage</text><style>@keyframes curt{to{transform:scaleX(.2)}}@keyframes curt2{to{transform:scaleX(.2)}}</style>`
 };
 const EPS=[
- ["The study in brief",[["title:Seven creators","This is a qualitative case study of student content creators at IIT Delhi, by Avneel, Vanshija and Preeti."],["people","We interviewed seven students who make videos about the institute for YouTube and Instagram, and read their public videos alongside what they told us."],["question","Our first question assumed they perform an IIT Delhi identity. The early interviews did not bear that out, so we asked instead how they develop and present their content."],["gate","We found four things. The next four episodes take them one at a time."]]],
+ ["The study in brief",[["title:Seven creators","This is a qualitative case study of student content creators at IIT Delhi, by Avneel, Vanshija and Preeti."],["people","We interviewed seven students who make videos about the institute for YouTube and Instagram, and read their public videos alongside what they told us."],["cafe","We met each of them at CCD on campus, over coffee. They did not know about the small diary we gave them at the end to say thank you."],["question","Our first question assumed they perform an IIT Delhi identity. The early interviews did not bear that out, so we asked instead how they develop and present their content."],["gate","We found four things. The next four episodes take them one at a time."]]],
  ["Affiliation",[["gate","Everyone we spoke to linked the IIT Delhi name to a bigger audience."],["views","One creator's videos rarely passed two hundred views before he joined. Afterwards, they reached millions."],["split","But they used the name differently. One adds it to reach more people. Another leaves it out when he wants to reach beyond the campus."],["walk","For one it is a responsibility, for another a right. And most of them plan to rely on it less as time goes on."]]],
  ["Audiences",[["rings","Most creators pictured viewers outside the institute."],["rings","Aspirants preparing for entrance exams, who often write to them for advice. Parents, who watch to see that their children are doing well."],["rings","Alumni, who watch to remember. And people who did not get in. Only one creator said her viewers were mostly people from IIT."]]],
  ["Aspiration",[["loop","Most of our participants watched IIT videos while they were preparing for their own exams."],["loop","Now they make videos for the next aspirants, often the content they had wanted and could not find."],["loop","The cycle carries a gap with it. The videos they watched showed festivals and freedom more than academic pressure, and much of what they post now does the same."]]],
@@ -890,10 +1054,12 @@ ENTER.question=()=>showVer(0);
 
 /* ================= DESIGN ================= */
 const PINS=[[500,72,"Central Library","P1 posted a video questioning a library renovation; the Head Librarian replied the next morning."],[500,284,"Boys' hostels","P2 deleted reels showing curfew-breaking, and a hostel food video on a senior's advice."],[380,340,"Girls' hostels","P5 found almost no videos about girls' hostel life and began making them."],[180,306,"Jia Sarai","P3 posted about poverty next to campus and took the video down after an outside organisation threatened legal action."],[360,62,"The institute's logo","P3's first successful video showed families posing in front of the IIT logo during admissions."],[500,152,"Fests","Festival food was what performed best for P1."]];
-ENTER.design=()=>{$("#pins").innerHTML=PINS.map(([x,y,n],i)=>`<g transform="translate(${x} ${y})" class="mpin" data-i="${i}" style="cursor:pointer"><g class="dropin" style="animation-delay:${.2+i*.15}s"><path d="M0 0 c-9 -10 -14 -16 -14 -24 a14 14 0 0 1 28 0 c0 8 -5 14 -14 24z" fill="#E2A93B" stroke="#23222A" stroke-width="2"/><circle cy="-24" r="5" fill="#23222A"/></g></g>`).join("");$$(".mpin").forEach(m=>m.addEventListener("click",()=>{const P=PINS[+m.dataset.i];$("#pinnote").innerHTML=`<b style="color:var(--ink)">${P[2]}.</b> ${P[3]}`}))};
-const CONS=[["Information sheet shared in advance","Participants knew the study's purpose, its voluntary nature, and their right to stop at any point."],["Consent to audio recording","Recordings were used only for transcription and kept within the group."],["Consent to quotation","Quotations are attributed by participant number, never by name or channel."],["Consent to use of public videos","Public is not the same as permission. Video content is paraphrased, and identifying view counts are omitted."],["Neutral invitation","The invitation described the study plainly, without terms like “identity” or “representation” that could shape answers."]];
+ENTER.design=()=>{$("#pins").innerHTML=PINS.map(([x,y,n],i)=>`<g transform="translate(${x} ${y})" class="mpin" data-i="${i}" style="cursor:pointer"><g class="dropin" style="animation-delay:${.2+i*.15}s"><path d="M0 0 c-9 -10 -14 -16 -14 -24 a14 14 0 0 1 28 0 c0 8 -5 14 -14 24z" fill="#FFE45C" stroke="#2A1530" stroke-width="2.5"/><circle cy="-24" r="5" fill="#E6457A"/></g></g>`).join("");$$(".mpin").forEach(m=>m.addEventListener("click",()=>{const P=PINS[+m.dataset.i];$("#pinnote").innerHTML=`<b style="color:var(--ink)">${P[2]}.</b> ${P[3]}`}));$("#ccdchip").onclick=()=>{$("#pinnote").innerHTML=`<b style="color:var(--ink)">CCD (Café Coffee Day), behind the Main Building.</b> Where all seven interviews took place, over coffee we hosted.`}};
+const CONS=[["Information sheet shared in advance","Participants knew the study's purpose, its voluntary nature, and their right to stop at any point."],["Consent to audio recording","Recordings were used only for transcription and kept within the group."],["Consent to quotation","Quotations are attributed by participant number, never by name or channel."],["Consent to use of public videos","Public is not the same as permission. Video content is paraphrased, and identifying view counts are omitted."],["Neutral invitation","The invitation described the study plainly, without terms like “identity” or “representation” that could shape answers."],["Written consent","Each participant signed a consent sheet before the interview, after any questions about the study were answered."],["No gift mentioned beforehand","Participants did not know there would be a thank-you, so it could not pressure anyone into taking part."],["A neutral, familiar setting","Interviews took place at CCD on campus, over coffee we paid for, rather than in a classroom or office."]];
 $("#consent").innerHTML=CONS.map(c=>`<div class="chk" tabindex="0"><div class="bx"></div><div><b>${c[0]}</b><div class="ex">${c[1]}</div></div></div>`).join("");
 $$(".chk").forEach(k=>{const t=()=>{k.classList.toggle("on");k.querySelector(".bx").textContent=k.classList.contains("on")?"✓":"";SND.pen()};k.onclick=t;k.onkeydown=e=>{if(e.key==="Enter")t()}});
+
+{const gf=$("#gift");const pop=()=>{if(gf.classList.contains("open"))return;gf.classList.add("open");const r=gf.querySelector("svg").getBoundingClientRect();const cols=["#FFE45C","#FF5C8A","#7FE0D4","#2E3A87","#F2A33A","#C6E03A"];for(let i=0;i<46;i++){const c=document.createElement("i");c.className="confetti";c.style.background=cols[i%6];c.style.left=(r.left+r.width/2)+"px";c.style.top=(r.top+r.height/2)+"px";document.body.appendChild(c);const a=Math.random()*Math.PI*2,v=120+Math.random()*220;c.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v-160}px) rotate(${Math.random()*720}deg)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(a)*v*1.2}px,${Math.sin(a)*v+200}px) rotate(${Math.random()*900}deg)`,opacity:0}],{duration:1600+Math.random()*700,easing:"cubic-bezier(.2,.7,.4,1)"}).onfinish=()=>c.remove()}};gf.onclick=pop;gf.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pop()}}}
 const APP=[["Narrative","Close, but no","Participants' life stories shape their content, but our question concerns a shared practice across seven people, not the structure of individual lives."],["Phenomenology","No","Seeks the essence of a lived experience; our question asks how content is made and presented."],["Grounded theory","No","Builds theory from the data alone; we drew on existing concepts from the start, and seven interviews would not reach theoretical saturation."],["Ethnography","No","Requires sustained immersion in a culture-sharing group; we had interviews and public videos."],["Case study","Our choice","A bounded case (one institution, one period, one practice) that lets interviews and public videos be read together."]];
 $("#jars").innerHTML=APP.map((a,i)=>`<button class="jar ${i===4?'pick':''}" data-i="${i}">${a[0]}</button>`).join("");
 function showApp(i){$$(".jar").forEach((j,k)=>j.classList.toggle("on",i===k));$("#appnote").innerHTML=`<span class="mono">${APP[i][1]}</span><h3 style="margin:6px 0 6px">${APP[i][0]}</h3><p style="margin:0;color:var(--ink2)">${APP[i][2]}</p>`}
@@ -957,8 +1123,12 @@ ENTER.reels=()=>{buildReels();curReel=0;lastR=0;$$("#rdots button").forEach((b,j
 
 /* ================= BOARD ================= */
 const CT=[["within","P2","Feels no pressure to keep an image; his message is “do what you like.”","Deleted curfew reels, removed a video on a senior's advice, holds back for fear of the Disciplinary Committee.","constraint felt as free choice"],["within","P2","Views are luck; there is no strategy.","Uses IIT hashtags selectively and omits IIT Delhi to reach wider.","strategy in the language of chance"],["within","P1","Shows IIT Delhi beyond the usual highlights and festivals.","Festival food is what she posts most and what performs best.","the platform pulls content back to highlights"],["within","P1","“I want to show the reality.”","“…but I also need to be careful about how I present it.”","honesty bounded by loyalty"],["within","P3","A personal diary, “not for them, but for me.”","Posted daily for a year; explains in detail what draws views.","ignoring the audience and knowing it well"],["within","P3","IIT Delhi is “a part of my character.”","Not the main subject of the channel; plans to make it private.","embraced personally, limited as content"],["within","P5","Does not want to become popular.","Was not satisfied until 1,000 subscribers; knows her own story would grow the channel.","reach, but at a distance from campus"],["within","P4","Her channel would be no different elsewhere.","Began IIT Delhi content because many aspire to study there.","even the sceptic is shaped by the institution"],["across","P1 and P2","P1: mentioning IIT Delhi widens reach.","P2: omitting it widens reach.","the name's effect depends on the audience"],["across","P1 and P2","P1: the name is a responsibility, earned.","P2: the name is a right that comes with enrolment.","duty or entitlement"],["across","P2 and P3","P2 presents himself as less studious than he is.","P3 presented a more disciplined routine than his own.","adjustment runs both ways"],["across","P1, P2, P4","All withheld protest content.","For image, for discipline, for fear of judgement.","one omission, three causes"]];
-function drawPairs(g){$$("#cf .tab").forEach(t=>t.classList.toggle("on",t.dataset.g===g));$("#pairs").innerHTML=CT.filter(c=>g==="all"||c[0]===g).map((c,i)=>`<div class="pair" tabindex="0" style="animation-delay:${i*.06}s"><div class="string"></div><div class="note"><span class="k">${c[1]} · says</span>${c[2]}</div><div class="note"><span class="k">but also</span>${c[3]}</div><div class="reading">${c[4]}</div></div>`).join("");
- $$(".pair").forEach(p=>{const t=()=>{p.classList.toggle("open");SND.pin()};p.onclick=t;p.onkeydown=e=>{if(e.key==="Enter")t()}})}
+const NC=[["#FFE45C","#FF8FB1"],["#7FE0D4","#FFB347"],["#C6E03A","#B9A5F0"],["#FF8FB1","#7FE0D4"],["#FFB347","#FFE45C"],["#B9A5F0","#C6E03A"]];
+const TC=["#2E3A87","#C2185B","#0F7C7A","#F2A33A","#5B2A86"],PC=["#E0302E","#2E3A87","#0F7C7A","#F2A33A","#C2185B"];
+function drawPairs(g){$$("#cf .tab").forEach(t=>t.classList.toggle("on",t.dataset.g===g));const L=CT.filter(c=>g==="all"||c[0]===g);$("#ccount").textContent=L.length+(L.length===1?" pair":" pairs")+" pinned";
+ $("#pairs").innerHTML=L.map((c,i)=>{const nc=NC[i%6],r1=(((i*37)%7)-3.5)*.9,r2=(((i*53)%7)-3)*.8;const fix=(k)=>k%2?`<span class="pinh" style="--pc:${PC[(i+k)%5]}"></span>`:`<span class="tape" style="--tc:${TC[(i+k)%5]};--tr:${(k?6:-5)+i%3}deg"></span>`;
+  return `<div class="pair" tabindex="0" role="button" aria-expanded="false" style="animation-delay:${i*.07}s"><svg class="yarn" viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M0 4 Q50 ${26+i%3*8} 100 4"/></svg><div class="note" style="--c:${nc[0]};--r:${r1}deg">${fix(i)}<span class="k">${c[1]}</span><span class="w">says</span>${c[2]}</div><div class="note" style="--c:${nc[1]};--r:${r2}deg">${fix(i+1)}<span class="k">${c[0]==="within"?"same interview":"another interview"}</span><span class="w">but also</span>${c[3]}</div><div class="reading">${c[4]}</div><div class="hintr">tap for our reading ↓</div></div>`}).join("");
+ $$(".pair").forEach(p=>{const t=()=>{p.classList.toggle("open");p.setAttribute("aria-expanded",p.classList.contains("open"));SND.pin()};p.onclick=t;p.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();t()}}})}
 [["all","All"],["within","Within an interview"],["across","Across interviews"]].forEach(([k,v])=>{const b=document.createElement("button");b.className="tab";b.dataset.g=k;b.textContent=v;b.onclick=()=>drawPairs(k);$("#cf").appendChild(b)});
 ENTER.board=()=>drawPairs("all");
 
@@ -969,7 +1139,7 @@ $$("#mk [data-e]").forEach(x=>x.addEventListener("click",()=>showEdge(+x.dataset
 ENTER.window=()=>{const m=$("#mk");const c=m.cloneNode(true);m.replaceWith(c);$$("#mk [data-e]").forEach(x=>x.addEventListener("click",()=>showEdge(+x.dataset.e)));$("#edgenote").innerHTML=`<span class="mono">select a line on the glass</span><h3 style="margin:6px 0 8px">Five relationships</h3><p style="margin:0;color:var(--ink2)">Each line on the window is one relationship that shapes what creators make and show.</p>`};
 
 /* ================= MIRROR (wipeable fog) ================= */
-const RF=[["Our first question assumed its answer","Version 1 took for granted an “IIT Delhi identity”. The early transcripts did not support it, and we revised the question and recorded why."],["Insider familiarity","Shared campus knowledge made rapport easy, but we may not have asked about things that seemed too obvious to explain, such as hostel rules."],["Interviewer wording","In one interview the interviewer suggested “a sense of longing” before the participant used it. Such passages are flagged and not treated as the participant's own framing."],["A paired interview","Two participants are friends and collaborators, and one spoke during the other's interview. Their accounts are not fully independent."],["The setting","Interviews took place in an open campus space with fellow students. Answers on protests, rules and criticism may have been more guarded than elsewhere."],["Transcription","Transcripts were checked against the recordings. One line turned out to be a tool's note rather than the participant's words and was excluded."],["Our lens","Having begun with a question about performance, we may have read some accounts as adjustments where participants described themselves as natural. Each such reading was discussed before it was kept."]];
+const RF=[["Our first question assumed its answer","Version 1 took for granted an “IIT Delhi identity”. The early transcripts did not support it, and we revised the question and recorded why."],["Insider familiarity","Shared campus knowledge made rapport easy, but we may not have asked about things that seemed too obvious to explain, such as hostel rules."],["Interviewer wording","In one interview the interviewer suggested “a sense of longing” before the participant used it. Such passages are flagged and not treated as the participant's own framing."],["A paired interview","Two participants are friends and collaborators, and one spoke during the other's interview. Their accounts are not fully independent."],["The setting","Interviews took place at CCD, a busy café on campus where other students come and go. It put participants at ease, but answers on protests, rules and criticism may have been more guarded than in a private room."],["The coffee and the diary","We hosted the coffee and gave a diary at the end. Because the gift was not announced, it could not have drawn anyone in, but hospitality can still make people want to give helpful answers."],["Transcription","Transcripts were checked against the recordings. One line turned out to be a tool's note rather than the participant's words and was excluded."],["Our lens","Having begun with a question about performance, we may have read some accounts as adjustments where participants described themselves as natural. Each such reading was discussed before it was kept."]];
 $("#rfs").innerHTML=RF.map(r=>`<div class="rf"><b>${r[0]}</b><span>${r[1]}</span></div>`).join("");
 const fog=$("#fog"),fctx=fog.getContext("2d");let wiping=false,lastSq=0;
 function paintFog(){const r=fog.getBoundingClientRect();fog.width=r.width*devicePixelRatio;fog.height=r.height*devicePixelRatio;fctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);fctx.globalCompositeOperation="source-over";
@@ -987,23 +1157,19 @@ const EV={6:["Version 1 of the question","A question on identity performance, wi
 const band=[13,14,15,16,17,18];
 let cg=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<div class="dow">${d}</div>`).join("");
 for(let i=0;i<6;i++)cg+=`<div></div>`;
-for(let d=1;d<=30;d++){const ev=EV[d];cg+=`<div class="${ev?'ev':band.includes(d)?'band':''}" data-d="${d}" ${ev?'tabindex="0"':''}>${d}${ev?`<span class="t">${ev[0]}</span>`:d===13?`<span class="mono" style="display:block;margin-top:4px">interviews this week</span>`:""}</div>`}
+for(let d=1;d<=30;d++){const ev=EV[d];cg+=`<div class="${ev?'ev':band.includes(d)?'band':''}" data-d="${d}" ${ev?'tabindex="0"':''}>${d}${ev?`<span class="t">${ev[0]}</span>`:d===13?`<span class="mono" style="display:block;margin-top:4px">interviews at CCD</span>`:""}</div>`}
 $("#calgrid").innerHTML=cg;
 function showDay(d){$$(".calgrid .ev").forEach(x=>x.classList.toggle("on",+x.dataset.d===d));const e=EV[d];$("#calnote").innerHTML=`<span class="mono">${d} November</span><h3 style="margin:6px 0 6px">${e[0]}</h3><p style="margin:0;color:var(--ink2)">${e[1]}</p>`;SND.flip()}
 $$(".calgrid .ev").forEach(x=>{x.onclick=()=>showDay(+x.dataset.d);x.onkeydown=e=>{if(e.key==="Enter")showDay(+x.dataset.d)}});
 ENTER.log=()=>{showDay(6);const c=$(".cal");c.style.animation="none";c.offsetHeight;c.style.animation=""};
 
 /* ================= CREDITS ================= */
-const figs=[
-`<svg viewBox="0 0 150 170"><path d="M35 170 q-4 -70 40 -74 q44 4 40 74z" fill="#2F5F8A"/><path class="wave" d="M112 130 q20 -20 18 -56" stroke="#2F5F8A" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="129" cy="72" r="8" fill="#F0D6BA"/><circle cx="75" cy="66" r="30" fill="#F0D6BA"/><path d="M44 66 q-4 -46 32 -46 q35 0 31 46 l-5 -14 q-6 6 -10 -2 q-6 6 -10 -2 q-6 6 -10 -2 q-6 6 -10 -2 q-6 8 -13 0z" fill="#1E1C22"/><path d="M60 70 q5 -3 10 0" stroke="#23222A" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M81 70 q5 -3 10 0" stroke="#23222A" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M67 84 q8 5 16 0" stroke="#23222A" stroke-width="2" fill="none"/></svg>`,
-`<svg viewBox="0 0 150 170"><path d="M44 60 q-10 44 -6 74 q4 18 -4 30 q16 4 22 -8 q8 14 22 2 q14 12 24 -4 q10 10 20 -2 q-8 -18 -4 -32 q4 -34 -6 -60z" fill="#2A1E1B"/><path d="M35 170 q-4 -70 40 -74 q44 4 40 74z" fill="#C25B3F"/><path class="wave" style="animation-delay:-.5s" d="M112 130 q20 -20 18 -56" stroke="#C25B3F" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="129" cy="72" r="8" fill="#E6BE9A"/><circle cx="75" cy="64" r="29" fill="#E6BE9A"/><path d="M46 62 q-2 -40 30 -40 q32 0 28 40 q-2 -10 -8 -14 q-6 6 -12 0 q-6 6 -12 0 q-6 6 -12 0 q-8 4 -14 14z" fill="#2A1E1B"/><path d="M48 74 q-8 24 -2 50 M102 74 q8 24 2 50" stroke="#2A1E1B" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="65" cy="70" r="2.6" fill="#23222A"/><circle cx="85" cy="70" r="2.6" fill="#23222A"/><path d="M68 81 q7 5 14 0" stroke="#23222A" stroke-width="2" fill="none"/></svg>`,
-`<svg viewBox="0 0 150 170"><path d="M98 50 q30 4 30 36 q0 26 -16 44 q6 -30 -8 -50z" fill="#2C2228"/><rect x="96" y="46" width="9" height="10" rx="3" fill="#C25B3F"/><path d="M35 170 q-4 -70 40 -74 q44 4 40 74z" fill="#7A5C9E"/><path class="wave" style="animation-delay:-1s" d="M112 130 q20 -20 18 -56" stroke="#7A5C9E" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="129" cy="72" r="8" fill="#C28F69"/><circle cx="75" cy="66" r="28" fill="#C28F69"/><path d="M46 70 q-4 -40 30 -40 q32 0 28 40 q-6 -20 -28 -24 q-22 4 -30 24z" fill="#2C2228"/><circle cx="65" cy="70" r="2.6" fill="#23222A"/><circle cx="85" cy="70" r="2.6" fill="#23222A"/><path d="M68 82 q7 5 14 0" stroke="#23222A" stroke-width="2" fill="none"/></svg>`];
 $("#crew").innerHTML=[["Avneel","PhD · Humanities and Social Sciences"],["Vanshija","MPP · School of Public Policy"],["Preeti","PhD · TRIPC"]].map((n,i)=>`<div class="cardx" tabindex="0">${figs[i]}<h3 style="margin-top:8px">${n[0]}</h3><span class="mono">${n[1]}</span></div>`).join("");
 $$("#crew .cardx").forEach(c=>c.onclick=()=>{const s=c.querySelector("svg");s.classList.remove("jump");s.offsetWidth;s.classList.add("jump");SND.chime()});
 
 {const svg=$("#room svg.scene");const L=[];const wrap=(el,d)=>{const g=document.createElementNS(NS,"g");el.replaceWith(g);g.appendChild(el);g.style.transition="transform .25s ease-out";L.push([g,d])};
  $$("#room .obj").forEach(o=>{o.setAttribute("filter","url(#sh)");wrap(o,o.dataset.go==="window"?3:6)});$$("#room .char").forEach(c=>{c.setAttribute("filter","url(#sh)");wrap(c,11)});$$("#room .tagg").forEach(t=>wrap(t,7));wrap($("#fg"),22);
- $("#room").addEventListener("mousemove",e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;L.forEach(([g,d])=>g.style.transform=`translate(${-x*d*2}px,${-y*d}px)`)})}
+ $("#room").addEventListener("mousemove",e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;L.forEach(([g,d])=>g.style.transform=`translate(${-x*d*2.4}px,${-y*d*1.2}px)`);svg.style.transform=`rotateY(${x*3.2}deg) rotateX(${-y*2.2}deg) scale(1.05)`});$("#room").addEventListener("mouseleave",()=>{svg.style.transform="";L.forEach(([g])=>g.style.transform="")})}
 if(matchMedia('(max-width:760px)').matches)$('#room svg.scene').setAttribute('preserveAspectRatio','xMidYMid meet');
 route();
 }
